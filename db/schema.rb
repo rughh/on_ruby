@@ -10,9 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2021_01_13_033955) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_120000) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
+  enable_extension "pg_catalog.plpgsql"
 
   create_table "authorizations", id: :serial, force: :cascade do |t|
     t.string "provider"
@@ -21,6 +21,24 @@ ActiveRecord::Schema[7.2].define(version: 2021_01_13_033955) do
     t.datetime "created_at"
     t.datetime "updated_at"
     t.index ["user_id"], name: "index_authorizations_on_user_id"
+  end
+
+  create_table "discord_guilds", force: :cascade do |t|
+    t.string "label", null: false
+    t.string "guild_id", null: false
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["label", "guild_id"], name: "index_discord_guilds_on_label_and_guild_id", unique: true
+  end
+
+  create_table "discord_scheduled_events", force: :cascade do |t|
+    t.bigint "discord_guild_id", null: false
+    t.integer "event_id", null: false
+    t.string "discord_event_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["discord_guild_id", "event_id"], name: "index_discord_scheduled_events_on_guild_and_event", unique: true
   end
 
   create_table "events", id: :serial, force: :cascade do |t|
@@ -146,4 +164,6 @@ ActiveRecord::Schema[7.2].define(version: 2021_01_13_033955) do
     t.string "linkedin"
     t.index ["nickname"], name: "index_users_on_nickname", unique: true
   end
+
+  add_foreign_key "discord_scheduled_events", "discord_guilds", on_delete: :cascade
 end

@@ -1,0 +1,23 @@
+<% content_for(:before_main) do %>
+  <section class="main-content__body">
+    <p>
+      Every upcoming event of this usergroup shows up as a scheduled event on each Discord server
+      listed below. Changing the event updates it there; deleting it removes it.
+    </p>
+    <p>
+      Connecting opens Discord, where you pick the server to add the OnRuby bot to.
+      You need the "Manage Server" permission on that server. A usergroup can use several servers,
+      e.g. its own and Ruby Europe.
+    </p>
+    <p>
+      Deleting a server here stops the syncing. Events already posted there stay; to remove the bot, kick it in Discord.
+    </p>
+    <% if DiscordApi.configured? %>
+      <%= link_to "Connect Discord server", new_admin_discord_guild_path, class: "button" %>
+    <% else %>
+      <p><strong>The Discord bot credentials are not configured on this installation yet.</strong></p>
+    <% end %>
+  </section>
+<% end %>
+
+<%= render template: "administrate/application/index", locals: local_assigns %>

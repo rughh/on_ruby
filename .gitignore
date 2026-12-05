@@ -25,3 +25,11 @@ passenger.*
 .sass-cache
 node_modules
 .env*.local
+
+# Ignore key files for decrypting credentials and more.
+/config/*.key
+
+
+# Ignore key files for decrypting credentials and more.
+/config/credentials/*.key
+

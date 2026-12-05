@@ -9,6 +9,7 @@ OnRuby::Application.routes.draw do
     resources :materials
     resources :highlights
     resources :jobs
+    resources :discord_guilds, only: %i[index new destroy]
     resources :users
 
     root to: 'events#index'
@@ -65,6 +66,8 @@ OnRuby::Application.routes.draw do
     get "/email", to: "sessions#email"
     post "/email_login", to: "sessions#email_login"
   end
+
+  get '/discord/callback', to: 'discord#callback', as: :discord_callback
 
   constraints MainDomainConstraint.new do
     get '/', to: 'labels#index', as: :labels

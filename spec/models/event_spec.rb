@@ -7,6 +7,10 @@ describe Event do
     expect(event.end_date).to be > event.date
   end
 
+  it 'syncs to Discord after every change' do
+    expect { create(:event) }.to have_enqueued_job(DiscordEventSyncJob)
+  end
+
   context 'validation' do
     it 'is valid' do
       expect(event).to be_valid
