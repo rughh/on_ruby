@@ -1,0 +1,13 @@
+<% content_for :head, json_ld_event_script_tag(event) %>
+
+<div class="container page">
+  <p class="page__community"><%= link_to title, root_path %></p>
+  <h1><%= event.name %></h1>
+
+  <%= render 'shared/event', event: %>
+
+  <div class="links">
+    <%= link_to t('home.all_events'), events_path %>
+    <%= link_to t('design_2026.propose_talk'), new_topic_path %>
+  </div>
+</div>

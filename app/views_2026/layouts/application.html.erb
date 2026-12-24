@@ -13,10 +13,12 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#content"><%= t('design_2026.skip') %></a>
+
     <%= render 'nav' %>
     <%= render 'hint' %>
 
-    <main><%= yield %></main>
+    <main id="content" tabindex="-1"><%= yield %></main>
 
     <%= render 'footer' %>
   </body>

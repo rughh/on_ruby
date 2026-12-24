@@ -27,7 +27,7 @@ describe 'Design 2026', type: :request do
 
   it 'does not change the other pages' do
     sign_in_via_github(admin: true, super_admin: true)
-    get events_url(subdomain: 'hamburg')
+    get topics_url(subdomain: 'hamburg')
 
     expect(response).to be_ok
     expect(response.body).not_to include(marker)
@@ -109,6 +109,61 @@ describe 'Design 2026', type: :request do
       body = get_home(locale: 'en')
 
       expect(body).to include('Encryption in Rails', 'A bold move', '1 of 20 seats')
+      expect(body).to include(%(href="#{event_path(event)}"))
+    end
+  end
+
+  describe 'events' do
+    let(:event) { create(:event, name: 'Forking Rails', date: 3.days.from_now, limit: 20, description: "# Hi\n\nWelcome") }
+
+    it 'keeps the old design for admins', :aggregate_failures do
+      sign_in_via_github(admin: true)
+
+      [event_url(event, subdomain: 'hamburg'), events_url(subdomain: 'hamburg')].each do |url|
+        get url
+        expect(response).to be_ok
+        expect(response.body).not_to include(marker)
+      end
+    end
+
+    context 'with a super admin' do
+      before { sign_in_via_github(admin: true, super_admin: true) }
+
+      it 'shows an upcoming event', :aggregate_failures do
+        create(:participant, event:)
+        create(:material, event:, name: 'Slides')
+        get event_url(event, subdomain: 'hamburg', locale: 'en')
+
+        expect(response.body).to include(marker, '<h1>Forking Rails</h1>', 'One person is coming', '1 of 20 seats', 'Slides', 'button--red')
+        expect(response.body).to include('application/ld+json')
+      end
+
+      it 'offers no participation for a past event', :aggregate_failures do
+        event.update!(date: Time.zone.local(2026, 6, 10, 19))
+        create(:participant, event:)
+        get event_url(event, subdomain: 'hamburg', locale: 'en')
+
+        expect(response.body).to include('Wednesday, 10 June 2026, 19:00', 'One person was there')
+        expect(response.body).not_to include('class="button')
+      end
+
+      it 'lists all events page by page', :aggregate_failures do
+        create_list(:event, Kaminari.config.default_per_page + 1)
+        get events_url(subdomain: 'hamburg', locale: 'en')
+
+        expect(response.body).to include(marker, 'class="meetups"', 'aria-current="page"', 'rel="next"')
+        expect(response.body).not_to include('page-link')
+      end
+
+      it 'still delivers the feeds', :aggregate_failures do
+        event
+
+        %i[xml json ics jsonld].each do |format|
+          get events_url(subdomain: 'hamburg', format:)
+          expect(response).to be_ok
+          expect(response.body).not_to include('<html')
+        end
+      end
     end
   end
 

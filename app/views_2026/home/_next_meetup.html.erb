@@ -1,33 +1,18 @@
 <section class="container" id="next" aria-labelledby="next-heading">
-  <div class="bar <%= 'bar--attached' if event %>">
-    <div class="bar__text">
-      <h2 id="next-heading" class="bar__label"><%= t('home.next_meetup') %></h2>
-      <p class="date"><%= event ? l(event.date, format: :design_2026_long) : next_regular_meetup %></p>
-
-      <p>
-        <% if event&.location %>
-          <%= safe_join([link_to(event.location.name, event.location), (event.location.address unless event.location.virtual?)].compact, ', ') %>
-        <% elsif event %>
-          <%= t('show.no_location') %>
-        <% else %>
-          <%= t('design_2026.nothing_scheduled') %>
-        <% end %>
-      </p>
-    </div>
-
-    <div class="bar__actions">
-      <% if event %>
-        <%= participation_link(event, link_class: 'button button--light') %>
-        <%= remote_url_link(event, link_class: 'button button--outline') %>
-      <% end %>
-      <%= link_to t('design_2026.propose_talk'), new_topic_path, class: "button #{event ? 'button--outline' : 'button--light'}" %>
-      <% unless event&.location %>
-        <%= link_to t('design_2026.offer_location'), none_locations_path, class: 'button button--outline' %>
-      <% end %>
-    </div>
-  </div>
-
   <% if event %>
-    <%= render 'event_details', event: %>
+    <%= render 'shared/event', event:, label: t('home.next_meetup') %>
+  <% else %>
+    <div class="bar">
+      <div class="bar__text">
+        <h2 id="next-heading" class="bar__label"><%= t('home.next_meetup') %></h2>
+        <p class="date"><%= next_regular_meetup %></p>
+        <p><%= t('design_2026.nothing_scheduled') %></p>
+      </div>
+
+      <div class="bar__actions">
+        <%= link_to t('design_2026.propose_talk'), new_topic_path, class: 'button button--light' %>
+        <%= link_to t('design_2026.offer_location'), none_locations_path, class: 'button button--outline' %>
+      </div>
+    </div>
   <% end %>
 </section>

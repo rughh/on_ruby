@@ -1,0 +1,33 @@
+<%# locals: (event:, label: nil) -%>
+<article>
+  <div class="bar bar--attached">
+    <div class="bar__text">
+      <% if label %>
+        <h2 id="next-heading" class="bar__label"><%= label %></h2>
+      <% end %>
+
+      <%= tag.public_send(label ? :p : :h2, l(event.date, format: event_date_format(event)), class: 'date') %>
+
+      <p>
+        <% if event.location %>
+          <%= safe_join([link_to(event.location.name, event.location), (event.location.address unless event.location.virtual?)].compact, ', ') %>
+        <% else %>
+          <%= t('show.no_location') %>
+        <% end %>
+      </p>
+    </div>
+
+    <% if event.end_date.future? %>
+      <div class="bar__actions">
+        <%= participation_link(event, link_class: 'button button--light') %>
+        <%= remote_url_link(event, link_class: 'button button--outline') %>
+        <%= link_to t('design_2026.propose_talk'), new_topic_path, class: 'button button--outline' %>
+        <% unless event.location %>
+          <%= link_to t('design_2026.offer_location'), none_locations_path, class: 'button button--outline' %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <%= render 'shared/event_details', event: %>
+</article>

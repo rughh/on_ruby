@@ -19,6 +19,11 @@ module Design2026Helper
     Whitelabel[:localized_recurring]&.upcase_first
   end
 
+  # The year only matters for events that aren't coming up
+  def event_date_format(event)
+    event.end_date.future? ? :design_2026_long : :design_2026_full
+  end
+
   # String#truncate on purpose: the result is plain text and has to be escaped in the view.
   def summary(text, length: 160)
     markdown_to_text(text)&.squish&.truncate(length, separator: ' ')
