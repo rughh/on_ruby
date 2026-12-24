@@ -21,17 +21,26 @@ module Design2026Helper
           .sort_by(&:last).first(limit)
   end
 
+  def community_event_url(label, event)
+    URI.join(label_url(label), event_path(event)).to_s
+  end
+
   def community_place(label)
     country = t("design_2026.countries.#{label.country_code}", default: label.country)
 
     "#{t("label.#{label.label_id}.city")}, #{country}"
   end
 
-  # The translation of a custom rhythm depends on the current label
   def community_rhythm(label)
+    in_community(label) { label.localized_recurring&.upcase_first }
+  end
+
+  # Events, topics and some translations depend on the current label. Whitelabel.with_label
+  # doesn't reset it on the main domain, where there is none.
+  def in_community(label)
     current = Whitelabel.label
     Whitelabel.label = label
-    label.localized_recurring&.upcase_first
+    yield
   ensure
     Whitelabel.label = current
   end

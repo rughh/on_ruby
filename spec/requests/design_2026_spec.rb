@@ -341,12 +341,32 @@ describe 'Design 2026', type: :request do
         end
       end
 
-      it 'lists the next regular dates in order' do
+      it 'only lists the next regular dates if nothing is planned', :aggregate_failures do
         travel_to Time.zone.local(2027, 1, 2, 12) do
           get labels_path(locale: 'en')
         end
 
-        expect(Nokogiri::HTML(response.body).css('.dates .date').map(&:text)).to eq(['7 Jan', '13 Jan', '21 Jan', '26 Jan'])
+        expect(response.body).not_to include('Upcoming meetups')
+        expect(Nokogiri::HTML(response.body).css('.dates .date--regular').map(&:text)).to eq(['7 Jan', '13 Jan', '21 Jan', '26 Jan'])
+      end
+
+      it 'lists planned events of all communities apart from the regular dates', :aggregate_failures do
+        madrid, tallinn = Whitelabel.with_label(Whitelabel.labels.first) do
+          create(:event, label: 'hamburg', date: Time.utc(2026, 12, 9, 18))
+          create(:event, label: 'saar', date: Time.utc(2027, 1, 8, 18))
+          event = create(:event, label: 'madridrb', date: Time.utc(2027, 1, 14, 18), location: create(:location, label: 'madridrb', name: 'Ruby Office'))
+          create(:topic, label: 'madridrb', event:, name: 'Forking <Rails>', user: create(:user, name: 'Ada Example'))
+
+          [event, create(:event, label: 'tallinn_rug', date: Time.utc(2027, 1, 28, 16), location: nil)]
+        end
+
+        travel_to(Time.utc(2027, 1, 2, 12)) { get labels_path(locale: 'en') }
+
+        upcoming, regular = Nokogiri::HTML(response.body).css('.dates section').to_a
+        expect(upcoming.css('.date').map(&:text)).to eq(['14 Jan', '28 Jan'])
+        expect(upcoming.text).to include('Ruby Office', 'Forking <Rails>', 'Ada Example', 'Thursday 19:00', 'Thursday 18:00')
+        expect(upcoming.css('h3 a').pluck('href').map { |href| URI.parse(href).path }).to eq([event_path(madrid), event_path(tallinn)])
+        expect(regular.css('h3').map(&:text)).to eq(['RUG::B', 'Hamburg on Ruby', 'Leipzig on Rails', 'Andalucia.rb'])
       end
     end
   end

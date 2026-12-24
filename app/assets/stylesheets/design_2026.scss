@@ -941,9 +941,32 @@ main:focus {
 }
 
 .dates {
-  gap: var(--space-m) var(--space-l);
-  margin-top: var(--space-m);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+
+  section + section {
+    padding-top: var(--space-l);
+    border-top: 1px solid var(--line);
+  }
+
+  .grid {
+    gap: var(--space-l);
+    margin-top: var(--space-m);
+  }
+
+  .grid--narrow {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  }
+
+  // Calculated from the rhythm, nobody has announced them yet
+  .date--regular {
+    color: var(--text);
+  }
+
+  strong {
+    color: var(--ink);
+  }
 
   h3 {
     margin-top: var(--space-xs);
