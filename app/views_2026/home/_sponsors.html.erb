@@ -1,0 +1,13 @@
+<% if sponsors.present? %>
+  <section class="container section" id="sponsors" aria-labelledby="sponsors-heading">
+    <h2 id="sponsors-heading" class="section-title"><%= I18n.tw('footer.sponsored_by') %></h2>
+
+    <div class="grid grid--narrow">
+      <% sponsors.each do |sponsor| %>
+        <%= link_to sponsor[:url], class: 'card sponsor', target: '_blank', rel: 'noopener' do %>
+          <%= image_tag "labels/#{Whitelabel[:label_id]}/sponsors/#{sponsor[:banner]}", alt: sponsor[:name] %>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+<% end %>

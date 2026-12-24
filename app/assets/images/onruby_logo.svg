@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <mask id="ruby-cutouts">
+      <rect width="100" height="100" fill="white"/>
+      <path d="M6 39H94M22 14L35 39L50 90M78 14L65 39L50 90M35 39L50 14L65 39" stroke="black" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M50 86C50 86 26 61.5 26 43.5C26 30.2 36.7 19.5 50 19.5C63.3 19.5 74 30.2 74 43.5C74 61.5 50 86 50 86Z" fill="black" stroke="black" stroke-width="6.5" stroke-linejoin="round"/>
+    </mask>
+    <mask id="pin-cutout">
+      <rect width="100" height="100" fill="white"/>
+      <circle cx="50" cy="43" r="10.5" fill="black"/>
+    </mask>
+  </defs>
+  <polygon points="22,14 78,14 94,39 50,90 6,39" fill="#c81b47" mask="url(#ruby-cutouts)"/>
+  <path d="M50 85C50 85 27 61 27 43.5C27 30.8 37.3 20.5 50 20.5C62.7 20.5 73 30.8 73 43.5C73 61 50 85 50 85Z" fill="#c81b47" mask="url(#pin-cutout)"/>
+</svg>

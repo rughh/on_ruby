@@ -1,0 +1,17 @@
+<%
+  notes = flash.map { |_, message| message }
+  if notes.empty?
+    notes += highlights.map { |highlight| link_to(highlight.description, highlight.url, target: '_blank', rel: 'noopener') }
+    notes << job_description(jobs.first).html_safe if jobs.present? && !current_user&.hide_jobs?
+  end
+  notes << link_to(t('flash.update_profile_details'), edit_user_path(current_user)) if current_user&.missing_name?
+%>
+<% if notes.any? %>
+  <div class="container">
+    <ul class="notes card">
+      <% notes.each do |note| %>
+        <li><%= note %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

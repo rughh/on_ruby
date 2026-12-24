@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+
+<html lang="<%= I18n.locale %>">
+  <head>
+    <%= render 'meta' %>
+    <%= canonical_url %>
+    <%= browser_icon %>
+    <%= touch_icon %>
+    <%= rss_feed %>
+    <%= csrf_meta_tag %>
+    <%= stylesheet_link_tag :fonts, :design_2026 %>
+    <%= yield :head %>
+  </head>
+
+  <body>
+    <%= render 'nav' %>
+    <%= render 'hint' %>
+
+    <main><%= yield %></main>
+
+    <%= render 'footer' %>
+  </body>
+
+  <%= render 'i18njs' %>
+  <%= javascript_include_tag :application, "//maps.googleapis.com/maps/api/js?v=3.exp&key=#{ENV.fetch('GOOGLE_MAPS_API_KEY', 'AIzaSyDvgVnoO2zQ_K_dDhAFiz2nENTQSH4TivY')}" %>
+</html>

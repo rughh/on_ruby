@@ -1,0 +1,92 @@
+<article class="details">
+  <div class="details__body">
+    <%= markdown(event.description) %>
+
+    <% if event.attendee_information? %>
+      <% if signed_in? %>
+        <%= markdown(event.attendee_information) %>
+      <% else %>
+        <p><%= t('show.attend_to_view_attendees_information') %></p>
+      <% end %>
+    <% end %>
+
+    <% if event.topics.any? %>
+      <section class="talks" aria-label="<%= t('main.topics') %>">
+        <% event.topics.includes(:user).each do |topic| %>
+          <%= render 'talk', topic: %>
+        <% end %>
+      </section>
+    <% end %>
+  </div>
+
+  <aside class="details__aside">
+    <% if event.location %>
+      <div>
+        <h3><%= t('design_2026.location') %></h3>
+        <p class="meta">
+          <%= link_to event.location.name, event.location %>
+          <% unless event.location.virtual? %>
+            <br><%= "#{event.location.street} #{event.location.house_number}" %>
+            <br><%= "#{event.location.zip} #{event.location.city}" %>
+          <% end %>
+        </p>
+        <%= wheelmap_badge(event.location) %>
+
+        <% unless event.location.virtual? %>
+          <details class="route">
+            <summary>
+              <%# inert: the map is only a preview, a click on it has to open the menu %>
+              <div class="route__map" inert><%= single_map(event.location) %></div>
+              <span class="route__label"><%= t('design_2026.directions') %></span>
+            </summary>
+
+            <div class="route__services">
+              <% route_links(event.location).each do |name, url| %>
+                <%= link_to name, url, target: '_blank', rel: 'noopener' %>
+              <% end %>
+            </div>
+          </details>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div>
+      <h3><%= t('design_2026.host') %></h3>
+      <div class="links"><%= link_to_user(event.user) %></div>
+    </div>
+
+    <div class="links links--stacked">
+      <%= link_to t('design_2026.calendar'), event_path(event, format: :ics) %>
+      <% if Whitelabel[:coc].present? %>
+        <%= link_to 'Code of Conduct', Whitelabel[:coc] %>
+      <% end %>
+      <% if event.github_issue? %>
+        <%= link_to t('design_2026.planning'), github_issue_url(event.github_issue) %>
+      <% end %>
+    </div>
+  </aside>
+
+  <% attendees = event.users.with_counts.to_a %>
+  <% if attendees.any? %>
+    <section class="details__attendees" aria-labelledby="attendees-heading">
+      <div class="details__attendees-header">
+        <h3 id="attendees-heading" class="section-title"><%= t('design_2026.coming', count: attendees.size) %></h3>
+        <% unless signed_in? && current_user.participates?(event) %>
+          <%= participation_link(event, link_class: 'button button--red') %>
+        <% end %>
+      </div>
+
+      <ul class="people">
+        <% attendees.sort_by { |user| [user.organizer? ? 0 : 1, -user.participations_count] }.each do |user| %>
+          <li>
+            <%= avatar(user) %>
+            <p>
+              <%= link_to user_name(user), user %><br>
+              <%= [(t('design_2026.organizer') if user.organizer?), t('design_2026.meetups', count: user.participations_count)].compact.join(', ') %>
+            </p>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+</article>

@@ -1,0 +1,736 @@
+// The 2026 design. Keep it to these tokens: four font sizes, two weights,
+// four text colors and five spacing steps.
+:root {
+  --size-text: 16px;
+  --size-large: 20px;
+  --size-title: 32px;
+  --size-display: clamp(40px, 5.6vw, 72px);
+
+  --regular: 400;
+  --bold: 700;
+
+  --ink: #231f20;
+  --text: #555;
+  --ruby: #c81b47;
+  --white: #fff;
+  --ground: #f5f4f2;
+  --line: #dedbd8;
+
+  --space-xs: 8px;
+  --space-s: 16px;
+  --space-m: 24px;
+  --space-l: 32px;
+  --space-xl: 72px;
+
+  --radius: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font: var(--regular) var(--size-text) / 1.5 Raleway, sans-serif;
+  font-variant-numeric: lining-nums;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+h1 {
+  margin-bottom: var(--space-s);
+  color: var(--ink);
+  font-size: var(--size-display);
+  font-weight: var(--bold);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h3 {
+  color: var(--ink);
+  font-size: var(--size-large);
+  font-weight: var(--bold);
+  line-height: 1.2;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+// Links are either darker or underlined, never both: links that stand on their
+// own are dark, links within a text keep its color and get a thin underline.
+// Text that isn't a heading or bold is only dark if it is a link.
+a {
+  color: var(--ink);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--ruby);
+  }
+}
+
+:is(p, .markdown) a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--ruby);
+  }
+}
+
+// Names of people and venues stand on their own, even inside a paragraph
+:is(.meta, .people) a {
+  color: var(--ink);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--ruby);
+  }
+}
+
+:is(a, button, summary):focus-visible {
+  outline: 3px solid var(--ruby);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: var(--space-m);
+}
+
+.section {
+  padding-top: var(--space-xl);
+}
+
+.section-title {
+  margin-bottom: var(--space-l);
+  color: var(--ink);
+  font-size: var(--size-title);
+  font-weight: var(--bold);
+  line-height: 1.2;
+}
+
+.lead {
+  max-width: 640px;
+  font-size: var(--size-large);
+}
+
+.date {
+  display: block;
+  color: var(--ruby);
+  font-size: var(--size-title);
+  font-weight: var(--bold);
+  line-height: 1.2;
+}
+
+.card {
+  padding: var(--space-l);
+  background: var(--white);
+  border-radius: var(--radius);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-s);
+
+  &--narrow {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  }
+
+  &--wide {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-l);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .section > & {
+    margin-top: var(--space-s);
+  }
+
+  &--stacked {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-l);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: var(--bold);
+  cursor: pointer;
+
+  &--light {
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  &--outline {
+    background: transparent;
+    border-color: var(--white);
+    color: var(--white);
+
+    &:hover {
+      background: var(--white);
+      color: var(--ruby);
+    }
+  }
+
+  &--red {
+    background: var(--ruby);
+    color: var(--white);
+
+    &:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+  }
+}
+
+.avatar {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--line);
+  object-fit: cover;
+}
+
+// Navigation
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-l);
+  padding-block: var(--space-s);
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  &__brand {
+    gap: var(--space-s);
+    font-size: var(--size-large);
+    font-weight: var(--bold);
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-l);
+  }
+}
+
+.menu {
+  position: relative;
+
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      color: var(--ruby);
+    }
+  }
+
+  &__items {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    min-width: 200px;
+    padding: var(--space-xs) var(--space-s);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+
+    button {
+      width: 100%;
+      min-height: 44px;
+      padding: 0;
+      background: none;
+      border: 0;
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--ruby);
+      }
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .menu__items {
+    right: auto;
+    left: 0;
+  }
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  list-style: none;
+}
+
+// Hero: the logo stands on the red bar
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0 var(--space-l);
+  padding-top: var(--space-l);
+
+  &__text {
+    flex: 1 1 480px;
+    min-width: 0;
+    max-width: 800px;
+    padding-bottom: var(--space-l);
+  }
+
+  &__logo {
+    position: relative;
+    z-index: 1;
+    max-width: 250px;
+    max-height: 250px;
+    margin: 0 var(--space-l) 0 auto;
+
+    // A sticker with its own white outline, so it may overlap the bar
+    &--hamburg {
+      width: clamp(120px, 17vw, 216px);
+      max-height: none;
+      margin-bottom: clamp(-64px, -5vw, -24px);
+    }
+
+    // These files have transparent space below the drawing
+    &--dresdenrb {
+      width: clamp(176px, 19.5vw, 250px);
+      margin-right: 0;
+      margin-bottom: clamp(-13px, -1vw, -9px);
+    }
+
+    &--madridrb,
+    &--tallinn_rug {
+      margin-bottom: -2px;
+    }
+  }
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-l);
+  padding: var(--space-l);
+  background: var(--ruby);
+  border-radius: var(--radius);
+  color: var(--white);
+
+  &--attached {
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  &__text {
+    flex: 1 1 400px;
+    min-width: 0;
+  }
+
+  &__label {
+    font-size: var(--size-large);
+    font-weight: var(--bold);
+    line-height: 1.2;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .date {
+    margin-block: var(--space-xs);
+    color: inherit;
+  }
+
+  p a:hover {
+    color: inherit;
+    text-decoration-thickness: 2px;
+  }
+
+  :is(a, button):focus-visible {
+    outline-color: var(--white);
+  }
+}
+
+// The scheduled event, attached to the bar
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-l) var(--space-xl);
+  padding: var(--space-l);
+  background: var(--white);
+  border-radius: 0 0 var(--radius) var(--radius);
+
+  &__body {
+    flex: 3 1 440px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    min-width: 0;
+
+    > .talks {
+      padding-top: var(--space-l);
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  &__aside {
+    flex: 1 1 240px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    min-width: 0;
+  }
+
+  &__attendees {
+    flex: 1 1 100%;
+    min-width: 0;
+    padding-top: var(--space-l);
+    border-top: 1px solid var(--line);
+  }
+
+  &__attendees-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-l);
+    margin-bottom: var(--space-l);
+
+    .section-title {
+      margin: 0;
+    }
+  }
+}
+
+// Free text from the admin. Every heading looks the same, whatever level is used.
+.markdown {
+  overflow-wrap: anywhere;
+
+  > * {
+    max-width: 640px;
+    margin: 0 0 var(--space-s);
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6) {
+    margin: var(--space-l) 0 var(--space-xs);
+    color: var(--ink);
+    font-size: var(--size-large);
+    font-weight: var(--bold);
+    line-height: 1.2;
+    letter-spacing: normal;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  :is(ul, ol) {
+    padding-left: var(--space-m);
+  }
+
+  strong {
+    color: var(--ink);
+    font-weight: var(--bold);
+  }
+
+  blockquote {
+    padding-left: var(--space-s);
+    border-left: 1px solid var(--line);
+  }
+
+  :is(pre, code) {
+    overflow-x: auto;
+    font-size: inherit;
+  }
+
+  img {
+    height: auto;
+  }
+}
+
+.route {
+  margin-top: var(--space-s);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+
+  &:hover {
+    border-color: var(--ruby);
+  }
+
+  summary {
+    color: var(--ink);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      color: var(--ruby);
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+
+  &__map {
+    height: 240px;
+    background: var(--ground);
+
+    .map_canvas {
+      height: 100%;
+    }
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 var(--space-s);
+    border-top: 1px solid var(--line);
+
+    &::after {
+      width: 8px;
+      height: 8px;
+      margin-right: var(--space-xs);
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      content: "";
+      transform: translateY(-2px) rotate(45deg);
+    }
+  }
+
+  &[open] &__label::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+
+  &__services {
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--space-s) var(--space-xs);
+
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+}
+
+.talks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.talk {
+  max-width: 640px;
+  overflow-wrap: anywhere;
+}
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-s) var(--space-l);
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    font-weight: var(--bold);
+  }
+}
+
+.proposals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-s);
+  padding: 0;
+  list-style: none;
+}
+
+.card h3 + p {
+  margin: var(--space-s) 0 var(--space-xs);
+}
+
+.meetups {
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-l);
+    padding-block: var(--space-l);
+    border-top: 1px solid var(--line);
+  }
+
+  &__date {
+    flex: 0 0 136px;
+  }
+
+  .talks {
+    flex: 3 1 280px;
+    min-width: 0;
+    max-width: 560px;
+  }
+
+  &__place {
+    flex: 0 1 240px;
+  }
+}
+
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  background: var(--white);
+  border-radius: var(--radius);
+
+  &__list {
+    flex: 1 1 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-l);
+    padding: var(--space-l);
+    list-style: none;
+  }
+
+  &__map {
+    flex: 3 1 480px;
+    min-width: 0;
+
+    .map_canvas {
+      height: 100%;
+      min-height: 440px;
+      background: var(--ground);
+    }
+  }
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  overflow-wrap: anywhere;
+}
+
+.sponsor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 118px;
+
+  img {
+    width: 197px;
+    height: 54px;
+    object-fit: contain;
+  }
+}
+
+.footer {
+  margin-top: var(--space-l);
+
+  &__bird {
+    display: block;
+    position: relative;
+    // The bird's feet stand on the line, its tail ends at the text edge
+    margin: 0 -14px -24px auto;
+    pointer-events: none;
+    transform: scaleX(-1);
+  }
+
+  &__line {
+    padding-block: var(--space-s);
+    border-top: 1px solid var(--line);
+  }
+}

@@ -1,0 +1,44 @@
+<% if events.any? %>
+  <section class="container section" id="events" aria-labelledby="events-heading">
+    <h2 id="events-heading" class="section-title"><%= t('home.past_events') %></h2>
+
+    <ul class="meetups">
+      <% events.each do |event| %>
+        <li>
+          <p class="meetups__date">
+            <span class="date"><%= l(event.date, format: :design_2026_short) %></span>
+            <%= event.date.year %>
+          </p>
+
+          <div class="talks">
+            <% if event.topics.any? %>
+              <% event.topics.each do |topic| %>
+                <%= render 'talk', topic: %>
+              <% end %>
+            <% else %>
+              <div class="talk">
+                <h3><%= link_to event.name, event %></h3>
+                <p><%= summary(event.description) %></p>
+              </div>
+            <% end %>
+          </div>
+
+          <p class="meetups__place meta">
+            <% if event.location %>
+              <%= link_to event.location.name, event.location %><br>
+              <% unless event.location.virtual? %>
+                <%= "#{event.location.street} #{event.location.house_number}" %><br>
+              <% end %>
+            <% end %>
+            <%= seats(event) %>
+          </p>
+        </li>
+      <% end %>
+    </ul>
+
+    <div class="links">
+      <%= link_to t('home.all_events'), events_path %>
+      <%= link_to t('topic.all_topics'), topics_path %>
+    </div>
+  </section>
+<% end %>
