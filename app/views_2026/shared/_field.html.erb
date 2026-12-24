@@ -1,0 +1,14 @@
+<%# locals: (form:, name:, label:, type: :text_field, hint: nil, error: nil, **options) -%>
+<% hint_id = form.field_id(name, :hint) if hint || error %>
+<div class="field">
+  <%= form.label name, label %>
+  <%= form.public_send(type, name, 'aria-describedby': hint_id, 'aria-invalid': (true if error), **options) %>
+  <% if hint || error %>
+    <p id="<%= hint_id %>">
+      <% if error %>
+        <strong><%= error %></strong>
+      <% end %>
+      <%= hint %>
+    </p>
+  <% end %>
+</div>

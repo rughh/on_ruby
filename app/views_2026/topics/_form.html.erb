@@ -1,0 +1,19 @@
+<%# locals: (topic:) -%>
+<div class="card">
+  <%= form_with model: topic, class: 'form' do |form| %>
+    <fieldset>
+      <legend><%= t('design_2026.form.kind') %></legend>
+      <% Topic::PROPOSAL_TYPES.each do |type| %>
+        <div class="choice">
+          <%= form.radio_button :proposal_type, type, required: true %>
+          <%= form.label :proposal_type, t("design_2026.form.#{type}"), value: type %>
+        </div>
+      <% end %>
+    </fieldset>
+
+    <%= render 'shared/field', form:, name: :name, label: t('design_2026.form.title'), required: true, maxlength: 255 %>
+    <%= render 'shared/field', form:, name: :description, label: t('design_2026.form.description'), type: :text_area, hint: t('design_2026.form.markdown_html'), required: true, rows: 10 %>
+
+    <%= form.button t(topic.persisted? ? 'design_2026.form.save' : 'design_2026.form.add_topic'), class: 'button button--red' %>
+  <% end %>
+</div>

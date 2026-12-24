@@ -2,8 +2,6 @@
 
 class TopicsController < ApplicationController
   include Design2026
-  # The forms still have the old design
-  skip_before_action :use_new_design, only: %i[new edit]
 
   before_action :authenticate!, only: %i[new edit update create]
   before_action :validate_topic_ownership!, only: %i[edit update]

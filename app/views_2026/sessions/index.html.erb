@@ -1,0 +1,13 @@
+<div class="container page">
+  <p class="page__community"><%= link_to title, root_path %></p>
+  <h1><%= t('login.login') %></h1>
+
+  <div class="card">
+    <p><%= t('design_2026.form.login_text') %></p>
+    <ul class="logins">
+      <% login_providers.each do |provider| %>
+        <li><%= button_to sign_in_label(provider), label_auth_url(provider), class: 'button button--quiet' %></li>
+      <% end %>
+    </ul>
+  </div>
+</div>

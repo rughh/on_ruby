@@ -1,0 +1,58 @@
+<% connected = user.authorizations.map(&:provider) %>
+<div class="container page">
+  <p class="page__community"><%= link_to title, root_path %></p>
+  <h1><%= t('profile.edit') %></h1>
+
+  <div class="details">
+    <div class="details__body">
+      <%= form_with model: user, class: 'form' do |form| %>
+        <%= render 'shared/field', form:, name: :name, label: t('design_2026.form.name'), error: (t('design_2026.form.name_missing') if user.errors[:name].any?), required: true, autocomplete: 'name' %>
+        <%= render 'shared/field', form:, name: :email, label: t('design_2026.email'), type: :email_field, hint: t('design_2026.form.email_hint'), autocomplete: 'email' %>
+        <%= render 'shared/field', form:, name: :description, label: t('design_2026.form.about'), type: :text_area, hint: t('design_2026.form.markdown_html'), rows: 6 %>
+        <%= render 'shared/field', form:, name: :url, label: t('design_2026.website'), inputmode: 'url', autocomplete: 'url' %>
+        <% unless connected.include?('github') %>
+          <%= render 'shared/field', form:, name: :github, label: 'GitHub', hint: 'github.com/…' %>
+        <% end %>
+        <%= render 'shared/field', form:, name: :linkedin, label: 'LinkedIn', hint: 'linkedin.com/in/…' %>
+
+        <fieldset>
+          <legend><%= t('design_2026.form.jobs') %></legend>
+          <%= render 'shared/checkbox', form:, name: :freelancer, label: t('design_2026.form.freelancer') %>
+          <%= render 'shared/checkbox', form:, name: :available, label: t('design_2026.form.available') %>
+          <%= render 'shared/checkbox', form:, name: :hide_jobs, label: t('design_2026.form.hide_jobs') %>
+        </fieldset>
+
+        <%= form.button t('design_2026.form.save'), class: 'button button--red' %>
+      <% end %>
+    </div>
+
+    <aside class="details__aside">
+      <section>
+        <h2 class="heading"><%= t('design_2026.form.logins') %></h2>
+        <ul class="logins">
+          <% login_providers.each do |provider| %>
+            <li>
+              <% if connected.include?(provider) %>
+                <%= t('design_2026.form.connected', provider: provider_name(provider)) %>
+              <% else %>
+                <%= button_to t('design_2026.form.connect', provider: provider_name(provider)), label_auth_url(provider), class: 'button button--quiet' %>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="heading"><%= t('profile.remove_account') %></h2>
+        <% if user.events.any? %>
+          <p><%= t('user.not_removed_organizer') %></p>
+        <% else %>
+          <p><%= t('design_2026.form.delete_text') %></p>
+          <%= button_to t('profile.remove_account'), user, method: :delete, class: 'button button--quiet', data: { confirm: t('design_2026.form.delete_confirm') } %>
+        <% end %>
+      </section>
+    </aside>
+  </div>
+
+  <div class="links"><%= link_to t('login.show_profile'), user_path(user) %></div>
+</div>

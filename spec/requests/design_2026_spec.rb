@@ -25,14 +25,6 @@ describe 'Design 2026', type: :request do
     expect(get_home).not_to include(marker)
   end
 
-  it 'does not change the other pages' do
-    sign_in_via_github(admin: true, super_admin: true)
-    get login_url(subdomain: 'hamburg')
-
-    expect(response).to be_ok
-    expect(response.body).not_to include(marker)
-  end
-
   context 'with a super admin' do
     before { sign_in_via_github(admin: true, super_admin: true) }
 
@@ -231,14 +223,68 @@ describe 'Design 2026', type: :request do
         expect(response.body).to include(marker, 'Virtual Location')
         expect(response.body).not_to include('map_canvas')
       end
+    end
+  end
 
-      it 'keeps the old design for the forms', :aggregate_failures do
-        user = User.find_by!(super_admin: true)
-        [new_topic_url, edit_topic_url(create(:topic, user:)), edit_user_url(user)].each do |url|
-          get url
-          expect(response).to be_ok
-          expect(response.body).not_to include(marker)
+  describe 'the forms' do
+    before { host! 'hamburg.onruby.localhost' }
+
+    it 'keeps the old design for normal admins', :aggregate_failures do
+      sign_in_via_github(admin: true)
+      user = User.find_by!(admin: true)
+
+      [new_topic_url, edit_topic_url(create(:topic, user:)), edit_user_url(user), login_url, email_url].each do |url|
+        get url
+        expect(response).to be_ok, url
+        expect(response.body).not_to include(marker), url
+      end
+    end
+
+    context 'with a super admin' do
+      let(:user) { User.find_by!(super_admin: true) }
+
+      before { sign_in_via_github(admin: true, super_admin: true) }
+
+      it 'renders every form in every language', :aggregate_failures do
+        urls = [new_topic_url, edit_topic_url(create(:topic, user:)), edit_user_url(user), login_url, email_url]
+
+        urls.product(I18n.available_locales).each do |url, locale|
+          get url, params: { locale: }
+
+          expect(response).to be_ok, "#{url} #{locale}"
+          expect(response.body).to include(marker), "#{url} #{locale}"
+          expect(response.body).not_to match(/translation[_ ]missing/i), "#{url} #{locale}"
+
+          page = Nokogiri::HTML(response.body)
+          labels = page.css('label').pluck('for')
+          expect(page.css('input:not([type=hidden]), textarea').pluck('id') - labels).to be_empty, "#{url} #{locale}"
         end
+      end
+
+      it 'sends the same fields as the old forms', :aggregate_failures do
+        get new_topic_url
+        expect(field_names).to match_array(%w[topic[proposal_type] topic[name] topic[description]])
+
+        get edit_user_url(user)
+        expect(field_names).to match_array(%w[name email description url linkedin freelancer available hide_jobs].map { |name| "user[#{name}]" })
+      end
+
+      it 'keeps the address after a failed email login', :aggregate_failures do
+        post email_login_url, params: { email: 'ada@example' }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include(marker, 'value="ada@example"', I18n.t('email_auth.invalid_email', locale: :de))
+      end
+
+      it 'asks for a missing name' do
+        user.update!(name: User::EMPTY_NAME)
+        get edit_user_url(user, locale: 'en')
+
+        expect(response.body).to include('Please tell us your name.', 'aria-invalid="true"')
+      end
+
+      def field_names
+        Nokogiri::HTML(response.body).css('main form.form').css('input, textarea').pluck('name').uniq - %w[_method authenticity_token]
       end
     end
   end

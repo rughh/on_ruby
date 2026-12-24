@@ -1,0 +1,10 @@
+<div class="container page">
+  <p class="page__community"><%= link_to title, root_path %></p>
+  <h1><%= t('topic.edit').upcase_first %></h1>
+
+  <%= render 'form', topic: %>
+
+  <div class="links">
+    <%= link_to t('design_2026.form.cancel'), topic %>
+  </div>
+</div>

@@ -2,6 +2,7 @@
 
 class SessionsController < ApplicationController
   include WithEmailAuth
+  include Design2026
 
   def offline_login
     user = User.find_by(nickname: params[:nickname])
