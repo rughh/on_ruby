@@ -45,6 +45,15 @@ class Event < ApplicationRecord
   end
 
   class << self
+    # The planned events of several communities, the default scopes only know the current one
+    def upcoming_in(labels)
+      Location.unscoped do
+        Topic.unscoped do
+          unscoped.where(label: labels.map(&:label_id), date: 2.hours.ago..).order(:date).includes(:location, topics: :user).load
+        end
+      end
+    end
+
     def duplicate!
       latest  = Event.last
       date    = Whitelabel[:next_event_date] || infer_next_date_from(latest.date)

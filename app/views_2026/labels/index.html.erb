@@ -1,4 +1,8 @@
-<% labels = Whitelabel.labels.select(&:enabled?) %>
+<%
+  labels = Whitelabel.labels.select(&:enabled?)
+  events = Event.upcoming_in(labels)
+  regular_dates = next_regular_dates(labels.reject { |label| events.any? { |event| event.label == label.label_id } })
+%>
 <header class="hero container">
   <div class="hero__text">
     <h1><%= t('design_2026.landing.title') %></h1>
@@ -8,21 +12,58 @@
   <%= image_tag 'birds/bullfinch_idle.png', alt: '', class: 'hero__logo hero__logo--bird' %>
 </header>
 
-<section class="container" id="dates" aria-labelledby="dates-heading">
-  <div class="card">
-    <h2 id="dates-heading" class="heading"><%= t('design_2026.landing.next_dates') %></h2>
+<div class="container" id="dates">
+  <div class="card dates">
+    <% if events.any? %>
+      <section aria-labelledby="upcoming-heading">
+        <h2 id="upcoming-heading" class="heading"><%= t('design_2026.landing.upcoming') %></h2>
 
-    <ul class="grid grid--narrow dates">
-      <% next_regular_dates(labels).each do |label, date| %>
-        <li class="linked">
-          <p class="date"><%= l(date, format: :design_2026_short) %></p>
-          <h3><%= link_to t("label.#{label.label_id}.title"), label_url(label) %></h3>
-          <p><%= t("label.#{label.label_id}.city") %>, <%= l(date, format: :design_2026_time) %></p>
-        </li>
-      <% end %>
-    </ul>
+        <ul class="grid">
+          <% events.each do |event| %>
+            <% label = Whitelabel.find_label(event.label) %>
+            <% date = event.date.in_time_zone(label.default_time_zone) %>
+            <% in_community(label) do %>
+              <li class="linked">
+                <p class="date"><%= l(date, format: :design_2026_short) %></p>
+                <h3><%= link_to t("label.#{label.label_id}.title"), community_event_url(label, event) %></h3>
+                <p>
+                  <%= t("label.#{label.label_id}.city") %>, <%= l(date, format: :design_2026_time) %>
+                  <% if event.location %>
+                    <br><%= event.location.name %>
+                  <% end %>
+                </p>
+
+                <% if event.topics.any? %>
+                  <ul class="proposals">
+                    <% event.topics.each do |topic| %>
+                      <li><strong><%= topic.name %></strong><br><%= user_name(topic.user) %></li>
+                    <% end %>
+                  </ul>
+                <% end %>
+              </li>
+            <% end %>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+
+    <% if regular_dates.any? %>
+      <section aria-labelledby="regular-heading">
+        <h2 id="regular-heading" class="heading"><%= t('design_2026.landing.regular') %></h2>
+
+        <ul class="grid grid--narrow">
+          <% regular_dates.each do |label, date| %>
+            <li class="linked">
+              <p class="date date--regular"><%= l(date, format: :design_2026_short) %></p>
+              <h3><%= link_to t("label.#{label.label_id}.title"), label_url(label) %></h3>
+              <p><%= t("label.#{label.label_id}.city") %>, <%= l(date, format: :design_2026_time) %></p>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
   </div>
-</section>
+</div>
 
 <section class="container section" id="communities" aria-labelledby="communities-heading">
   <h2 id="communities-heading" class="section-title"><%= t('design_2026.landing.active') %></h2>
