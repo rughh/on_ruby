@@ -7,6 +7,14 @@ module Design2026Helper
     'OpenStreetMap' => 'https://www.openstreetmap.org/directions?to=',
   }.freeze
 
+  def provider_name(provider)
+    { 'github' => 'GitHub', 'google_oauth2' => 'Google' }.fetch(provider) { t('design_2026.email') }
+  end
+
+  def sign_in_label(provider)
+    t('design_2026.sign_in_with', provider: provider_name(provider))
+  end
+
   def route_links(location)
     ROUTE_SERVICES.transform_values { |url| "#{url}#{ERB::Util.url_encode(location.address)}" }
   end
@@ -56,7 +64,7 @@ module Design2026Helper
     {
       'Discord' => Whitelabel[:discord],
       'Bluesky' => bluesky_url,
-      'E-Mail' => "mailto:#{Whitelabel[:email]}",
+      t('design_2026.email') => "mailto:#{Whitelabel[:email]}",
       t('design_2026.mailing_list') => mailing_list_url,
       'GitHub' => (github_url if Whitelabel[:github_org].present? && Whitelabel[:github_repo].present?),
       'Code of Conduct' => Whitelabel[:coc],

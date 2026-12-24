@@ -107,7 +107,7 @@ a {
   }
 }
 
-:is(a, button, summary):focus-visible {
+:is(a, button, summary, input, textarea):focus-visible {
   outline: 3px solid var(--ruby);
   outline-offset: 3px;
 }
@@ -227,6 +227,101 @@ img {
       color: var(--white);
     }
   }
+
+  &--quiet {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--ink);
+
+    &:hover {
+      border-color: var(--ruby);
+      color: var(--ruby);
+    }
+  }
+}
+
+// Forms
+
+p + .button_to {
+  margin-top: var(--space-s);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-l);
+  max-width: 640px;
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  :is(legend, .field label) {
+    padding: 0;
+    color: var(--ink);
+    font-weight: var(--bold);
+  }
+
+  strong {
+    color: var(--ruby);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+
+  :is(input, textarea) {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px var(--space-s);
+    background: var(--white);
+    border: 1px solid var(--text);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  [aria-invalid] {
+    border-color: var(--ruby);
+  }
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+
+  label {
+    padding-block: 10px;
+    cursor: pointer;
+  }
+
+  input {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--ruby);
+  }
+}
+
+.logins {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+  padding: 0;
+  list-style: none;
 }
 
 .avatar {

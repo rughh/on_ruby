@@ -1,0 +1,10 @@
+<div class="container page">
+  <p class="page__community"><%= link_to title, root_path %></p>
+  <h1><%= t('home.add_topic') %></h1>
+
+  <%= render 'form', topic: %>
+
+  <div class="links">
+    <%= link_to t('topic.all_topics'), topics_path %>
+  </div>
+</div>
