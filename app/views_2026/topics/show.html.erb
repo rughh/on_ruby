@@ -1,0 +1,62 @@
+<div class="container page">
+  <p class="page__community"><%= link_to title, root_path %></p>
+  <h1><%= topic.name %></h1>
+
+  <article class="details">
+    <div class="details__body">
+      <%= markdown(topic.description) %>
+
+      <% if topic.materials.any? %>
+        <section aria-labelledby="materials-heading">
+          <h2 id="materials-heading" class="heading"><%= t('main.materials') %></h2>
+          <%= render 'shared/materials', materials: topic.materials %>
+        </section>
+      <% end %>
+    </div>
+
+    <aside class="details__aside">
+      <div class="person">
+        <%= avatar(topic.user) %>
+        <% if topic.event %>
+          <p class="meta"><%= link_to user_name(topic.user), topic.user %></p>
+        <% else %>
+          <p><%= proposal_description(topic) %></p>
+        <% end %>
+      </div>
+
+      <div>
+        <h2 class="heading"><%= t('design_2026.meetup') %></h2>
+        <% if topic.event %>
+          <p class="meta">
+            <%= link_to topic.event.name, topic.event %><br>
+            <%= l(topic.event.date, format: event_date_format(topic.event)) %>
+            <% if topic.event.location %>
+              <br><%= link_to topic.event.location.name, topic.event.location %>
+            <% end %>
+          </p>
+        <% else %>
+          <p><%= t('design_2026.unscheduled') %></p>
+        <% end %>
+      </div>
+    </aside>
+
+    <section class="details__attendees" aria-labelledby="likes-heading">
+      <div class="details__attendees-header">
+        <h2 id="likes-heading" class="section-title"><%= t('design_2026.likes', count: topic.likes.size) %></h2>
+        <%= render 'like', topic: %>
+      </div>
+
+      <% if topic.likes.any? %>
+        <%= render 'shared/people', users: User.where(id: topic.likes.select(:user_id)).with_counts %>
+      <% end %>
+    </section>
+  </article>
+
+  <div class="links">
+    <% if signed_in? && topic.user == current_user %>
+      <%= link_to t('topic.edit').upcase_first, edit_topic_path(topic) %>
+    <% end %>
+    <%= link_to t('topic.all_topics'), topics_path %>
+    <%= link_to t('design_2026.propose_talk'), new_topic_path %>
+  </div>
+</div>

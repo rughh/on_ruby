@@ -27,7 +27,7 @@ describe 'Design 2026', type: :request do
 
   it 'does not change the other pages' do
     sign_in_via_github(admin: true, super_admin: true)
-    get topics_url(subdomain: 'hamburg')
+    get login_url(subdomain: 'hamburg')
 
     expect(response).to be_ok
     expect(response.body).not_to include(marker)
@@ -162,6 +162,82 @@ describe 'Design 2026', type: :request do
           get events_url(subdomain: 'hamburg', format:)
           expect(response).to be_ok
           expect(response.body).not_to include('<html')
+        end
+      end
+    end
+  end
+
+  describe 'the topic, person and location pages' do
+    let(:speaker) { create(:user, name: 'Ada Example', github: 'ada') }
+    let(:location) { create(:location, name: 'Ruby Office') }
+    let(:event) { create(:event, location:, user: speaker, date: Time.zone.local(2026, 6, 10, 19)) }
+    let(:topic) { create(:topic, name: 'Forking <Rails>', event:, user: speaker) }
+    let(:urls) do
+      [
+        topics_url, topic_url(topic), users_url, user_url(speaker),
+        locations_url, location_url(location), none_locations_url
+      ]
+    end
+
+    before { host! 'hamburg.onruby.localhost' }
+
+    it 'keeps the old design for normal admins' do
+      sign_in_via_github(admin: true)
+
+      urls.each do |url|
+        get url
+        expect(response).to be_ok
+        expect(response.body).not_to include(marker)
+      end
+    end
+
+    context 'with a super admin' do
+      before { sign_in_via_github(admin: true, super_admin: true) }
+
+      it 'renders every page in every language', :aggregate_failures do
+        create(:participant, event:, user: speaker)
+        create(:like, topic:, user: create(:user))
+
+        urls.product(I18n.available_locales).each do |url, locale|
+          get url, params: { locale: }
+
+          expect(response).to be_ok, "#{url} #{locale}"
+          expect(response.body).to include(marker), "#{url} #{locale}"
+          expect(response.body).not_to match(/translation[_ ]missing/i), "#{url} #{locale}"
+          expect(response.body.scan('<h1').size).to eq(1), "#{url} #{locale}"
+        end
+      end
+
+      it 'shows a topic with its likes', :aggregate_failures do
+        get topic_url(topic, locale: 'en')
+        expect(response.body).to include('Forking &lt;Rails&gt;', 'No likes yet', 'Like</button>', 'Wednesday, 10 June 2026, 19:00')
+
+        create(:like, topic:, user: User.find_by!(super_admin: true))
+        get topic_url(topic, locale: 'en')
+        expect(response.body).to include('One person likes this', 'Unlike</button>')
+      end
+
+      it 'shows a person', :aggregate_failures do
+        topic
+        get user_url(speaker, locale: 'en')
+
+        expect(response.body).to include('Ada Example', 'https://github.com/ada', 'Hosted meetups', '10 June 2026')
+        expect(response.body).not_to include(edit_user_path(speaker))
+      end
+
+      it 'shows a virtual location without a map', :aggregate_failures do
+        get location_url(create(:virtual_location), locale: 'en')
+
+        expect(response.body).to include(marker, 'Virtual Location')
+        expect(response.body).not_to include('map_canvas')
+      end
+
+      it 'keeps the old design for the forms', :aggregate_failures do
+        user = User.find_by!(super_admin: true)
+        [new_topic_url, edit_topic_url(create(:topic, user:)), edit_user_url(user)].each do |url|
+          get url
+          expect(response).to be_ok
+          expect(response.body).not_to include(marker)
         end
       end
     end

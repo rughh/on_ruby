@@ -62,7 +62,8 @@ h1 {
   text-wrap: balance;
 }
 
-h3 {
+h3,
+.heading {
   color: var(--ink);
   font-size: var(--size-large);
   font-weight: var(--bold);
@@ -156,6 +157,9 @@ img {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: var(--space-s);
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
 
   &--narrow {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
@@ -262,8 +266,22 @@ main:focus {
   padding-top: var(--space-l);
 
   h1 {
-    margin-bottom: var(--space-l);
+    margin-bottom: var(--space-m);
+    font-size: var(--size-title);
+    line-height: 1.2;
     overflow-wrap: anywhere;
+  }
+
+  &__section {
+    padding-top: var(--space-xl);
+  }
+
+  &__header {
+    margin-block: var(--space-xs) var(--space-m);
+
+    h1 {
+      margin: 0;
+    }
   }
 
   > .links {
@@ -492,7 +510,11 @@ main:focus {
   gap: var(--space-l) var(--space-xl);
   padding: var(--space-l);
   background: var(--white);
-  border-radius: 0 0 var(--radius) var(--radius);
+  border-radius: var(--radius);
+
+  .bar + & {
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
 
   &__body {
     flex: 3 1 440px;
@@ -500,6 +522,14 @@ main:focus {
     flex-direction: column;
     gap: var(--space-l);
     min-width: 0;
+
+    .route {
+      margin: 0;
+    }
+
+    .route__map {
+      height: 440px;
+    }
 
     > .talks {
       padding-top: var(--space-l);
@@ -700,6 +730,10 @@ main:focus {
   margin-top: var(--space-s);
   padding: 0;
   list-style: none;
+}
+
+.heading + p {
+  margin-top: var(--space-xs);
 }
 
 .card h3 + p {

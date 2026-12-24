@@ -1,0 +1,9 @@
+<%# locals: (topics:) -%>
+<ul class="proposals">
+  <% topics.each do |topic| %>
+    <li>
+      <%= link_to topic.name, topic %><br>
+      <%= proposal_description(topic) %>
+    </li>
+  <% end %>
+</ul>

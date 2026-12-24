@@ -1,0 +1,21 @@
+<div class="container page">
+  <p class="page__community"><%= link_to title, root_path %></p>
+  <h1><%= t('design_2026.where') %></h1>
+
+  <% if locations.any?(&:geocoded?) %>
+    <div class="places"><div class="places__map"><%= map(locations) %></div></div>
+  <% end %>
+
+  <section class="page__section" aria-labelledby="locations-heading">
+    <h2 id="locations-heading" class="section-title"><%= t('design_2026.all_locations') %></h2>
+    <ul class="grid">
+      <% locations.each do |location| %>
+        <li><%= render 'shared/place', location: %></li>
+      <% end %>
+    </ul>
+  </section>
+
+  <div class="links">
+    <%= link_to t('design_2026.offer_location'), none_locations_path %>
+  </div>
+</div>

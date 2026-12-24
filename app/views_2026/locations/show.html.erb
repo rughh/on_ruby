@@ -1,0 +1,57 @@
+<% events = location.events.ordered.page(params[:page]) %>
+<div class="container page">
+  <p class="page__community"><%= link_to title, root_path %></p>
+  <h1><%= location.name %></h1>
+
+  <div class="details">
+    <div class="details__body">
+      <% if location.virtual? %>
+        <p><%= t('location.virtual_location') %></p>
+      <% else %>
+        <%= render 'shared/route', location: %>
+      <% end %>
+    </div>
+
+    <aside class="details__aside">
+      <% unless location.virtual? %>
+        <div>
+          <h2 class="heading"><%= t('design_2026.address') %></h2>
+          <p>
+            <%= "#{location.street} #{location.house_number}" %><br>
+            <%= "#{location.zip} #{location.city}" %>
+          </p>
+          <%= wheelmap_badge(location) %>
+        </div>
+      <% end %>
+
+      <div>
+        <h2 class="heading"><%= t('design_2026.website') %></h2>
+        <p class="meta"><%= link_to location.nice_url || location.url, location.url, target: '_blank', rel: 'noopener' %></p>
+      </div>
+
+      <% if location.jobs.any? %>
+        <div>
+          <h2 class="heading"><%= t('location.job_offers') %></h2>
+          <ul class="proposals">
+            <% location.jobs.each do |job| %>
+              <li><%= link_to job.name, job.url, target: '_blank', rel: 'noopener' %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+    </aside>
+  </div>
+
+  <% if events.any? %>
+    <section class="page__section" aria-labelledby="events-heading">
+      <h2 id="events-heading" class="section-title"><%= t('design_2026.meetups_here') %></h2>
+      <%= render 'shared/meetups', events: events.includes(:location, :participants, topics: :user) %>
+      <%= paginate events %>
+    </section>
+  <% end %>
+
+  <div class="links">
+    <%= link_to t('design_2026.all_locations'), locations_path %>
+    <%= link_to t('design_2026.offer_location'), none_locations_path %>
+  </div>
+</div>

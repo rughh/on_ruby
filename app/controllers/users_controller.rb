@@ -2,6 +2,10 @@
 
 class UsersController < ApplicationController
   include IcalHelper
+  include Design2026
+  # The form still has the old design
+  skip_before_action :use_new_design, only: :edit
+
   before_action :authenticate_current_user!, only: %i[edit update]
 
   expose(:user, find: ->(id, scope) { scope.from_slug(id) })

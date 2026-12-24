@@ -1,0 +1,9 @@
+<%# locals: (events:) -%>
+<ul class="grid">
+  <% events.each do |event| %>
+    <li>
+      <%= link_to event.name, event %><br>
+      <%= l(event.date, format: :design_2026_date) %>
+    </li>
+  <% end %>
+</ul>

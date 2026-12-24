@@ -1,0 +1,92 @@
+<%
+  links = {
+    'GitHub' => ("https://github.com/#{user.github}" if user.github?),
+    'LinkedIn' => ("https://www.linkedin.com/in/#{user.linkedin}" if user.linkedin?),
+    t('design_2026.website') => user.url,
+  }.compact_blank
+  facts = [
+    (t('design_2026.organizer') if user.organizer?),
+    (user.nickname unless user.hide_nickname?),
+    user.location.presence,
+    (t('profile.freelancer') if user.freelancer?),
+    (t('profile.available') if user.available?),
+  ].compact
+  topics = user.topics.includes(:event)
+  liked_topics = user.liked_topics.includes(:event)
+  lists = {
+    t('design_2026.hosted') => user.events.reorder(date: :desc),
+    t('design_2026.visited') => user.participations.reorder(date: :desc),
+  }
+%>
+<div class="container page">
+  <p class="page__community"><%= link_to title, root_path %></p>
+
+  <header class="person page__header">
+    <%= avatar(user) %>
+    <div>
+      <h1><%= user_name(user) %></h1>
+      <p><%= facts.join(', ') %></p>
+    </div>
+  </header>
+
+  <% if user.description.present? || links.any? || topics.any? || user.materials.any? || liked_topics.any? %>
+    <div class="details">
+      <div class="details__body">
+        <%= markdown(user.description.presence) %>
+
+        <% { t('main.topics') => topics, t('design_2026.liked_topics') => liked_topics }.each do |heading, list| %>
+          <% if list.any? %>
+            <section>
+              <h2 class="heading"><%= heading %></h2>
+              <ul class="proposals">
+                <% list.each do |topic| %>
+                  <li>
+                    <%= link_to topic.name, topic %><br>
+                    <%= topic.event ? l(topic.event.date, format: :design_2026_date) : t('design_2026.unscheduled') %>
+                  </li>
+                <% end %>
+              </ul>
+            </section>
+          <% end %>
+        <% end %>
+
+        <% if user.materials.any? %>
+          <section>
+            <h2 class="heading"><%= t('main.materials') %></h2>
+            <ul class="proposals">
+              <% user.materials.each do |material| %>
+                <li><%= link_to material.name, material.url, target: '_blank', rel: 'noopener' %></li>
+              <% end %>
+            </ul>
+          </section>
+        <% end %>
+      </div>
+
+      <% if links.any? %>
+        <aside class="details__aside">
+          <div class="links links--stacked">
+            <% links.each do |name, url| %>
+              <%= link_to name, url, rel: 'nofollow noopener noreferrer ugc' %>
+            <% end %>
+          </div>
+        </aside>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% lists.each do |heading, events| %>
+    <% if events.any? %>
+      <section class="page__section">
+        <h2 class="section-title"><%= heading %></h2>
+        <%= render 'shared/event_list', events: %>
+      </section>
+    <% end %>
+  <% end %>
+
+  <div class="links">
+    <% if user == current_user %>
+      <%= link_to t('profile.edit'), edit_user_path(user) %>
+    <% end %>
+    <%= link_to t('home.all_people'), users_path %>
+  </div>
+</div>
