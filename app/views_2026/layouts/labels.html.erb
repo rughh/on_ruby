@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+<html lang="<%= I18n.locale %>">
+  <head>
+    <%= render 'application/meta' %>
+    <%= tag.link rel: :canonical, href: 'https://www.onruby.eu/' %>
+    <%= browser_icon %>
+    <%= touch_icon %>
+    <%= csrf_meta_tag %>
+    <%= stylesheet_link_tag :fonts, :design_2026 %>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#content"><%= t('design_2026.skip') %></a>
+
+    <nav class="nav container" id="nav" aria-label="<%= t('design_2026.navigation') %>">
+      <%= link_to landing_page_url, class: 'nav__brand' do %>
+        <%= image_tag 'onruby_logo.svg', alt: '', width: 40, height: 40 %>
+        OnRuby
+      <% end %>
+
+      <div class="nav__links">
+        <%= link_to t('design_2026.landing.dates'), '#dates' %>
+        <%= link_to t('design_2026.landing.communities'), '#communities' %>
+        <%= link_to t('design_2026.landing.start'), '#start' %>
+        <%= render 'application/languages' %>
+      </div>
+    </nav>
+
+    <main id="content" tabindex="-1"><%= yield %></main>
+
+    <footer class="footer footer--landing">
+      <div class="footer__line">
+        <div class="container footer__landing">
+          <%= link_to 'https://appsignal.com', class: 'footer__sponsor', target: '_blank', rel: 'noopener' do %>
+            <%= t('footer.sponsored_by') %>
+            <%= image_tag 'labels/hamburg/sponsors/appsignal.png', alt: 'AppSignal', width: 150 %>
+          <% end %>
+
+          <div class="links">
+            <%= link_to t('design_2026.patron'), 'https://www.patreon.com/on_ruby' %>
+            <%= link_to t('design_2026.fork'), 'https://github.com/phoet/on_ruby' %>
+            <%= link_to 'Status', 'https://status.onruby.eu/' %>
+            <%= link_to 'Ruby Berlin e.V.', 'http://rubyberlin.org/' %>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -5,6 +5,7 @@ de:
       design_2026_full: "%A, %-d. %B %Y, %H:%M"
       design_2026_short: "%-d. %b"
       design_2026_date: "%-d. %B %Y"
+      design_2026_time: "%A, %H:%M"
   design_2026:
     language: "Sprache: %{language}"
     skip: "Zum Inhalt springen"
@@ -101,3 +102,17 @@ de:
       login_text: "Mit einem Konto kannst du an Treffen teilnehmen und Vorträge vorschlagen. Es wird bei der ersten Anmeldung angelegt."
       login_hint: "Wir schicken dir einen Link, mit dem du dich anmeldest. Er ist 15 Minuten gültig."
       send_link: "Link schicken"
+    countries:
+      DE: "Deutschland"
+      ES: "Spanien"
+      EE: "Estland"
+    landing:
+      title: "Finde deine Ruby-Community vor Ort"
+      text: "OnRuby ist das Open-Source-Zuhause für lokale Ruby- und Rails-Usergroups in Europa. Entdecke Treffen, Vorträge und andere Rubyists in deiner Nähe."
+      dates: "Termine"
+      communities: "Communities"
+      start: "Gruppe gründen"
+      next_dates: "Nächste reguläre Termine"
+      active: "Aktive Communities"
+      missing: "Fehlt deine Stadt?"
+      missing_text: "Bring deine lokale Ruby-Usergroup mit einem Pull Request zu OnRuby."

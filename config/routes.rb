@@ -69,6 +69,9 @@ OnRuby::Application.routes.draw do
 
   get '/discord/callback', to: 'discord#callback', as: :discord_callback
 
+  # Nobody can sign in on the main domain, so super admins see the new landing page here
+  get '/communities', to: 'labels#index', as: :communities
+
   constraints MainDomainConstraint.new do
     get '/', to: 'labels#index', as: :labels
   end

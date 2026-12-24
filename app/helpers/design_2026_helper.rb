@@ -7,6 +7,33 @@ module Design2026Helper
     'OpenStreetMap' => 'https://www.openstreetmap.org/directions?to=',
   }.freeze
 
+  # The preview for super admins, has to become https://www.onruby.eu when the design goes live
+  def landing_page_url
+    communities_path
+  end
+
+  # Regular dates only, communities with a custom rhythm don't have a date that can be calculated
+  def next_regular_dates(labels, limit: 4)
+    labels.reject(&:custom_recurring)
+          .filter_map { |label| [label, label.next_event_date] if label.next_event_date }
+          .sort_by(&:last).first(limit)
+  end
+
+  def community_place(label)
+    country = t("design_2026.countries.#{label.country_code}", default: label.country)
+
+    "#{t("label.#{label.label_id}.city")}, #{country}"
+  end
+
+  # The translation of a custom rhythm depends on the current label
+  def community_rhythm(label)
+    current = Whitelabel.label
+    Whitelabel.label = label
+    label.localized_recurring&.upcase_first
+  ensure
+    Whitelabel.label = current
+  end
+
   def provider_name(provider)
     { 'github' => 'GitHub', 'google_oauth2' => 'Google' }.fetch(provider) { t('design_2026.email') }
   end

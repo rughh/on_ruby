@@ -1,0 +1,45 @@
+<% labels = Whitelabel.labels.select(&:enabled?) %>
+<header class="hero container">
+  <div class="hero__text">
+    <h1><%= t('design_2026.landing.title') %></h1>
+    <p class="lead"><%= t('design_2026.landing.text') %></p>
+  </div>
+
+  <%= image_tag 'birds/bullfinch_idle.png', alt: '', class: 'hero__logo hero__logo--bird' %>
+</header>
+
+<section class="container" id="dates" aria-labelledby="dates-heading">
+  <div class="card">
+    <h2 id="dates-heading" class="heading"><%= t('design_2026.landing.next_dates') %></h2>
+
+    <ul class="grid grid--narrow dates">
+      <% next_regular_dates(labels).each do |label, date| %>
+        <li class="linked">
+          <p class="date"><%= l(date, format: :design_2026_short) %></p>
+          <h3><%= link_to t("label.#{label.label_id}.title"), label_url(label) %></h3>
+          <p><%= t("label.#{label.label_id}.city") %>, <%= l(date, format: :design_2026_time) %></p>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</section>
+
+<section class="container section" id="communities" aria-labelledby="communities-heading">
+  <h2 id="communities-heading" class="section-title"><%= t('design_2026.landing.active') %></h2>
+
+  <ul class="grid grid--narrow">
+    <% labels.each do |label| %>
+      <li class="card community linked">
+        <%= image_tag label_logo_asset(label.label_id), alt: '', class: 'community__logo' %>
+        <h3><%= link_to t("label.#{label.label_id}.title"), label_url(label) %></h3>
+        <p><%= community_place(label) %></p>
+        <p class="community__rhythm"><%= community_rhythm(label) %></p>
+      </li>
+    <% end %>
+
+    <li class="card community community--start linked" id="start">
+      <h3><%= link_to t('design_2026.landing.missing'), 'https://github.com/phoet/on_ruby#the-guide-to-your-rug' %></h3>
+      <p><%= t('design_2026.landing.missing_text') %></p>
+    </li>
+  </ul>
+</section>

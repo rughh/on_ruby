@@ -289,6 +289,48 @@ describe 'Design 2026', type: :request do
     end
   end
 
+  describe 'the landing page' do
+    it 'keeps the old design for everyone else', :aggregate_failures do
+      host! 'www.onruby.test'
+      get '/'
+      expect(response).to be_ok
+      expect(response.body).not_to include(marker)
+
+      host! 'hamburg.onruby.test'
+      sign_in_via_github(admin: true)
+      get communities_path
+      expect(response).to be_ok
+      expect(response.body).not_to include(marker)
+    end
+
+    context 'with a super admin' do
+      before { sign_in_via_github(admin: true, super_admin: true) }
+
+      it 'shows every community in every language', :aggregate_failures do
+        I18n.available_locales.each do |locale|
+          get communities_path(locale:)
+
+          expect(response).to be_ok, locale.to_s
+          expect(response.body).to include(marker, 'href="https://www.onruby.eu/"'), locale.to_s
+          expect(response.body).not_to match(/translation[_ ]missing/i), locale.to_s
+
+          page = Nokogiri::HTML(response.body)
+          expect(page.css('.community__logo').size).to eq(Whitelabel.labels.count(&:enabled?))
+          expect(page.css('.community__rhythm').map(&:text)).to all(be_present)
+          expect(page.css('.community h3').text).to include('Hamburg on Ruby', 'Tallinn Ruby Usergroup')
+        end
+      end
+
+      it 'lists the next regular dates in order' do
+        travel_to Time.zone.local(2027, 1, 2, 12) do
+          get communities_path(locale: 'en')
+        end
+
+        expect(Nokogiri::HTML(response.body).css('.dates .date').map(&:text)).to eq(['7 Jan', '13 Jan', '21 Jan', '26 Jan'])
+      end
+    end
+  end
+
   describe 'every community in every language' do
     it 'renders without missing translations', :aggregate_failures do
       sign_in_via_github(admin: true, super_admin: true)
