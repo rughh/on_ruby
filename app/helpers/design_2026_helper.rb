@@ -7,9 +7,11 @@ module Design2026Helper
     'OpenStreetMap' => 'https://www.openstreetmap.org/directions?to=',
   }.freeze
 
-  # The preview for super admins, has to become https://www.onruby.eu when the design goes live
+  # The token isn't needed anymore when the design goes live
   def landing_page_url
-    communities_path
+    host = Rails.env.development? ? 'http://www.onruby.localhost:3000' : 'https://www.onruby.eu'
+
+    "#{host}/?#{{ design: Design2026.preview_token }.to_query}"
   end
 
   # Regular dates only, communities with a custom rhythm don't have a date that can be calculated

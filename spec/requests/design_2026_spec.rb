@@ -290,25 +290,45 @@ describe 'Design 2026', type: :request do
   end
 
   describe 'the landing page' do
-    it 'keeps the old design for everyone else', :aggregate_failures do
-      host! 'www.onruby.test'
-      get '/'
-      expect(response).to be_ok
-      expect(response.body).not_to include(marker)
+    before { host! 'www.onruby.test' }
 
-      host! 'hamburg.onruby.test'
-      sign_in_via_github(admin: true)
-      get communities_path
-      expect(response).to be_ok
+    it 'keeps the old design for visitors', :aggregate_failures do
+      [nil, '', 'true', { a: 1 }, Rails.application.message_verifier(:other).generate(true)].each do |token|
+        get labels_path, params: { design: token }
+
+        expect(response).to be_ok
+        expect(response.body).not_to include(marker)
+      end
+    end
+
+    it 'does not accept an old token' do
+      token = Design2026.preview_token
+      travel 2.days
+      get labels_path, params: { design: token }
+
       expect(response.body).not_to include(marker)
     end
 
-    context 'with a super admin' do
-      before { sign_in_via_github(admin: true, super_admin: true) }
+    it 'shows the new design after a super admin followed the link of a community', :aggregate_failures do
+      host! 'hamburg.onruby.test'
+      sign_in_via_github(admin: true, super_admin: true)
+      get root_path
+      link = Nokogiri::HTML(response.body).at_css('.nav__brand')[:href]
+
+      host! 'www.onruby.eu'
+      get URI.parse(link).request_uri
+      expect(response).to redirect_to('http://www.onruby.eu/')
+
+      follow_redirect!
+      expect(response.body).to include(marker, 'class="nav__brand" href="/"')
+    end
+
+    context 'with a preview' do
+      before { get labels_path, params: { design: Design2026.preview_token } }
 
       it 'shows every community in every language', :aggregate_failures do
         I18n.available_locales.each do |locale|
-          get communities_path(locale:)
+          get labels_path(locale:)
 
           expect(response).to be_ok, locale.to_s
           expect(response.body).to include(marker, 'href="https://www.onruby.eu/"'), locale.to_s
@@ -323,7 +343,7 @@ describe 'Design 2026', type: :request do
 
       it 'lists the next regular dates in order' do
         travel_to Time.zone.local(2027, 1, 2, 12) do
-          get communities_path(locale: 'en')
+          get labels_path(locale: 'en')
         end
 
         expect(Nokogiri::HTML(response.body).css('.dates .date').map(&:text)).to eq(['7 Jan', '13 Jan', '21 Jan', '26 Jan'])
