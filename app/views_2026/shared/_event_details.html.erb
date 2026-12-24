@@ -1,4 +1,4 @@
-<article class="details">
+<div class="details">
   <div class="details__body">
     <%= markdown(event.description) %>
 
@@ -13,8 +13,25 @@
     <% if event.topics.any? %>
       <section class="talks" aria-label="<%= t('main.topics') %>">
         <% event.topics.includes(:user).each do |topic| %>
-          <%= render 'talk', topic: %>
+          <%= render 'shared/talk', topic: %>
         <% end %>
+      </section>
+    <% end %>
+
+    <% if event.materials.any? %>
+      <section aria-labelledby="materials-heading">
+        <h3 id="materials-heading"><%= t('main.materials') %></h3>
+        <ul class="proposals">
+          <% event.materials.each do |material| %>
+            <li>
+              <%= link_to material.name, material.url, target: '_blank', rel: 'noopener' %>
+              <% if material.user %>
+                <br><%= user_name(material.user) %>
+              <% end %>
+              <%= material_preview(material) %>
+            </li>
+          <% end %>
+        </ul>
       </section>
     <% end %>
   </div>
@@ -70,8 +87,14 @@
   <% if attendees.any? %>
     <section class="details__attendees" aria-labelledby="attendees-heading">
       <div class="details__attendees-header">
-        <h3 id="attendees-heading" class="section-title"><%= t('design_2026.coming', count: attendees.size) %></h3>
-        <% unless signed_in? && current_user.participates?(event) %>
+        <div>
+          <h3 id="attendees-heading" class="section-title"><%= t(event.end_date.future? ? 'design_2026.coming' : 'design_2026.attended', count: attendees.size) %></h3>
+          <% if event.limit.to_i.positive? %>
+            <p><%= seats(event) %></p>
+          <% end %>
+        </div>
+
+        <% if event.end_date.future? && !(signed_in? && current_user.participates?(event)) %>
           <%= participation_link(event, link_class: 'button button--red') %>
         <% end %>
       </div>
@@ -89,4 +112,4 @@
       </ul>
     </section>
   <% end %>
-</article>
+</div>

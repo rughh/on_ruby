@@ -234,6 +234,72 @@ img {
   object-fit: cover;
 }
 
+.skip-link {
+  position: absolute;
+  z-index: 3;
+  top: var(--space-xs);
+  left: var(--space-m);
+  padding: var(--space-xs) var(--space-s);
+  background: var(--white);
+  border-radius: var(--radius);
+
+  &:not(:focus) {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
+
+main:focus {
+  outline: none;
+}
+
+// Every page except the home page
+.page {
+  padding-top: var(--space-l);
+
+  h1 {
+    margin-bottom: var(--space-l);
+    overflow-wrap: anywhere;
+  }
+
+  > .links {
+    margin-top: var(--space-s);
+  }
+
+  &__community a {
+    color: var(--ink);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--ruby);
+    }
+  }
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-m);
+  margin-top: var(--space-s);
+  padding: 0;
+  list-style: none;
+  line-height: 44px;
+
+  a {
+    display: block;
+    min-width: 24px;
+    text-align: center;
+  }
+
+  [aria-current] {
+    font-weight: var(--bold);
+  }
+}
+
 // Navigation
 
 .nav {
@@ -655,6 +721,15 @@ img {
 
   &__date {
     flex: 0 0 136px;
+
+    .date {
+      color: var(--ruby);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--ink);
+      }
+    }
   }
 
   .talks {

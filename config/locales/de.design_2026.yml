@@ -2,9 +2,11 @@ de:
   time:
     formats:
       design_2026_long: "%A, %-d. %B, %H:%M"
+      design_2026_full: "%A, %-d. %B %Y, %H:%M"
       design_2026_short: "%-d. %b"
   design_2026:
     language: "Sprache: %{language}"
+    skip: "Zum Inhalt springen"
     navigation: "Hauptmenü"
     rhythm: "Unsere Treffen: %{recurring}."
     welcome: "Alle sind willkommen, mit oder ohne Ruby-Erfahrung."
@@ -37,3 +39,11 @@ de:
     meetups:
       one: "1 Treffen"
       other: "%{count} Treffen"
+    calendar_all: "Kalender abonnieren"
+    calendar_mine: "Kalender meiner Treffen"
+    pages: "Seiten"
+    previous: "Zurück"
+    next: "Weiter"
+    attended:
+      one: "Eine Person war da"
+      other: "%{count} Leute waren da"

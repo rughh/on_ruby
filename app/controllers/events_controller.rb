@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class EventsController < ApplicationController
+  include Design2026
   include IcalHelper
 
   expose(:events) { Event.ordered.page(params[:page]) }

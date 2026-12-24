@@ -1,0 +1,15 @@
+<div class="container page">
+  <p class="page__community"><%= link_to title, root_path %></p>
+  <h1><%= t('main.events') %></h1>
+
+  <%= render 'shared/meetups', events: events.includes(:location, :participants, topics: :user) %>
+  <%= paginate events %>
+
+  <div class="links">
+    <%= link_to t('design_2026.calendar_all'), events_url(format: :ics, protocol: 'webcal') %>
+    <% if signed_in? %>
+      <%= link_to t('design_2026.calendar_mine'), calendar_user_url(id: current_user, format: :ics, protocol: 'webcal') %>
+    <% end %>
+    <%= link_to 'RSS', events_url(format: :xml) %>
+  </div>
+</div>

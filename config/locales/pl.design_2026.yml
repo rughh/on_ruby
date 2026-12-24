@@ -2,9 +2,11 @@ pl:
   time:
     formats:
       design_2026_long: "%A, %-d.%m, %H:%M"
+      design_2026_full: "%A, %-d.%m.%Y, %H:%M"
       design_2026_short: "%-d %b"
   design_2026:
     language: "Język: %{language}"
+    skip: "Przejdź do treści"
     navigation: "Menu główne"
     rhythm: "Nasze spotkania: %{recurring}."
     welcome: "Każdy jest mile widziany, z doświadczeniem w Ruby lub bez."
@@ -43,3 +45,13 @@ pl:
       few: "Spotkania: %{count}"
       many: "Spotkania: %{count}"
       other: "Spotkania: %{count}"
+    calendar_all: "Subskrybuj kalendarz"
+    calendar_mine: "Kalendarz moich spotkań"
+    pages: "Strony"
+    previous: "Poprzednia"
+    next: "Następna"
+    attended:
+      one: "Uczestnicy: %{count}"
+      few: "Uczestnicy: %{count}"
+      many: "Uczestnicy: %{count}"
+      other: "Uczestnicy: %{count}"
