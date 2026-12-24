@@ -1,0 +1,14 @@
+<%# locals: (location:) -%>
+<details class="route">
+  <summary>
+    <%# inert: the map is only a preview, a click on it has to open the menu %>
+    <div class="route__map" inert><%= single_map(location) %></div>
+    <span class="route__label"><%= t('design_2026.directions') %></span>
+  </summary>
+
+  <div class="route__services">
+    <% route_links(location).each do |name, url| %>
+      <%= link_to name, url, target: '_blank', rel: 'noopener' %>
+    <% end %>
+  </div>
+</details>

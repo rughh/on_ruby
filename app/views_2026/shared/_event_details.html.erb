@@ -21,17 +21,7 @@
     <% if event.materials.any? %>
       <section aria-labelledby="materials-heading">
         <h3 id="materials-heading"><%= t('main.materials') %></h3>
-        <ul class="proposals">
-          <% event.materials.each do |material| %>
-            <li>
-              <%= link_to material.name, material.url, target: '_blank', rel: 'noopener' %>
-              <% if material.user %>
-                <br><%= user_name(material.user) %>
-              <% end %>
-              <%= material_preview(material) %>
-            </li>
-          <% end %>
-        </ul>
+        <%= render 'shared/materials', materials: event.materials %>
       </section>
     <% end %>
   </div>
@@ -50,19 +40,7 @@
         <%= wheelmap_badge(event.location) %>
 
         <% unless event.location.virtual? %>
-          <details class="route">
-            <summary>
-              <%# inert: the map is only a preview, a click on it has to open the menu %>
-              <div class="route__map" inert><%= single_map(event.location) %></div>
-              <span class="route__label"><%= t('design_2026.directions') %></span>
-            </summary>
-
-            <div class="route__services">
-              <% route_links(event.location).each do |name, url| %>
-                <%= link_to name, url, target: '_blank', rel: 'noopener' %>
-              <% end %>
-            </div>
-          </details>
+          <%= render 'shared/route', location: event.location %>
         <% end %>
       </div>
     <% end %>
@@ -83,7 +61,7 @@
     </div>
   </aside>
 
-  <% attendees = event.users.with_counts.to_a %>
+  <% attendees = event.users.with_counts.sort_by { |user| [user.organizer? ? 0 : 1, -user.participations_count] } %>
   <% if attendees.any? %>
     <section class="details__attendees" aria-labelledby="attendees-heading">
       <div class="details__attendees-header">
@@ -99,17 +77,7 @@
         <% end %>
       </div>
 
-      <ul class="people">
-        <% attendees.sort_by { |user| [user.organizer? ? 0 : 1, -user.participations_count] }.each do |user| %>
-          <li>
-            <%= avatar(user) %>
-            <p>
-              <%= link_to user_name(user), user %><br>
-              <%= [(t('design_2026.organizer') if user.organizer?), t('design_2026.meetups', count: user.participations_count)].compact.join(', ') %>
-            </p>
-          </li>
-        <% end %>
-      </ul>
+      <%= render 'shared/people', users: attendees %>
     </section>
   <% end %>
 </div>

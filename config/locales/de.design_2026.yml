@@ -4,6 +4,7 @@ de:
       design_2026_long: "%A, %-d. %B, %H:%M"
       design_2026_full: "%A, %-d. %B %Y, %H:%M"
       design_2026_short: "%-d. %b"
+      design_2026_date: "%-d. %B %Y"
   design_2026:
     language: "Sprache: %{language}"
     skip: "Zum Inhalt springen"
@@ -47,3 +48,28 @@ de:
     attended:
       one: "Eine Person war da"
       other: "%{count} Leute waren da"
+    meetup: "Treffen"
+    talks: "Vorträge auf unseren Treffen"
+    unscheduled: "Noch kein Termin"
+    liked_topics: "Gefällt mir"
+    hosted: "Ausgerichtete Treffen"
+    visited: "Treffen"
+    website: "Website"
+    address: "Adresse"
+    meetups_here: "Treffen an diesem Ort"
+    likes:
+      zero: "Noch keine Likes"
+      one: "Gefällt einer Person"
+      other: "Gefällt %{count} Leuten"
+    hosting:
+      intro_html: "Wir suchen immer neue Orte für unsere Treffen. Wenn du eines ausrichten möchtest, %{mail} oder wende dich an jemanden aus dem Orga-Team."
+      mail: "schick uns eine E-Mail"
+      space: "Wie viel Platz brauchen wir?"
+      space_text: "Zu einem Treffen melden sich ungefähr %{people} Leute an, und es gibt %{talks} bis %{more_talks} Vorträge. Das sind nur Richtwerte. Wenn du weniger Platz hast, können wir die Zahl der Teilnehmenden begrenzen."
+      needs: "Was brauchen wir noch?"
+      needs_list:
+        - "Alkoholfreie Getränke"
+        - "Beamer und Adapter"
+        - "Bier (optional)"
+        - "Snacks oder Pizza (optional)"
+      needs_text: "Mach dir keine Umstände, uns reicht das Nötigste."

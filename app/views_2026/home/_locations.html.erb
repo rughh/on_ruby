@@ -7,11 +7,7 @@
         <ul class="places__list">
           <% recent.each do |location| %>
             <li>
-              <h3><%= location.street %></h3>
-              <p class="meta">
-                <%= "#{location.zip} #{location.city}" %><br>
-                <%= link_to location.name, location %>
-              </p>
+              <%= render 'shared/place', location: %>
             </li>
           <% end %>
         </ul>

@@ -1,0 +1,18 @@
+<div class="container page">
+  <p class="page__community"><%= link_to title, root_path %></p>
+  <h1><%= t('main.topics') %></h1>
+
+  <% if events.first_page? && undone_topics.any? %>
+    <section class="card" aria-labelledby="proposals-heading">
+      <h2 id="proposals-heading" class="heading"><%= t('home.new_topics') %></h2>
+      <%= render 'shared/proposals', topics: undone_topics.includes(:user) %>
+      <div class="links"><%= link_to t('home.add_topic'), new_topic_path %></div>
+    </section>
+  <% end %>
+
+  <section class="page__section" aria-labelledby="talks-heading">
+    <h2 id="talks-heading" class="section-title"><%= t('design_2026.talks') %></h2>
+    <%= render 'shared/meetups', events: events.includes(:location, :participants, topics: :user) %>
+    <%= paginate events %>
+  </section>
+</div>

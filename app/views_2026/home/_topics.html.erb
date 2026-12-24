@@ -5,14 +5,8 @@
     <% if topics.any? %>
       <div class="card">
         <h3><%= t('home.new_topics') %></h3>
-        <ul class="proposals">
-          <% topics.includes(:user).limit(5).each do |topic| %>
-            <li>
-              <%= link_to topic.name, topic %><br>
-              <%= proposal_description(topic) %>
-            </li>
-          <% end %>
-        </ul>
+        <%= render 'shared/proposals', topics: topics.includes(:user).limit(5) %>
+        <div class="links"><%= link_to t('topic.all_topics'), topics_path %></div>
       </div>
     <% end %>
 

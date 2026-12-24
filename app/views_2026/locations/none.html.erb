@@ -1,0 +1,32 @@
+<div class="container page">
+  <p class="page__community"><%= link_to title, root_path %></p>
+  <h1><%= t('design_2026.offer_location') %></h1>
+
+  <div class="details">
+    <div class="details__body">
+      <p><%= t('design_2026.hosting.intro_html', mail: mail_to(Whitelabel[:email], t('design_2026.hosting.mail'))) %></p>
+
+      <section>
+        <h2 class="heading"><%= t('design_2026.hosting.space') %></h2>
+        <p><%= t('design_2026.hosting.space_text', people: stats[:participants], talks: stats[:topics], more_talks: stats[:topics] + 1) %></p>
+      </section>
+
+      <section class="markdown">
+        <h2><%= t('design_2026.hosting.needs') %></h2>
+        <ul>
+          <% t('design_2026.hosting.needs_list').each do |need| %>
+            <li><%= need %></li>
+          <% end %>
+        </ul>
+        <p><%= t('design_2026.hosting.needs_text') %></p>
+      </section>
+    </div>
+
+    <section class="details__attendees" aria-labelledby="organizers-heading">
+      <h2 id="organizers-heading" class="section-title"><%= t('design_2026.organizers') %></h2>
+      <%= render 'shared/people', users: organizers %>
+    </section>
+  </div>
+
+  <div class="links"><%= link_to t('design_2026.all_locations'), locations_path %></div>
+</div>

@@ -1,0 +1,12 @@
+<%# locals: (materials:) -%>
+<ul class="proposals">
+  <% materials.each do |material| %>
+    <li>
+      <%= link_to material.name, material.url, target: '_blank', rel: 'noopener' %>
+      <% if material.user %>
+        <br><%= link_to user_name(material.user), material.user %>
+      <% end %>
+      <%= material_preview(material) %>
+    </li>
+  <% end %>
+</ul>

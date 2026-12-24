@@ -1,0 +1,8 @@
+<%# locals: (topic:) -%>
+<% if !signed_in? %>
+  <%= link_to t('topic.like').upcase_first, login_path(origin: request.path), class: 'button button--red' %>
+<% elsif like = topic.already_liked?(current_user) %>
+  <%= button_to t('topic.unlike').upcase_first, topic_like_path(topic, like), method: :delete, class: 'button button--red' %>
+<% elsif topic.user != current_user %>
+  <%= button_to t('topic.like').upcase_first, topic_likes_path(topic), class: 'button button--red' %>
+<% end %>

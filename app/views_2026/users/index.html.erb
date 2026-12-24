@@ -1,0 +1,10 @@
+<div class="container page">
+  <p class="page__community"><%= link_to title, root_path %></p>
+  <h1><%= t('main.people') %></h1>
+
+  <div class="card">
+    <%= render 'shared/people', users: %>
+  </div>
+
+  <%= paginate users %>
+</div>
