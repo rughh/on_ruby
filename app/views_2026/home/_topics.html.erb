@@ -1,0 +1,25 @@
+<section class="container section" id="topics" aria-labelledby="topics-heading">
+  <h2 id="topics-heading" class="section-title"><%= t('design_2026.topics') %></h2>
+
+  <div class="grid grid--wide">
+    <% if topics.any? %>
+      <div class="card">
+        <h3><%= t('home.new_topics') %></h3>
+        <ul class="proposals">
+          <% topics.includes(:user).limit(5).each do |topic| %>
+            <li>
+              <%= link_to topic.name, topic %><br>
+              <%= proposal_description(topic) %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="card">
+      <h3><%= t('design_2026.wishlist') %></h3>
+      <p><%= t('design_2026.wishlist_text') %></p>
+      <div class="links"><%= link_to t('home.add_topic'), new_topic_path %></div>
+    </div>
+  </div>
+</section>

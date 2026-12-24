@@ -1,0 +1,64 @@
+# frozen_string_literal: true
+
+module Design2026Helper
+  ROUTE_SERVICES = {
+    'Google Maps' => 'https://www.google.com/maps/dir/?api=1&destination=',
+    'Apple Maps' => 'https://maps.apple.com/?daddr=',
+    'OpenStreetMap' => 'https://www.openstreetmap.org/directions?to=',
+  }.freeze
+
+  def route_links(location)
+    ROUTE_SERVICES.transform_values { |url| "#{url}#{ERB::Util.url_encode(location.address)}" }
+  end
+
+  # The date of the next regular meetup, or the rhythm if the date can't be derived from it.
+  def next_regular_meetup
+    date = Whitelabel[:next_event_date] unless Whitelabel[:custom_recurring]
+    return l(date, format: :design_2026_long) if date
+
+    Whitelabel[:localized_recurring]&.upcase_first
+  end
+
+  # String#truncate on purpose: the result is plain text and has to be escaped in the view.
+  def summary(text, length: 160)
+    markdown_to_text(text)&.squish&.truncate(length, separator: ' ')
+  end
+
+  # "Ada wants to give this talk", with the name linked to the profile
+  def proposal_description(topic)
+    before, after = t("topic.proposal_type_descriptions.#{topic.proposal_type}", user: '|').split('|', 2)
+
+    safe_join([before, link_to(user_name(topic.user), topic.user), after])
+  end
+
+  def meetup_locations(events, limit: 4)
+    events.filter_map(&:location).reject(&:virtual?).uniq.first(limit)
+  end
+
+  def seats(event)
+    count = event.participants.size
+    return if count.zero?
+    return t('design_2026.seats', count:, limit: event.limit) if event.limit.to_i.positive?
+
+    t('design_2026.people', count:)
+  end
+
+  def avatar(user)
+    image_tag(cache_image_path(user), alt: '', class: 'avatar', loading: 'lazy', width: 64, height: 64)
+  end
+
+  def contact_links
+    {
+      'Discord' => Whitelabel[:discord],
+      'Bluesky' => bluesky_url,
+      'E-Mail' => "mailto:#{Whitelabel[:email]}",
+      t('design_2026.mailing_list') => mailing_list_url,
+      'GitHub' => (github_url if Whitelabel[:github_org].present? && Whitelabel[:github_repo].present?),
+      'Code of Conduct' => Whitelabel[:coc],
+    }.compact_blank
+  end
+
+  private def bluesky_url
+    "https://bsky.app/profile/#{Whitelabel[:bluesky]}.bsky.social" if Whitelabel[:bluesky].present?
+  end
+end

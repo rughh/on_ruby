@@ -1,0 +1,28 @@
+<% if locations.any?(&:geocoded?) %>
+  <section class="container section" id="locations" aria-labelledby="locations-heading">
+    <h2 id="locations-heading" class="section-title"><%= t('design_2026.where') %></h2>
+
+    <div class="places">
+      <% if recent.any? %>
+        <ul class="places__list">
+          <% recent.each do |location| %>
+            <li>
+              <h3><%= location.street %></h3>
+              <p class="meta">
+                <%= "#{location.zip} #{location.city}" %><br>
+                <%= link_to location.name, location %>
+              </p>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+
+      <div class="places__map"><%= map(locations, { zoom: }) %></div>
+    </div>
+
+    <div class="links">
+      <%= link_to t('design_2026.all_locations'), locations_path %>
+      <%= link_to t('design_2026.offer_location'), none_locations_path %>
+    </div>
+  </section>
+<% end %>

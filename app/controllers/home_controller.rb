@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class HomeController < ApplicationController
+  include Design2026
+
   expose(:current_event)    { Event.current.first }
   expose(:events)           { Event.latest.limit(10) }
   expose(:people)           { User.peers.with_counts.limit(3 * 5) }

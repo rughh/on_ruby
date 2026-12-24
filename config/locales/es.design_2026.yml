@@ -1,0 +1,39 @@
+es:
+  time:
+    formats:
+      design_2026_long: "%A, %-d de %B, %H:%M"
+      design_2026_short: "%-d %b"
+  design_2026:
+    language: "Idioma: %{language}"
+    navigation: "Menú principal"
+    rhythm: "Nuestras reuniones: %{recurring}."
+    welcome: "Todo el mundo es bienvenido, con o sin experiencia en Ruby."
+    nothing_scheduled: "Todavía buscamos sitio y charlas. Una lightning talk también cuenta."
+    propose_talk: "Proponer una charla"
+    offer_location: "Ofrecer un sitio"
+    location: "Lugar"
+    directions: "Cómo llegar"
+    host: "Organiza"
+    calendar: "Añadir al calendario"
+    planning: "Planificación en GitHub"
+    organizer: "Organiza"
+    topics: "Temas para las próximas reuniones"
+    wishlist: "¿Qué te gustaría escuchar?"
+    wishlist_text: "Añade un tema a la wishlist, aunque no quieras dar la charla. La comunidad te dirá qué le parece."
+    where: "Dónde nos reunimos"
+    all_locations: "Todos los lugares"
+    organizers: "Quién organiza el grupo"
+    mailing_list: "Lista de correo"
+    all_communities: "Todas las comunidades"
+    patron: "Hazte mecenas"
+    fork: "Fork en GitHub"
+    seats: "%{count} de %{limit} plazas"
+    coming:
+      one: "Viene una persona"
+      other: "Vienen %{count} personas"
+    people:
+      one: "1 persona"
+      other: "%{count} personas"
+    meetups:
+      one: "1 reunión"
+      other: "%{count} reuniones"

@@ -1,0 +1,44 @@
+<nav class="nav container" id="nav" aria-label="<%= t('design_2026.navigation') %>">
+  <%= link_to 'https://www.onruby.eu', class: 'nav__brand' do %>
+    <%= image_tag 'onruby_logo.svg', alt: '', width: 40, height: 40 %>
+    OnRuby
+  <% end %>
+
+  <div class="nav__links">
+    <% %i[events topics people locations].each do |section| %>
+      <%= link_to t("main.#{section}"), root_path(anchor: section) %>
+    <% end %>
+
+    <details class="menu" name="nav-menu">
+      <summary><%= signed_in? ? t('login.profile') : t('login.login') %></summary>
+
+      <div class="menu__items">
+        <% if signed_in? %>
+          <%= link_to t('login.show_profile'), user_path(current_user) %>
+          <%= link_to t('login.edit_profile'), edit_user_path(current_user) %>
+          <% if current_user.admin? %>
+            <%= link_to 'Community-Admin', '/admin' %>
+          <% end %>
+          <% if current_user.super_admin? %>
+            <%= link_to 'Super-Admin', '/super_admin' %>
+          <% end %>
+          <%= link_to t('login.logout'), destroy_session_path(current_user) %>
+        <% else %>
+          <% login_providers.each do |provider| %>
+            <%= button_to t("login.#{provider}_login"), label_auth_url(provider) %>
+          <% end %>
+        <% end %>
+      </div>
+    </details>
+
+    <details class="menu" name="nav-menu">
+      <summary aria-label="<%= t('design_2026.language', language: t("languages.#{I18n.locale}")) %>"><%= t("languages.#{I18n.locale}") %></summary>
+
+      <div class="menu__items">
+        <% I18n.available_locales.each do |locale| %>
+          <%= link_to t("languages.#{locale}"), url_for(locale:), lang: locale, 'aria-current': (locale == I18n.locale ? 'true' : nil) %>
+        <% end %>
+      </div>
+    </details>
+  </div>
+</nav>
