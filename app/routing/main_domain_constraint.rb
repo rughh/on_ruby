@@ -2,6 +2,6 @@
 
 class MainDomainConstraint
   def matches?(request)
-    request.host =~ /www\.onruby\.\w+/
+    request.host.match?(/\A(www\.)?onruby\.\w+\z/)
   end
 end
