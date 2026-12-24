@@ -5,6 +5,7 @@ en:
       design_2026_full: "%A, %-d %B %Y, %H:%M"
       design_2026_short: "%-d %b"
       design_2026_date: "%-d %B %Y"
+      design_2026_time: "%A %H:%M"
   design_2026:
     language: "Language: %{language}"
     skip: "Skip to content"
@@ -101,3 +102,17 @@ en:
       login_text: "With an account you can attend meetups and propose talks. It's created the first time you sign in."
       login_hint: "We'll send you a link that signs you in. It's valid for 15 minutes."
       send_link: "Send link"
+    countries:
+      DE: "Germany"
+      ES: "Spain"
+      EE: "Estonia"
+    landing:
+      title: "Find your local Ruby community"
+      text: "OnRuby is the open-source home for local Ruby and Rails usergroups across Europe. Discover upcoming meetups, talks and fellow Rubyists near you."
+      dates: "Dates"
+      communities: "Communities"
+      start: "Start a group"
+      next_dates: "Next regular dates"
+      active: "Active communities"
+      missing: "Missing your city?"
+      missing_text: "Bring your local Ruby usergroup to OnRuby with a pull request."

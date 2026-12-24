@@ -3,7 +3,8 @@ require 'spec_helper'
 describe Usergroup do
   let(:every_second_wednesday) { Usergroup.new.tap { |it| it.recurring = 'second wednesday 18:30' } }
   let(:every_last_wednesday)   { Usergroup.new.tap { |it| it.recurring = 'last wednesday 18:30' } }
-  let(:rughh) { Whitelabel.label_for('hamburg') }
+  # A copy, because some examples change it and the labels are shared by all specs
+  let(:rughh) { Whitelabel.label_for('hamburg').dup }
   let(:colognerb) { Usergroup.from_name('cologne').tap { _1.recurring = 'third wednesday 20:00' } }
 
   context 'parsing of recurring' do

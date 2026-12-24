@@ -543,6 +543,17 @@ main:focus {
       margin-bottom: clamp(-13px, -1vw, -9px);
     }
 
+    &--bird {
+      --width: clamp(176px, 28vw, 360px);
+
+      width: var(--width);
+      max-width: none;
+      max-height: none;
+      // The bird's feet stand on the card
+      margin-bottom: calc(var(--width) * -0.17);
+      pointer-events: none;
+    }
+
     &--madridrb,
     &--tallinn_rug {
       margin-bottom: -2px;
@@ -908,6 +919,82 @@ main:focus {
   overflow-wrap: anywhere;
 }
 
+// The link of the heading covers the whole element
+.linked {
+  position: relative;
+
+  h3 a::after {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+    content: "";
+  }
+
+  h3 a:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: 3px solid var(--ruby);
+      outline-offset: 3px;
+    }
+  }
+}
+
+.dates {
+  gap: var(--space-m) var(--space-l);
+  margin-top: var(--space-m);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+
+  h3 {
+    margin-top: var(--space-xs);
+  }
+
+  h3 + p {
+    margin: 0;
+  }
+}
+
+.community {
+  display: flex;
+  flex-direction: column;
+  min-height: 272px;
+  padding: var(--space-m);
+
+  &__logo {
+    width: 72px;
+    height: 72px;
+    margin-bottom: var(--space-m);
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  h3 + p {
+    margin: var(--space-xs) 0 var(--space-s);
+  }
+
+  &__rhythm {
+    margin-top: auto;
+    color: var(--ruby);
+  }
+
+  &--start {
+    justify-content: flex-end;
+    background: var(--ruby);
+
+    :is(h3 a, p) {
+      color: var(--white);
+    }
+
+    h3 + p {
+      margin-bottom: 0;
+    }
+  }
+
+  @media (max-width: 700px) {
+    min-height: 0;
+  }
+}
+
 .sponsor {
   display: flex;
   align-items: center;
@@ -931,6 +1018,25 @@ main:focus {
     margin: 0 -14px -24px auto;
     pointer-events: none;
     transform: scaleX(-1);
+  }
+
+  &--landing {
+    margin-top: var(--space-xl);
+  }
+
+  &__landing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-l);
+  }
+
+  &__sponsor {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    min-height: 44px;
   }
 
   &__line {

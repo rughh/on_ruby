@@ -1,5 +1,5 @@
 <nav class="nav container" id="nav" aria-label="<%= t('design_2026.navigation') %>">
-  <%= link_to 'https://www.onruby.eu', class: 'nav__brand' do %>
+  <%= link_to landing_page_url, class: 'nav__brand' do %>
     <%= image_tag 'onruby_logo.svg', alt: '', width: 40, height: 40 %>
     OnRuby
   <% end %>
@@ -31,14 +31,6 @@
       </div>
     </details>
 
-    <details class="menu" name="nav-menu">
-      <summary aria-label="<%= t('design_2026.language', language: t("languages.#{I18n.locale}")) %>"><%= t("languages.#{I18n.locale}") %></summary>
-
-      <div class="menu__items">
-        <% I18n.available_locales.each do |locale| %>
-          <%= link_to t("languages.#{locale}"), url_for(locale:), lang: locale, 'aria-current': (locale == I18n.locale ? 'true' : nil) %>
-        <% end %>
-      </div>
-    </details>
+    <%= render 'application/languages' %>
   </div>
 </nav>
