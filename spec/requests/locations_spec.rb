@@ -56,6 +56,16 @@ describe 'Locations', type: :request do
       expect(response.headers['Cache-Control']).not_to include('public')
     end
 
+    it 'offers routes to the address', :aggregate_failures do
+      [event_path(create(:event, location:)), location_path(location)].each do |path|
+        get path
+
+        links = Nokogiri::HTML(response.body).css('.map-menu a[target=_blank]')
+        expect(links.map(&:text)).to eq(['Google Maps', 'Apple Maps', 'OpenStreetMap']), path
+        expect(links.pluck('href')).to all(end_with(ERB::Util.url_encode(location.address))), path
+      end
+    end
+
     it 'does not load anything from Google or Shields', :aggregate_failures do
       location.update!(wheelmap_id: '42')
       event = create(:event, location:)

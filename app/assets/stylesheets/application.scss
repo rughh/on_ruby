@@ -225,6 +225,59 @@ header {
     border: var(--border);
     border-radius: var(--radius);
   }
+  // A click on the map opens a box below the pin, another one closes it
+  .map-menu {
+    position: relative;
+    summary {
+      list-style: none;
+      cursor: pointer;
+      &::-webkit-details-marker {
+        display: none;
+      }
+      &:hover .map-menu__button,
+      &:focus-visible .map-menu__button {
+        background: var(--color-text);
+        color: var(--color-surface);
+      }
+    }
+    &__button {
+      position: absolute;
+      bottom: 1em;
+      left: 1em;
+      padding: 0.4em 0.8em;
+      background: var(--color-surface);
+      border: var(--border);
+      border-radius: var(--radius);
+    }
+    &__box {
+      position: absolute;
+      top: calc(50% + 20px);
+      left: 50%;
+      width: 400px;
+      max-width: 90%;
+      padding: 0.8em 1em 0.6em;
+      transform: translateX(-50%);
+      background: var(--color-surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+      p {
+        margin: 0 0 0.3em;
+      }
+      ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1em;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      li a {
+        display: block;
+        padding: 0.3em 0;
+      }
+    }
+  }
   .meta {
     font-size: smaller;
     font-style: italic;
