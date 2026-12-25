@@ -919,6 +919,11 @@ main:focus {
   align-items: center;
   gap: var(--space-s);
   overflow-wrap: anywhere;
+
+  .heading + &,
+  h3 + & {
+    margin-top: var(--space-s);
+  }
 }
 
 // The link of the heading covers the whole element

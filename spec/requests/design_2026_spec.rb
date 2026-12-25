@@ -140,6 +140,17 @@ describe 'Design 2026', type: :request do
         expect(response.body).to include('application/ld+json')
       end
 
+      it 'copes with an event whose host deleted the profile', :aggregate_failures do
+        get event_url(event, subdomain: 'hamburg', locale: 'en')
+        expect(response.body).to include('Hosted by')
+
+        event.user = nil
+        event.save!(validate: false)
+        get event_url(event, subdomain: 'hamburg', locale: 'en')
+        expect(response).to be_ok
+        expect(response.body).not_to include('Hosted by')
+      end
+
       it 'offers no participation for a past event', :aggregate_failures do
         event.update!(date: Time.zone.local(2026, 6, 10, 19))
         create(:participant, event:)
