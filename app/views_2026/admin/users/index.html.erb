@@ -4,7 +4,7 @@
   <% @users.each do |user| %>
     <tr>
       <td><%= link_to user_name(user), [:edit, area, user] %></td>
-      <td><%= user.nickname.truncate(24) %></td>
+      <td><%= user.nickname.truncate(40) %></td>
       <% unless all_communities? %>
         <td><%= admin_count(user.participations_count, 'event') %></td>
       <% end %>

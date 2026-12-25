@@ -1,0 +1,5 @@
+<%= image_tag "birds/bullfinch_#{ErrorsHelper::BIRDS.fetch(@error)}.png", alt: '', width: 320, height: 320 %>
+<p class="error__code"><%= response.status %></p>
+<h1><%= t("design_2026.errors.#{@error}.title") %></h1>
+<p class="lead"><%= t("design_2026.errors.#{@error}.text") %></p>
+<%= link_to t('design_2026.errors.home'), '/', class: 'button button--red' %>

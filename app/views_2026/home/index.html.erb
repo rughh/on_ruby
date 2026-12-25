@@ -1,22 +1,24 @@
-<header class="hero container">
-  <div class="hero__text">
-    <h1><%= title %></h1>
+<% cache_if !signed_in?, ['home', Whitelabel[:label_id], I18n.locale], expires_in: 5.minutes do %>
+  <header class="hero container">
+    <div class="hero__text">
+      <h1><%= title %></h1>
 
-    <p class="lead">
-      <%= subtitle %>.
-      <% if localized_recurring_event_date %>
-        <%= t('design_2026.rhythm', recurring: localized_recurring_event_date) %>
-      <% end %>
-      <%= t('design_2026.welcome') %>
-    </p>
-  </div>
+      <p class="lead">
+        <%= subtitle %>.
+        <% if localized_recurring_event_date %>
+          <%= t('design_2026.rhythm', recurring: localized_recurring_event_date) %>
+        <% end %>
+        <%= t('design_2026.welcome') %>
+      </p>
+    </div>
 
-  <%= image_tag label_logo_asset, alt: '', class: ['hero__logo', { 'hero__logo--outline': Whitelabel.label.logo_outline? }] %>
-</header>
+    <%= image_tag label_logo_asset, alt: '', class: ['hero__logo', { 'hero__logo--outline': Whitelabel.label.logo_outline? }] %>
+  </header>
 
-<%= render 'next_meetup', event: current_event %>
-<%= render 'topics', topics: undone_topics %>
-<%= render 'events', events: events.includes(:location, :participants, topics: :user).limit(5) %>
-<%= render 'locations', locations:, recent: meetup_locations(events.includes(:location)) %>
-<%= render 'people', organizers: %>
-<%= render 'sponsors', sponsors: Whitelabel[:sponsors] %>
+  <%= render 'next_meetup', event: current_event %>
+  <%= render 'topics', topics: undone_topics %>
+  <%= render 'events', events: events.includes(:location, :participants, topics: :user).limit(5) %>
+  <%= render 'locations', locations:, recent: meetup_locations(events.includes(:location)) %>
+  <%= render 'people', organizers: %>
+  <%= render 'sponsors', sponsors: Whitelabel[:sponsors] %>
+<% end %>

@@ -4,6 +4,7 @@ class ApplicationController < ActionController::Base
   include LocaleDetection
   include TimeZoneDetection
   include UserHandling
+  include ErrorPages
 
   protect_from_forgery with: :exception
 
@@ -29,17 +30,17 @@ class ApplicationController < ActionController::Base
 
   def _400(exception)
     Rails.logger.warn "400 bad_request: #{exception.message} — #{request.method} #{request.path} (#{request.remote_ip})"
-    head(:bad_request)
+    render_error(400)
   end
 
   def _422
-    head(:unprocessable_content)
+    render_error(422)
   end
 
   def _404(exception)
     Rails.logger.warn exception
-    Rails.logger.warn "head 404 with params #{params}"
+    Rails.logger.warn "404 with params #{params}"
 
-    head(:not_found)
+    render_error(404)
   end
 end

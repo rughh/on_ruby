@@ -39,6 +39,11 @@ RSpec.configure do |config|
     host! 'hamburg.onruby.test'
   end
 
+  # The specs decide on their own which design they want, whatever is switched on in whitelabel.yml
+  config.before do
+    Whitelabel.labels.each { |label| allow(label).to receive(:design_2026?).and_return(false) }
+  end
+
   config.before(:each, type: :controller) do
     set_subdomain
   end

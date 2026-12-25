@@ -120,6 +120,20 @@ pl:
       DE: "Niemcy"
       ES: "Hiszpania"
       EE: "Estonia"
+    errors:
+      home: "Przejdź do strony głównej"
+      400:
+        title: "Nie udało się tego zrozumieć"
+        text: "Sprawdź adres lub wpisane dane i spróbuj ponownie."
+      404:
+        title: "Tu nic nie ma"
+        text: "Ta strona nie istnieje albo już nie istnieje."
+      422:
+        title: "Nie udało się"
+        text: "Być może strona była otwarta zbyt długo. Odśwież ją i spróbuj ponownie."
+      500:
+        title: "Coś poszło nie tak"
+        text: "To nasza wina, nie Twoja. Już o tym wiemy i zajmiemy się tym."
     landing:
       title: "Znajdź lokalną społeczność Ruby"
       text: "OnRuby to dom open source dla lokalnych grup Ruby i Rails w Europie. Odkryj spotkania, prelekcje i innych rubyistów w swojej okolicy."

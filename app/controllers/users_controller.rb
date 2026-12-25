@@ -13,7 +13,8 @@ class UsersController < ApplicationController
   def index; end
 
   def show
-    raise ActiveRecord::RecordNotFound if current_user != user && user.topics.none? && user.events.none? && user.participants.none?
+    return if current_user == user
+    raise ActiveRecord::RecordNotFound if [user.topics, user.events, user.participants, user.materials].all?(&:none?)
   end
 
   def edit

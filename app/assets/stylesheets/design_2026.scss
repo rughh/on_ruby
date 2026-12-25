@@ -1317,3 +1317,33 @@ main:focus {
     text-decoration: none;
   }
 }
+
+// Error pages
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding-bottom: var(--space-xl);
+  text-align: center;
+
+  h1 {
+    font-size: var(--size-title);
+  }
+
+  img {
+    // The birds have a lot of space around them
+    margin-block: calc(var(--space-l) * -1);
+  }
+
+  .button {
+    margin-top: var(--space-l);
+  }
+
+  &__code {
+    color: var(--ruby);
+    font-weight: var(--bold);
+  }
+}

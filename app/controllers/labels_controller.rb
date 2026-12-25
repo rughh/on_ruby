@@ -8,11 +8,6 @@ class LabelsController < ActionController::Base
   before_action :setup
 
   def index
-    if Design2026.valid_preview_token?(params[:design])
-      session[:design2026] = true
-      return redirect_to(labels_path)
-    end
-
     render layout: 'labels'
   end
 
@@ -23,8 +18,8 @@ class LabelsController < ActionController::Base
     switch_locale
   end
 
-  # Nobody can sign in on the main domain. Super admins get here with a token from a community page.
+  # The overview belongs to all communities, it follows the first one that switches
   def design_2026?
-    session[:design2026].present?
+    Whitelabel.labels.any?(&:design_2026?)
   end
 end

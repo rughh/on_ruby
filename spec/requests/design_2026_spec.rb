@@ -9,6 +9,11 @@ describe 'Design 2026', type: :request do
     response.body
   end
 
+  # A community in whitelabel.yml with "design_2026: true"
+  def switch_on(label = Whitelabel.label_for('hamburg'))
+    allow(label).to receive(:design_2026?).and_return(true)
+  end
+
   it 'keeps the old design for visitors' do
     expect(get_home).not_to include(marker)
   end
@@ -20,26 +25,30 @@ describe 'Design 2026', type: :request do
   end
 
   it 'keeps the old design for admins' do
-    sign_in_via_github(admin: true)
+    sign_in_via_github(admin: true, super_admin: true)
 
     expect(get_home).not_to include(marker)
   end
 
-  context 'with a super admin' do
-    before { sign_in_via_github(admin: true, super_admin: true) }
+  it 'switches one community at a time', :aggregate_failures do
+    switch_on
+
+    expect(get_home).to include(marker)
+    get root_url(subdomain: 'berlin')
+    expect(response.body).not_to include(marker)
+  end
+
+  context 'with the switch on' do
+    before do
+      switch_on
+      sign_in_via_github(admin: true, super_admin: true)
+    end
 
     it 'shows the new design without a scheduled event', :aggregate_failures do
       body = get_home(locale: 'en')
 
       expect(body).to include(marker, 'Hamburg on Ruby', 'Propose a talk', 'Offer a location')
       expect(body).not_to include('class="details"')
-    end
-
-    it 'does not leak into the page cache for visitors' do
-      get_home
-      reset!
-
-      expect(get_home).not_to include(marker)
     end
 
     it 'attaches the details of a scheduled event', :aggregate_failures do
@@ -81,6 +90,7 @@ describe 'Design 2026', type: :request do
     it 'outlines the logo unless the community turned it off', :aggregate_failures do
       expect(get_home).to include('class="hero__logo"')
 
+      switch_on(Whitelabel.label_for('madridrb'))
       host! 'madridrb.onruby.test'
       sign_in_via_github
       get root_url
@@ -128,8 +138,11 @@ describe 'Design 2026', type: :request do
       end
     end
 
-    context 'with a super admin' do
-      before { sign_in_via_github(admin: true, super_admin: true) }
+    context 'with the switch on' do
+      before do
+        switch_on
+        sign_in_via_github(admin: true, super_admin: true)
+      end
 
       it 'shows an upcoming event', :aggregate_failures do
         create(:participant, event:)
@@ -228,8 +241,11 @@ describe 'Design 2026', type: :request do
       end
     end
 
-    context 'with a super admin' do
-      before { sign_in_via_github(admin: true, super_admin: true) }
+    context 'with the switch on' do
+      before do
+        switch_on
+        sign_in_via_github(admin: true, super_admin: true)
+      end
 
       it 'renders every page in every language', :aggregate_failures do
         create(:participant, event:, user: speaker)
@@ -297,10 +313,13 @@ describe 'Design 2026', type: :request do
       end
     end
 
-    context 'with a super admin' do
+    context 'with the switch on' do
       let(:user) { User.find_by!(super_admin: true) }
 
-      before { sign_in_via_github(admin: true, super_admin: true) }
+      before do
+        switch_on
+        sign_in_via_github(admin: true, super_admin: true)
+      end
 
       it 'renders every form in every language', :aggregate_failures do
         urls = [new_topic_url, edit_topic_url(create(:topic, user:)), edit_user_url(user), login_url, email_url]
@@ -349,39 +368,17 @@ describe 'Design 2026', type: :request do
   describe 'the landing page' do
     before { host! 'www.onruby.test' }
 
-    it 'keeps the old design for visitors', :aggregate_failures do
-      [nil, '', 'true', { a: 1 }, Rails.application.message_verifier(:other).generate(true)].each do |token|
-        get labels_path, params: { design: token }
-
-        expect(response).to be_ok
-        expect(response.body).not_to include(marker)
-      end
-    end
-
-    it 'does not accept an old token' do
-      token = Design2026.preview_token
-      travel 2.days
-      get labels_path, params: { design: token }
-
+    it 'follows the first community that switches', :aggregate_failures do
+      get labels_path
       expect(response.body).not_to include(marker)
+
+      switch_on(Whitelabel.label_for('berlin'))
+      get labels_path
+      expect(response.body).to include(marker)
     end
 
-    it 'shows the new design after a super admin followed the link of a community', :aggregate_failures do
-      host! 'hamburg.onruby.test'
-      sign_in_via_github(admin: true, super_admin: true)
-      get root_path
-      link = Nokogiri::HTML(response.body).at_css('.nav__brand')[:href]
-
-      host! 'www.onruby.eu'
-      get URI.parse(link).request_uri
-      expect(response).to redirect_to('http://www.onruby.eu/')
-
-      follow_redirect!
-      expect(response.body).to include(marker, 'class="nav__brand" href="/"')
-    end
-
-    context 'with a preview' do
-      before { get labels_path, params: { design: Design2026.preview_token } }
+    context 'with the switch on' do
+      before { switch_on }
 
       it 'shows every community in every language', :aggregate_failures do
         I18n.available_locales.each do |locale|
@@ -428,11 +425,58 @@ describe 'Design 2026', type: :request do
     end
   end
 
+  describe 'signed out' do
+    before do
+      Whitelabel.label = Whitelabel.label_for('hamburg')
+      switch_on
+    end
+
+    it 'reaches every page', :aggregate_failures do
+      event = create(:event_with_participants, date: 2.days.from_now, location: create(:location), attendee_information: 'Ring the bell')
+      create(:event_with_participants, date: 2.months.ago, location: event.location)
+      create(:material, event:, topic: create(:topic, event:))
+      create(:topic, event: nil)
+
+      seen = []
+      queue = [root_path]
+      while (path = queue.shift)
+        get path
+        follow_redirect! while response.redirect?
+        expect(response).to be_ok, path
+        expect(response.body).to include(marker), path
+        expect(response.body).not_to include('Ring the bell'), path
+        seen << path
+        links = Nokogiri::HTML(response.body).css('a').pluck('href').map { |href| href.sub(/#.*/, '') }
+        queue |= links.select { |href| href.start_with?('/') && href.exclude?('locale=') && href !~ /\.\w+\z/ } - seen
+      end
+
+      expect(seen).to include(event_path(event), events_path, topics_path, locations_path, none_locations_path, user_path(event.user))
+      expect(seen.grep(/login|auth/)).not_to be_empty
+    end
+
+    it 'caches the home page', :aggregate_failures do
+      ActionController::Base.perform_caching = true
+      ActionController::Base.cache_store = ActiveSupport::Cache::MemoryStore.new
+      create(:event, name: 'First', date: 2.days.from_now, description: 'First text')
+      expect(get_home).to include('First text')
+
+      Event.last.update!(description: 'Second text')
+      expect(get_home).to include('First text')
+
+      sign_in_via_github
+      expect(get_home).to include('Second text')
+    ensure
+      ActionController::Base.perform_caching = false
+      ActionController::Base.cache_store = Rails.cache
+    end
+  end
+
   describe 'every community in every language' do
     it 'renders without missing translations', :aggregate_failures do
       sign_in_via_github(admin: true, super_admin: true)
 
       Whitelabel.labels.select(&:enabled?).each do |label|
+        switch_on(label)
         host! URI.parse(label.canonical_url).host
         # Sessions belong to a host
         sign_in_via_github

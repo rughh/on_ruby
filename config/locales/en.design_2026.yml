@@ -110,6 +110,20 @@ en:
       DE: "Germany"
       ES: "Spain"
       EE: "Estonia"
+    errors:
+      home: "Go to the home page"
+      400:
+        title: "We didn't understand that"
+        text: "Please check the address or what you entered and try again."
+      404:
+        title: "There is nothing here"
+        text: "This page doesn't exist, or it doesn't exist anymore."
+      422:
+        title: "That didn't work"
+        text: "Maybe the page was open for too long. Reload it and try again."
+      500:
+        title: "Something went wrong"
+        text: "It's our fault, not yours. We have been notified and will look into it."
     landing:
       title: "Find your local Ruby community"
       text: "OnRuby is the open-source home for local Ruby and Rails usergroups across Europe. Discover upcoming meetups, talks and fellow Rubyists near you."
