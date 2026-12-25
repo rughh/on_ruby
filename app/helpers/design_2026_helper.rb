@@ -8,7 +8,9 @@ module Design2026Helper
   }.freeze
 
   def landing_page_url
-    Rails.env.development? ? 'http://www.onruby.localhost:3000/' : 'https://www.onruby.eu/'
+    host = Rails.env.development? ? 'http://www.onruby.localhost:3000' : 'https://www.onruby.eu'
+
+    "#{host}/#{params[:locale]}"
   end
 
   # Regular dates only, communities with a custom rhythm don't have a date that can be calculated

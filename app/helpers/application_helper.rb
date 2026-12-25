@@ -34,7 +34,7 @@ module ApplicationHelper
   def label_auth_url(provider)
     host = Rails.env.development? ? "http://#{Whitelabel[:label_id]}.onruby.localhost:3000" : Whitelabel[:canonical_url]
 
-    "#{host}/auth/#{provider}?origin=#{CGI.escape(params[:origin]) if params[:origin]}"
+    "#{host}/auth/#{provider}?origin=#{CGI.escape(params[:origin] || root_path)}"
   end
 
   def label_url(label)
@@ -47,6 +47,21 @@ module ApplicationHelper
     return unless host
 
     tag.link rel: :canonical, href: url_for(host:, only_path: false)
+  end
+
+  # Tells search engines about the other languages of a page. The address without a language is for
+  # everybody else.
+  def alternate_languages(host = Whitelabel[:canonical_url])
+    return unless request.get? && host
+
+    locales = I18n.available_locales.index_by(&:to_s).merge('x-default' => nil)
+
+    safe_join(locales.map { |hreflang, locale| tag.link(rel: :alternate, hreflang:, href: language_url(locale, host:, only_path: false)) }, "\n")
+  end
+
+  # The current page in another language
+  def language_url(locale, **)
+    url_for(path_params: { locale: }, **)
   end
 
   def browser_icon

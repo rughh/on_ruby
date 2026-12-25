@@ -29,6 +29,10 @@ module OnRuby
     # Error pages in the language of the visitor. public/500.html is the last resort.
     config.exceptions_app = ->(env) { ErrorsController.call(env) }
 
+    # The language in the address is optional, event_path(event) must not take the event for it
+    config.action_controller.default_url_options = { path_params: { locale: nil } }
+    config.action_mailer.default_url_options = { path_params: { locale: nil } }
+
     # Set Time.zone default to the specified zone and make Active Record auto-convert to this zone.
     # Run "rake -D time" for a list of tasks for finding time zone names. Default is UTC.
     config.time_zone = 'Europe/Berlin'

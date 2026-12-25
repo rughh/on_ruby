@@ -6,7 +6,8 @@ class LocationsController < ApplicationController
   # A map is the same for everyone, and it could not be cached with the cookie for the language
   skip_before_action :setup, if: :map?
 
-  expose(:location, find: ->(id, scope) { scope.from_slug(id) })
+  # Not "location", redirect_to needs the method of that name
+  expose(:venue, model: :location, find: ->(id, scope) { scope.from_slug(id) })
   expose(:locations)  { Location.ordered }
   expose(:organizers) { User.organizers.with_counts }
   expose(:stats)      { Event.stats }
@@ -21,7 +22,7 @@ class LocationsController < ApplicationController
   def show
     respond_to do |format|
       format.html
-      format.svg { render_map StaticMap.for_location(location) }
+      format.svg { render_map StaticMap.for_location(venue) }
     end
   end
 

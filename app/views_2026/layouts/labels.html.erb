@@ -3,7 +3,8 @@
 <html lang="<%= I18n.locale %>">
   <head>
     <%= render 'application/meta' %>
-    <%= tag.link rel: :canonical, href: 'https://www.onruby.eu/' %>
+    <%= tag.link rel: :canonical, href: language_url(params[:locale], host: 'https://www.onruby.eu', only_path: false) %>
+    <%= alternate_languages('https://www.onruby.eu') %>
     <%= browser_icon %>
     <%= touch_icon %>
     <%= csrf_meta_tag %>
