@@ -4,10 +4,7 @@ module ExternalLinkHelper
   def wheelmap_badge(location, klass: 'wheelmap-status')
     return if location.wheelmap_id.blank?
 
-    url   = "https://wheelmap.org/nodes/#{location.wheelmap_id}"
-    image = image_tag "https://img.shields.io/wheelmap/a/#{location.wheelmap_id}.svg", class: klass
-
-    link_to image, url
+    link_to t('location.wheelmap'), "https://wheelmap.org/nodes/#{location.wheelmap_id}", class: klass
   end
 
   def github_url(path = '')

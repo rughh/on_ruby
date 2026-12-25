@@ -135,29 +135,13 @@ subdomains to your `/etc/hosts`:
 
 Access via [https://www.onruby.test:3000](https://www.onruby.test:3000)
 
-### Google Maps
+### Maps
 
-The site embeds Google Maps using an API key that is hard-coded as a
-fallback default. That key is restricted (via [HTTP referrer
-restrictions](https://developers.google.com/maps/api-security-best-practices#restricting-api-keys))
-to the production domains, so it will **not** work when browsing locally.
-
-To fix this locally, create your own [Google Maps JavaScript API
-key](https://developers.google.com/maps/documentation/javascript/get-api-key)
-(no referrer restriction, or one that allows `localhost`/`127.0.0.1`), then
-export it before starting the server:
-
-```sh
-export GOOGLE_MAPS_API_KEY=your-own-key
-script/server
-```
-
-or add it to a `.env.development.local` (or `.env.development` but don't commit it)
-file:
-
-```sh
-echo "GOOGLE_MAPS_API_KEY=your-own-key" >> .env.development.local
-```
+The maps are drawn by the app itself, from the [vector tiles of
+OpenStreetMap](https://operations.osmfoundation.org/policies/vector/). There is
+no API key, and visitors never contact a map service. The tiles are cached in
+`tmp/cache/tiles`, the finished maps in the Rails cache (`rails dev:cache` turns
+that on locally). To change how the maps look, see `app/lib/static_map/drawing.rb`.
 
 ### Test Data
 

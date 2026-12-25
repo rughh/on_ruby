@@ -10,7 +10,6 @@
 //= require vendor/jquery.collapser
 //= require utility
 //= require custom
-//= require map
 
 $(function() {
   Utility.disable();
