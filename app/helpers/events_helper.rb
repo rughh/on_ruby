@@ -11,7 +11,7 @@ module EventsHelper
         button_to t('show.attend'), [event, Participant.new], method: :post, class: link_class
       end
     else
-      link_to t('show.attend'), login_path(origin: request.path), class: link_class
+      link_to t('show.attend'), login_path(origin: event_path(event), attend: event), class: link_class
     end
   end
 
@@ -25,6 +25,10 @@ module EventsHelper
 
   def events_im_attending_link
     fa_icon('calendar', text: link_to(t('events.webcal'), calendar_user_url(id: current_user, format: :ics, protocol: 'webcal')))
+  end
+
+  def login_to_attend(event)
+    t('show.login_to_attend', event: event.name, date: l(event.date, format: :design_2026_date))
   end
 
   # Might be a door code: only for people who are coming and those who organize the event

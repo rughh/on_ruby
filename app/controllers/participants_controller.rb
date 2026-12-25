@@ -1,19 +1,14 @@
 # frozen_string_literal: true
 
 class ParticipantsController < ApplicationController
+  include Attending
+
   before_action :authenticate!
 
   expose(:event) { Event.from_param(params[:event_id]) }
 
   def create
-    if event.closed?
-      flash[:alert] = t('flash.already_closed')
-    elsif event.particpate(current_user)
-      flash[:notice] = t('flash.now_participating')
-    else
-      flash[:alert] = t('flash.already_participating')
-    end
-    redirect_to event_path(event)
+    redirect_to event_path(event), attend(event)
   end
 
   def destroy

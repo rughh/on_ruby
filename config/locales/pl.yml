@@ -48,6 +48,7 @@ pl:
     attend: "Weź udział"
     not_attend: "Anuluj"
     login_before_attend: "Najpierw musisz się zalogować"
+    login_to_attend: "Zaloguj się, aby wziąć udział w „%{event}” (%{date}). Od razu znajdziesz się na liście."
     attend_to_view_attendees_information: "Informacje widoczne tylko dla uczestników"
     attendees:
       zero: "Uczestników: (%{participant_count})"

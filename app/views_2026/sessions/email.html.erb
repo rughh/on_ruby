@@ -4,6 +4,7 @@
 
   <div class="card">
     <%= form_with url: email_login_path, class: 'form' do |form| %>
+      <%= hidden_field_tag :attend, params[:attend] if params[:attend] %>
       <%= render 'shared/field', form:, name: :email, label: t('design_2026.email'), type: :email_field, hint: t('design_2026.form.login_hint'), value: params[:email] || current_user&.email, required: true, autocomplete: 'email' %>
       <%= form.button t('design_2026.form.send_link'), class: 'button button--red' %>
     <% end %>

@@ -1,5 +1,5 @@
 <section>
-  <h3><%= t("show.login_before_attend") %></h3>
+  <h3><%= event_to_attend ? login_to_attend(event_to_attend) : t("show.login_before_attend") %></h3>
 
   <div class="d-flex justify-content-center">
     <ul class="list-group list-group-horizontal">
