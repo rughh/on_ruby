@@ -1,8 +1,10 @@
 <%# locals: (location:) -%>
 <details class="route">
   <summary>
-    <%# inert: the map is only a preview, a click on it has to open the menu %>
-    <div class="route__map" inert><%= single_map(location) %></div>
+    <% if (picture = single_map(location)) %>
+      <%# inert: the map is only a preview, a click on it has to open the menu %>
+      <div class="route__map" inert><%= picture %></div>
+    <% end %>
     <span class="route__label"><%= t('design_2026.directions') %></span>
   </summary>
 

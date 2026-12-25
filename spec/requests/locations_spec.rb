@@ -56,6 +56,18 @@ describe 'Locations', type: :request do
       expect(response.headers['Cache-Control']).not_to include('public')
     end
 
+    it 'offers routes even if the address could not be found', :aggregate_failures do
+      location.update_columns(lat: nil, long: nil) # rubocop:disable Rails/SkipsModelValidations
+
+      [false, true].each do |design|
+        allow(Whitelabel.label_for('hamburg')).to receive(:design_2026?).and_return(design)
+        get location_path(location)
+
+        expect(response.body).to include('maps.apple.com', 'google.com/maps')
+        expect(response.body).not_to include('static-map')
+      end
+    end
+
     it 'offers routes to the address', :aggregate_failures do
       [event_path(create(:event, location:)), location_path(location)].each do |path|
         get path

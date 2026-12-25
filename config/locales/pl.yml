@@ -102,8 +102,6 @@ pl:
     not_removed_organizer: "Organizator nie może zostać usunięty!"
   location:
     job_offers: "Oferty pracy"
-    open_in: "Otwiera się za"
-    google_maps: "Google Maps"
     virtual_location: "Wirtualna Lokacja"
     wheelmap: "Dostępność dla wózków na Wheelmap"
   topic:
