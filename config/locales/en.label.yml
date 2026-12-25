@@ -88,7 +88,7 @@ en:
       :title: Andalucia.rb
       :subtitle: Andalucia Ruby User Group
       :meta_desc: Andalucia Ruby User Group
-      :custom_recurrence: last tuesday of each month at 7:30 p.m.
+      :custom_recurrence: last Tuesday of each month at 7:30 p.m.
     dresdenrb:
       :city: Dresden
       :name: Dresden.rb
@@ -102,4 +102,4 @@ en:
       :title: Tallinn Ruby Usergroup
       :subtitle: Ruby / Rails Community Estonia
       :meta_desc: The new Ruby User Group in Tallinn
-      :custom_recurrence: last tuesday of the month from 18:00
+      :custom_recurrence: last Tuesday of the month from 18:00

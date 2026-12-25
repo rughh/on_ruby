@@ -88,7 +88,7 @@ de:
     andalucia:
       :city: Sevilla, Málaga
       :name: Andalucia.rb
-      :title: Andaluca.rb
+      :title: Andalucia.rb
       :subtitle: Andalucia Ruby User Group
       :meta_desc: Andalucia Ruby User Group
       :custom_recurrence: letzter Dienstag des Monats um 19:30 Uhr
@@ -105,4 +105,4 @@ de:
       :title: Tallinn Ruby Usergroup
       :subtitle: Ruby / Rails Community Estland
       :meta_desc: Die neue Ruby User Group in Tallinn
-      :custom_recurrence: letzte Dienstag im Monat ab 18:00
+      :custom_recurrence: letzter Dienstag im Monat ab 18:00

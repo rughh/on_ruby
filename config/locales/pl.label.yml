@@ -88,7 +88,7 @@ pl:
       :title: Andalucia.rb
       :subtitle: Andalucia Ruby User Group
       :meta_desc: Andalucia Ruby User Group
-      :custom_recurrence: ostatni czwartek każdego miesiąca o 19:30
+      :custom_recurrence: ostatni wtorek każdego miesiąca o 19:30
     dresdenrb:
       :city: Dresden
       :name: Dresden.rb
