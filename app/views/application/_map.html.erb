@@ -1,0 +1,24 @@
+<%# locals: (location:) -%>
+<% if (picture = single_map(location)) %>
+  <details class="map-menu">
+    <summary>
+      <%# inert: a click on the map has to open the menu, not the link to OpenStreetMap %>
+      <div inert><%= picture %></div>
+      <span class="map-menu__button"><%= t('design_2026.directions') %></span>
+    </summary>
+
+    <div class="map-menu__box">
+      <p>
+        <strong><%= location.name %></strong><br>
+        <%= "#{location.street} #{location.house_number}" %><br>
+        <%= "#{location.zip} #{location.city}" %>
+      </p>
+
+      <ul>
+        <% route_links(location).each do |name, url| %>
+          <li><%= link_to name, url, target: '_blank', rel: 'noopener' %></li>
+        <% end %>
+      </ul>
+    </div>
+  </details>
+<% end %>

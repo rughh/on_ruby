@@ -9,5 +9,5 @@
     <% end %>
   </h3>
 
-  <div id="route"><%= single_map(event.location) %></div>
+  <div id="route"><%= render 'application/map', location: event.location %></div>
 <% end %>

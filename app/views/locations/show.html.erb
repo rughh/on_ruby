@@ -35,7 +35,7 @@
         <% end %>
       </h3>
 
-      <div id="route"><%= single_map(location) %></div>
+      <div id="route"><%= render 'application/map', location: %></div>
     <% end %>
 
     <% if location.jobs.present? %>
