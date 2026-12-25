@@ -21,4 +21,10 @@
       </ul>
     </div>
   </details>
+<% elsif !location.virtual? %>
+  <%# The address could not be found, so there is no map %>
+  <p>
+    <%= t('design_2026.directions') %>:
+    <%= safe_join(route_links(location).map { |name, url| link_to(name, url, target: '_blank', rel: 'noopener') }, ', ') %>
+  </p>
 <% end %>

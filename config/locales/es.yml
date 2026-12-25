@@ -103,8 +103,6 @@ es:
     not_removed_organizer: "Los organizadores de eventos no se pueden eliminar."
   location:
     job_offers: "Ofertas de empleo"
-    open_in: "Abrir con"
-    google_maps: "Google Maps"
     virtual_location: "Sede Virtual"
     wheelmap: "Accesibilidad en Wheelmap"
   topic:

@@ -47,9 +47,4 @@ module LinkHelper
       " #{t('show.at')} " +
       tag.span(link_to_location(location), class: 'open-icon')
   end
-
-  def link_to_external_route(location)
-    text = "#{t('location.open_in')} #{t('location.google_maps')}"
-    link_to(text, "https://maps.google.com/?q=#{location.address}", target: '_blank', rel: 'noopener')
-  end
 end

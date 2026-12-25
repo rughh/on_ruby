@@ -12,10 +12,6 @@
 
     <% if venue.virtual? %>
       <small class="text-muted"><%= t("location.virtual_location") %></small>
-    <% else %>
-      <span class="badge badge-card-header mr-2">
-        <%= fa_icon('external-link', text: link_to_external_route(venue)) %>
-      </span>
     <% end %>
   </div>
 

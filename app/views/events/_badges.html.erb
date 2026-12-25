@@ -6,9 +6,6 @@
   <span class="badge badge-card-header me-2">
     <%= fa_icon('map-marker', text: link_to(event.location.address, '#route', title: event.location.address)) %>
   </span>
-  <span class="badge badge-card-header me-2">
-    <%= fa_icon('external-link', text: link_to_external_route(event.location)) %>
-  </span>
 <% end %>
 
 <% if Whitelabel[:coc].present? %>
