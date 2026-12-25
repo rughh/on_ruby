@@ -26,7 +26,7 @@
 </div>
 
 <% if event.attendee_information? %>
-  <% if signed_in? %>
+  <% if attendee_information_visible?(event) %>
     <div class="card-text">
       <%== markdown(event.attendee_information) %>
     </div>

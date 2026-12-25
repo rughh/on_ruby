@@ -129,4 +129,43 @@ describe 'Events', type: :request do
       )
     end
   end
+
+  describe 'the information for attendees' do
+    let(:event) { create(:event, attendee_information: 'Door code 1234') }
+
+    def sees_information?
+      [false, true].map do |design|
+        allow(Whitelabel.label_for('hamburg')).to receive(:design_2026?).and_return(design)
+        get event_path(event)
+        visible = response.body.include?('Door code 1234')
+        expect(response.body.include?(I18n.t('show.attend_to_view_attendees_information'))).to be(!visible)
+        visible
+      end
+    end
+
+    it 'is hidden from visitors and from people who are not coming', :aggregate_failures do
+      expect(sees_information?).to eq([false, false])
+
+      login_as(create(:user))
+      expect(sees_information?).to eq([false, false])
+    end
+
+    it 'is visible for people who are coming' do
+      login_as(create(:participant, event:).user)
+
+      expect(sees_information?).to eq([true, true])
+    end
+
+    it 'is visible for the host' do
+      login_as(event.user)
+
+      expect(sees_information?).to eq([true, true])
+    end
+
+    it 'is visible for admins', :aggregate_failures do
+      login_as(create(:user, admin: true))
+
+      expect(sees_information?).to eq([true, true])
+    end
+  end
 end
