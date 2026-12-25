@@ -26,7 +26,7 @@ class UsersController < ApplicationController
   def calendar
     respond_to do |format|
       format.ics do
-        render plain: icalendar(*user.participations)
+        render plain: icalendar(*user.participations, name: "#{I18n.tw('title')} (#{user.display_name})")
       end
       format.jsonld do
         render json: helpers.json_ld_event_list(user.participations)

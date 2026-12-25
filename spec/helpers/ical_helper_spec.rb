@@ -19,6 +19,15 @@ describe IcalHelper do
     )
   end
 
+  it 'has a name for subscriptions, but not for a single event', :aggregate_failures do
+    expect(helper.icalendar(event, name: 'Hamburg on Ruby')).to include("\r\nX-WR-CALNAME:Hamburg on Ruby\r\n", "\r\nNAME:Hamburg on Ruby\r\n")
+    expect(helper.icalendar(event)).not_to include('NAME:')
+  end
+
+  it 'identifies an event with the same UID every time' do
+    2.times { expect(helper.icalendar(event)).to include("\r\nUID:event-123@onruby.eu\r\n") }
+  end
+
   it 'handles events with no location' do
     event.location = nil
     helper.icalendar(event).to_s.tap do |it|

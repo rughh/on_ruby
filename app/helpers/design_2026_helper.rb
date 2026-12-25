@@ -57,6 +57,20 @@ module Design2026Helper
     ROUTE_SERVICES.transform_values { |url| "#{url}#{ERB::Util.url_encode(location.address)}" }
   end
 
+  # Opens the form for a new event in Google Calendar, which can't open the ics file of a single event
+  def google_calendar_url(event)
+    location = [event.location.name, (event.location.address unless event.location.virtual?)].compact.join(', ') if event.location
+    params = {
+      action: 'TEMPLATE',
+      text: event.name,
+      dates: [event.date, event.end_date].map { |date| date.utc.strftime('%Y%m%dT%H%M%SZ') }.join('/'),
+      details: event_url(event),
+      location:,
+    }
+
+    "https://calendar.google.com/calendar/render?#{params.compact.to_query}"
+  end
+
   # The date of the next regular meetup, or the rhythm if the date can't be derived from it.
   def next_regular_meetup
     date = Whitelabel[:next_event_date] unless Whitelabel[:custom_recurring]

@@ -371,6 +371,10 @@ main:focus {
     padding-top: var(--space-xl);
   }
 
+  > .page__tools {
+    margin: calc(var(--space-s) * -1) 0 var(--space-s);
+  }
+
   &__more {
     margin-top: var(--space-m);
   }
@@ -470,6 +474,12 @@ main:focus {
   &__items {
     position: absolute;
     z-index: 2;
+
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
     right: 0;
     min-width: 200px;
     padding: var(--space-xs) var(--space-s);
@@ -491,6 +501,60 @@ main:focus {
       &:hover {
         color: var(--ruby);
       }
+    }
+  }
+}
+
+// A menu within a text or a list of links, with an arrow to tell it from a link
+.menu--text {
+  summary {
+    gap: var(--space-s);
+
+    &::after {
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      content: "";
+      transform: translateY(-2px) rotate(45deg);
+    }
+  }
+
+  &[open] summary::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+
+  .menu__items {
+    right: auto;
+    left: 0;
+    min-width: 240px;
+  }
+
+  .bar & {
+    width: fit-content;
+    margin-bottom: calc(var(--space-xs) * -1);
+
+    summary {
+      color: inherit;
+
+      span {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+
+      &:hover span {
+        text-decoration-thickness: 2px;
+      }
+
+      &:focus-visible {
+        outline-color: var(--white);
+      }
+    }
+
+    .menu__items :focus-visible {
+      outline-color: var(--ruby);
     }
   }
 }

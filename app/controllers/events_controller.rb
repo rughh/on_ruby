@@ -12,7 +12,7 @@ class EventsController < ApplicationController
       format.html
       format.xml  { render layout: false }
       format.json { render json: events.as_api_response(:ios_v1) }
-      format.ics  { render plain: icalendar(*events) }
+      format.ics  { render plain: icalendar(*events, name: I18n.tw('title')) }
       format.jsonld { render json: helpers.json_ld_event_list(events) }
     end
   end

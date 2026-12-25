@@ -1,0 +1,11 @@
+<%# locals: (label: t('design_2026.subscribe')) -%>
+<% url = events_url(format: :ics, protocol: 'webcal') %>
+<details class="menu menu--text" name="calendar-menu">
+  <summary><span><%= label %></span></summary>
+
+  <div class="menu__items">
+    <%= link_to t('design_2026.calendar_app'), url %>
+    <%= link_to 'Google Calendar', "https://www.google.com/calendar/render?#{{ cid: url }.to_query}", target: '_blank', rel: 'noopener' %>
+    <button type="button" data-copy="<%= events_url(format: :ics) %>" data-copied="<%= t('design_2026.copied') %>" aria-live="polite"><%= t('design_2026.copy_address') %></button>
+  </div>
+</details>

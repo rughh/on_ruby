@@ -56,7 +56,8 @@
     <% end %>
 
     <div class="links links--stacked">
-      <%= link_to t('design_2026.calendar'), event_path(event, format: :ics) %>
+      <%= render 'shared/add_to_calendar', event: %>
+      <%= render 'shared/subscribe' %>
       <% if Whitelabel[:coc].present? %>
         <%= link_to 'Code of Conduct', Whitelabel[:coc] %>
       <% end %>
