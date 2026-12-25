@@ -113,7 +113,7 @@ de:
       communities: "Communities"
       start: "Gruppe gründen"
       upcoming: "Nächste Treffen"
-      regular: "Reguläre Termine, noch nicht angekündigt"
+      regular: "Reguläre Termine, aber noch nichts angekündigt"
       active: "Aktive Communities"
       missing: "Fehlt deine Stadt?"
       missing_text: "Bring deine lokale Ruby-Usergroup mit einem Pull Request zu OnRuby."
