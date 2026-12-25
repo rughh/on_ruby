@@ -65,7 +65,8 @@ describe 'Locations', type: :request do
 
         page = Nokogiri::HTML(response.body)
         expect(page.css('.static-map')).not_to be_empty, path
-        expect(page.css('script[src], img[src]').pluck('src').grep(/google|shields/)).to be_empty, path
+        sources = page.css('script[src], img[src]').pluck('src') + page.css('link[rel=stylesheet]').pluck('href')
+        expect(sources.grep(/google|shields/)).to be_empty, path
       end
       expect(response.body).to include('https://wheelmap.org/nodes/42')
     end
