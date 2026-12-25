@@ -23,6 +23,7 @@ module OmniAuth
         decoded_token = EmailAuthToken.decode(token)
 
         @email = decoded_token['iss'].to_s.downcase
+        @user_id = decoded_token['user_id']
         fail!(:authenticity_error) if @email.blank?
 
         super
@@ -31,6 +32,8 @@ module OmniAuth
       uid { Digest::SHA256.new.hexdigest(@email) }
 
       info { { 'email' => @email } }
+
+      extra { { 'user_id' => @user_id } }
     end
   end
 end
