@@ -2,7 +2,7 @@ require 'spec_helper'
 
 RSpec.describe 'Event detail page', type: :system do
   before do
-    driven_by :rack_test
+    driven_by_rack_test
     Capybara.app_host = 'http://hamburg.onruby.de'
   end
 

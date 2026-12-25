@@ -100,7 +100,7 @@
             aria-labelledby="loginDropdown"
           >
             <% login_providers.each do |provider| %>
-              <%= button_to(label_auth_url(provider), class: 'dropdown-item') do %>
+              <%= button_to(label_auth_url(provider), authenticity_token: false, class: 'dropdown-item') do %>
                 <%= fa_icon(icon_for_provider(provider), class: 'fa-fw', text: t("login.#{provider}_login")) %>
               <% end %>
             <% end %>

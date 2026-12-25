@@ -20,7 +20,7 @@ describe 'Google OAuth2 login', type: :request do
   end
 
   it 'signs the user in through the real omniauth-google-oauth2 and jwt gems' do
-    post '/auth/google_oauth2'
+    post '/auth/google_oauth2', headers: { 'Sec-Fetch-Site' => 'same-origin' }
     stub_google_token_exchange(client_id: request.env['omniauth.strategy'].options.client_id)
     get '/auth/google_oauth2/callback', params: { code: 'fake-code', state: session['omniauth.state'] }
 

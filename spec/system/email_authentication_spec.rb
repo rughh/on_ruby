@@ -7,7 +7,7 @@ RSpec.describe 'Email authentication', type: :system do
   let(:email) { 'new-user@example.org' }
 
   before do
-    driven_by :rack_test
+    driven_by_rack_test
     ActionMailer::Base.deliveries.clear
     clear_enqueued_jobs
   end

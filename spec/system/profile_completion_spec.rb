@@ -8,7 +8,7 @@ RSpec.describe 'Profile completion', type: :system do
   let!(:event) { create(:event, date: 1.day.from_now) }
 
   before do
-    driven_by :rack_test
+    driven_by_rack_test
     ActionMailer::Base.deliveries.clear
     clear_enqueued_jobs
   end

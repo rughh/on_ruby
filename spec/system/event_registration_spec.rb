@@ -11,7 +11,7 @@ RSpec.describe 'Event registration', type: :system do
   end
 
   before do
-    driven_by :rack_test
+    driven_by_rack_test
     Capybara.app_host = 'http://hamburg.onruby.de'
     OmniAuth.config.test_mode = true
     OmniAuth.config.mock_auth[:github] = OmniAuth::AuthHash.new(GITHUB_AUTH_HASH)

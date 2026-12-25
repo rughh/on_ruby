@@ -8,7 +8,7 @@
     <%= browser_icon %>
     <%= touch_icon %>
     <%= rss_feed %>
-    <%= csrf_meta_tag %>
+    <%= csrf_meta_tag if signed_in? %>
     <%= stylesheet_link_tag :fonts, :application %>
     <%= whitelabel_stylesheet_link_tag %>
     <%= yield :head %>
