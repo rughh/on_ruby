@@ -130,7 +130,7 @@ pl:
     second: "2."
     third: "3."
     fourth: "4."
-    last: "5."
+    last: "ostatni"
   events:
     calendar_html: "Kalendarz: %{webcal_link} - %{rss_link}"
     im_attending_html: "Wydarzenia w których biorę udział: %{events_im_attending_link}"
