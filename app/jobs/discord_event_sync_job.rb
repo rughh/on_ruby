@@ -47,7 +47,7 @@ class DiscordEventSyncJob < ApplicationJob
   end
 
   private def payload(event)
-    url = Rails.application.routes.url_helpers.event_url(event, host: Whitelabel[:canonical_url])
+    url = Rails.application.routes.url_helpers.event_url(id: event, host: Whitelabel[:canonical_url])
     {
       name: event.name.truncate(100),
       description: "#{url}\n\n#{event.description}".truncate(1000),

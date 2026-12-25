@@ -127,7 +127,7 @@
         >
           <% I18n.available_locales.each do |locale| %>
             <% title = t("languages.#{locale}") %>
-            <%= link_to(title, url_for(locale: locale), title: t("switch_languages", language: title), lang: locale, class: "dropdown-item #{'active' if locale == I18n.locale}") %>
+            <%= link_to(title, language_url(locale), title: t("switch_languages", language: title), lang: locale, class: "dropdown-item #{'active' if locale == I18n.locale}") %>
           <% end %>
         </div>
       </li>

@@ -253,6 +253,7 @@ describe 'Design 2026', type: :request do
 
         urls.product(I18n.available_locales).each do |url, locale|
           get url, params: { locale: }
+          follow_redirect!
 
           expect(response).to be_ok, "#{url} #{locale}"
           expect(response.body).to include(marker), "#{url} #{locale}"
@@ -326,6 +327,7 @@ describe 'Design 2026', type: :request do
 
         urls.product(I18n.available_locales).each do |url, locale|
           get url, params: { locale: }
+          follow_redirect!
 
           expect(response).to be_ok, "#{url} #{locale}"
           expect(response.body).to include(marker), "#{url} #{locale}"
@@ -385,7 +387,7 @@ describe 'Design 2026', type: :request do
           get labels_path(locale:)
 
           expect(response).to be_ok, locale.to_s
-          expect(response.body).to include(marker, 'href="https://www.onruby.eu/"'), locale.to_s
+          expect(response.body).to include(marker, %(rel="canonical" href="http://www.onruby.eu/#{locale}")), locale.to_s
           expect(response.body).not_to match(/translation[_ ]missing/i), locale.to_s
 
           page = Nokogiri::HTML(response.body)

@@ -1,4 +1,4 @@
-<% cache_if !signed_in?, ['home', Whitelabel[:label_id], I18n.locale], expires_in: 5.minutes do %>
+<% cache_if !signed_in?, ['home', Whitelabel[:label_id], I18n.locale, params[:locale]], expires_in: 5.minutes do %>
   <header class="hero container">
     <div class="hero__text">
       <h1><%= title %></h1>

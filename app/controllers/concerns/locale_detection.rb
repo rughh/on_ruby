@@ -1,22 +1,44 @@
 # frozen_string_literal: true
 
+# The address decides about the language: /en/events is always English, /events follows the browser
 module LocaleDetection
-  protected
+  extend ActiveSupport::Concern
 
-  def switch_locale
-    preferred = (available_accepted_locales || default_locale).to_s
-    chosen = [params[:locale], cookies[:locale]].find { |locale| allowed_locale?(locale) } || preferred
-
-    I18n.locale = chosen
-    remember_locale(chosen == preferred ? nil : chosen)
+  included do
+    before_action :redirect_language_query
   end
 
-  # The browser already tells us its language, so only a different choice needs a cookie
-  def remember_locale(locale)
-    return if locale == cookies[:locale]
-    return cookies.delete(:locale, domain: request.domain) unless locale
+  protected
 
-    cookies[:locale] = { value: locale, expires: 1.year.from_now, domain: request.domain }
+  # Links stay in the language of the address, or without one
+  def default_url_options
+    super.merge(path_params: { locale: request.path_parameters[:locale] })
+  end
+
+  def switch_locale
+    # Kept from the time when the language was stored in a cookie, can go in 2028
+    cookies.delete(:locale, domain: request.domain) if cookies[:locale]
+
+    locale = locale_from_path
+    # Tells caches that the page looks different in other browsers
+    response.headers['Vary'] = 'Accept-Language' unless locale
+    I18n.locale = locale || available_accepted_locales || default_locale
+  end
+
+  # From the original path, because pages for errors and unknown addresses have no route with a language
+  def locale_from_path
+    locale = request.original_fullpath[%r{\A/(\w+)(?=[/?]|\z)}, 1]
+    locale if allowed_locale?(locale)
+  end
+
+  # The addresses used to be /events?locale=en
+  def redirect_language_query
+    locale = request.query_parameters[:locale]
+    return unless request.get? && allowed_locale?(locale) && !locale_from_path
+    return unless request.route_uri_pattern.to_s.include?(':locale')
+
+    query = request.query_parameters.except(:locale).to_query.presence
+    redirect_to ["/#{locale}#{request.path.chomp('/')}", query].compact.join('?'), status: :moved_permanently
   end
 
   def allowed_locale?(locale)
@@ -31,18 +53,12 @@ module LocaleDetection
     (accepted_locales & I18n.available_locales).first
   end
 
+  # "de-DE,en;q=0.8" => [:de, :en], the first one wins if they are ranked the same
   def accepted_locales
-    locales = parsed_accepted_locales.sort_by(&:last).reverse
-    locales.map(&:first)
-  end
+    entries = request.headers['Accept-Language'].to_s.split(',').map(&:strip).compact_blank
+    ranked = entries.each_with_index.sort_by { |entry, index| [-(entry[/;\s*q=([\d.]+)/, 1] || 1).to_f, index] }
 
-  def parsed_accepted_locales
-    accepted_locales = request.env['HTTP_ACCEPT_LANGUAGE']&.split(',')
-    return [] unless accepted_locales
-
-    accepted_locales.map do |prefered_locale|
-      locale, quality = prefered_locale.strip.split(/;(?:q=)/)
-      [locale.strip.to_sym, quality&.to_f || 1.0]
-    end
+    # Some browsers only send "de-DE", without "de"
+    ranked.map { |entry, _| entry[/\A\w*/].downcase.to_sym }
   end
 end

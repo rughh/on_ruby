@@ -1,39 +1,39 @@
-<% events = location.events.ordered.page(params[:page]) %>
+<% events = venue.events.ordered.page(params[:page]) %>
 <div class="container page">
   <p class="page__community"><%= link_to title, root_path %></p>
-  <h1><%= location.name %></h1>
+  <h1><%= venue.name %></h1>
 
   <div class="details">
     <div class="details__body">
-      <% if location.virtual? %>
+      <% if venue.virtual? %>
         <p><%= t('location.virtual_location') %></p>
       <% else %>
-        <%= render 'shared/route', location: %>
+        <%= render 'shared/route', location: venue %>
       <% end %>
     </div>
 
     <aside class="details__aside">
-      <% unless location.virtual? %>
+      <% unless venue.virtual? %>
         <div>
           <h2 class="heading"><%= t('design_2026.address') %></h2>
           <p>
-            <%= "#{location.street} #{location.house_number}" %><br>
-            <%= "#{location.zip} #{location.city}" %>
+            <%= "#{venue.street} #{venue.house_number}" %><br>
+            <%= "#{venue.zip} #{venue.city}" %>
           </p>
-          <%= wheelmap_badge(location) %>
+          <%= wheelmap_badge(venue) %>
         </div>
       <% end %>
 
       <div>
         <h2 class="heading"><%= t('design_2026.website') %></h2>
-        <p class="meta"><%= link_to location.nice_url || location.url, location.url, target: '_blank', rel: 'noopener' %></p>
+        <p class="meta"><%= link_to venue.nice_url || venue.url, venue.url, target: '_blank', rel: 'noopener' %></p>
       </div>
 
-      <% if location.jobs.any? %>
+      <% if venue.jobs.any? %>
         <div>
           <h2 class="heading"><%= t('location.job_offers') %></h2>
           <ul class="proposals">
-            <% location.jobs.each do |job| %>
+            <% venue.jobs.each do |job| %>
               <li><%= link_to job.name, job.url, target: '_blank', rel: 'noopener' %></li>
             <% end %>
           </ul>

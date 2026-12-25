@@ -18,16 +18,23 @@ describe 'Error pages', type: :request do
   end
 
   it 'shows a page for everything that does not exist', :aggregate_failures do
-    %w[/events/nothing-1 /topics/nothing-1 /nowhere /admin/nowhere].each do |path|
-      get path, params: { locale: 'en' }
+    %w[/events/nothing-1 /topics/nothing-1 /nowhere /nowhere/else].each do |path|
+      get "/en#{path}"
 
       expect_page(404, 'curious', 'There is nothing here')
     end
   end
 
+  it 'also covers the admin area' do
+    get '/admin/nowhere', headers: { 'Accept-Language' => 'en' }
+
+    expect_page(404, 'curious', 'There is nothing here')
+  end
+
   it 'speaks every language', :aggregate_failures do
     texts = I18n.available_locales.map do |locale|
-      get '/nowhere', params: { locale: }
+      get "/#{locale}/nowhere"
+      expect(response.body).to include(%(href="/#{locale}"))
       expect_page(404, 'curious', I18n.t('design_2026.errors.404.title', locale:))
       Nokogiri::HTML(response.body).at_css('h1').text
     end
@@ -47,7 +54,7 @@ describe 'Error pages', type: :request do
 
   it 'explains forms that were open for too long', :aggregate_failures do
     ActionController::Base.allow_forgery_protection = true
-    post email_login_path, params: { email: 'ada@example.com', locale: 'en' }
+    post email_login_path, params: { email: 'ada@example.com' }, headers: { 'Accept-Language' => 'en' }
 
     expect_page(422, 'nap', 'open for too long')
   ensure

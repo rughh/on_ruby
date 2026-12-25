@@ -2,4 +2,4 @@
 <p class="error__code"><%= response.status %></p>
 <h1><%= t("design_2026.errors.#{@error}.title") %></h1>
 <p class="lead"><%= t("design_2026.errors.#{@error}.text") %></p>
-<%= link_to t('design_2026.errors.home'), '/', class: 'button button--red' %>
+<%= link_to t('design_2026.errors.home'), "/#{controller.send(:locale_from_path)}", class: 'button button--red' %>

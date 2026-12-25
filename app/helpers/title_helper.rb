@@ -23,7 +23,7 @@ module TitleHelper
     {
       'users/show' => -> { user.name },
       'topics/show' => -> { topic.name },
-      'locations/show' => -> { location.name },
+      'locations/show' => -> { venue.name },
       'locations/none' => -> { I18n.t('show.no_location') },
       'events/show' => -> { event.name },
     }["#{controller_name}/#{action_name}"]

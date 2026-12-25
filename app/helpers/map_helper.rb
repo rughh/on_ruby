@@ -6,7 +6,7 @@ module MapHelper
     return unless map
 
     pin = tag.span(class: 'static-map__pin', style: 'left: 50%; top: 50%')
-    static_map(map, location_path(location, format: :svg, v: map.digest), pin)
+    static_map(map, location_path(location, **picture(map)), pin)
   end
 
   # The picture shows the area of all locations, so that every page can use the same one
@@ -15,7 +15,7 @@ module MapHelper
     return unless map
 
     pins = locations.reject(&:virtual?).select(&:geocoded?).filter_map { |location| map_pin(map, location) }
-    static_map(map, locations_path(format: :svg, v: map.digest), safe_join(pins))
+    static_map(map, locations_path(**picture(map)), safe_join(pins))
   end
 
   private def static_map(map, url, pins)
@@ -27,6 +27,9 @@ module MapHelper
 
     tag.div(tag.div(image + pins, class: 'static-map__picture', style: size) + credit, class: 'static-map')
   end
+
+  # The same picture for every language, so that it is only cached once
+  private def picture(map) = { format: :svg, v: map.digest, path_params: { locale: nil } }
 
   private def map_pin(map, location)
     left, top = map.position(location.lat, location.long)
