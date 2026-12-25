@@ -821,10 +821,19 @@ main:focus {
 .proposals {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: var(--space-m);
   margin-top: var(--space-s);
   padding: 0;
   list-style: none;
+
+  // The title stands out from the name or date below it
+  li > a:first-child {
+    font-weight: var(--bold);
+  }
+
+  + .links {
+    margin-top: var(--space-s);
+  }
 }
 
 .heading + p {
