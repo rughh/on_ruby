@@ -3,7 +3,7 @@
     <%= markdown(event.description) %>
 
     <% if event.attendee_information? %>
-      <% if signed_in? %>
+      <% if attendee_information_visible?(event) %>
         <%= markdown(event.attendee_information) %>
       <% else %>
         <p><%= t('show.attend_to_view_attendees_information') %></p>

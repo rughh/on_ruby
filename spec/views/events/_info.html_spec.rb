@@ -91,7 +91,7 @@ RSpec.describe 'events/show' do
     let(:event) { build(:event, attendee_information: 'secrect message') }
 
     context 'when a attendee is present' do
-      let(:user) { build(:user) }
+      let(:user) { build(:user).tap { |user| allow(user).to receive(:participates?).with(event).and_return(true) } }
 
       it 'displays the addition attendee informations for the event' do
         render partial: 'info', locals: { event: }

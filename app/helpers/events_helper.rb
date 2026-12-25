@@ -27,6 +27,11 @@ module EventsHelper
     fa_icon('calendar', text: link_to(t('events.webcal'), calendar_user_url(id: current_user, format: :ics, protocol: 'webcal')))
   end
 
+  # Might be a door code: only for people who are coming and those who organize the event
+  def attendee_information_visible?(event)
+    signed_in? && (current_user.participates?(event) || current_user == event.user || current_user.admin? || current_user.super_admin?)
+  end
+
   def remote_url_link(event, link_class: 'btn btn-primary')
     return unless signed_in? && current_user.participates?(event) && event.remote_url.present?
 
