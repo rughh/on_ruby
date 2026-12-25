@@ -43,7 +43,7 @@ describe 'GET /auth/email/callback', type: :request do
     end
 
     it 'remembers who asked for the link' do
-      expect(EmailAuthToken).to receive(:generate).with('other@example.org', user_id: user.id).and_call_original
+      expect(EmailAuthToken).to receive(:generate).with('other@example.org', user_id: user.id, attend: nil).and_call_original
 
       post '/sessions/email_login', params: { email: 'other@example.org' }
     end

@@ -53,6 +53,14 @@ describe 'Session cookie', type: :request do
       expect(start(Origin: 'http://hamburg.onruby.test')).to eq('/sessions/email')
     end
 
+    it 'keeps the language and the event for the email', :aggregate_failures do
+      { '/en/events' => '/en/sessions/email', '/en' => '/en/sessions/email', '/fr/x' => '/sessions/email', '//evil.example' => '/sessions/email' }.each do |origin, path|
+        post "/auth/email?#{{ origin:, attend: 'x-1' }.to_query}", headers: { 'Sec-Fetch-Site' => 'same-origin' }
+
+        expect(response.location).to eq("#{path}?attend=x-1")
+      end
+    end
+
     it 'does not work from anywhere else', :aggregate_failures do
       [
         {},

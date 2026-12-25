@@ -48,6 +48,7 @@ en:
     attend: "Attend"
     not_attend: "Cancel"
     login_before_attend: "Please login first!"
+    login_to_attend: "Sign in to attend “%{event}” on %{date}. You will be on the list right away."
     attend_to_view_attendees_information: Information is visible only for attendees
     attendees:
       zero: "Attendees: (%{participant_count})"

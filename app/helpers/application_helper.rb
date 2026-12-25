@@ -34,7 +34,9 @@ module ApplicationHelper
   def label_auth_url(provider)
     host = Rails.env.development? ? "http://#{Whitelabel[:label_id]}.onruby.localhost:3000" : Whitelabel[:canonical_url]
 
-    "#{host}/auth/#{provider}?origin=#{CGI.escape(params[:origin] || root_path)}"
+    query = { origin: params[:origin] || root_path, attend: params[:attend] }.compact.to_query
+
+    "#{host}/auth/#{provider}?#{query}"
   end
 
   def label_url(label)

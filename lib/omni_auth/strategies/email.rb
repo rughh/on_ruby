@@ -11,7 +11,10 @@ module OmniAuth
       include OmniAuth::Strategy
 
       def request_phase
-        redirect '/sessions/email'
+        # Stay in the language of the page the sign-in started on, like /en/events
+        locale = request.params['origin'].to_s[%r{\A/(?:#{I18n.available_locales.join('|')})(?=/|\z)}]
+        attend = request.params.slice('attend').presence
+        redirect ["#{locale}/sessions/email", attend&.to_query].compact.join('?')
       end
 
       def callback_phase
@@ -23,7 +26,7 @@ module OmniAuth
         decoded_token = EmailAuthToken.decode(token)
 
         @email = decoded_token['iss'].to_s.downcase
-        @user_id = decoded_token['user_id']
+        @extra = decoded_token.slice('user_id', 'attend')
         fail!(:authenticity_error) if @email.blank?
 
         super
@@ -33,7 +36,7 @@ module OmniAuth
 
       info { { 'email' => @email } }
 
-      extra { { 'user_id' => @user_id } }
+      extra { @extra }
     end
   end
 end

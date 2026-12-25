@@ -3,6 +3,7 @@
 
   <div class="d-flex justify-content-center">
     <%= form_tag email_login_path do |form| %>
+      <%= hidden_field_tag :attend, params[:attend] if params[:attend] %>
       <legend><%= t('email_auth.enter_email') %></legend>
       <% email = signed_in? ? current_user.email : params[:email] %>
       <%= email_field_tag :email, email, placeholder: 'me@example.com', required: true %>

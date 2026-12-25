@@ -3,7 +3,7 @@
   <h1><%= t('login.login') %></h1>
 
   <div class="card">
-    <p><%= t('design_2026.form.login_text') %></p>
+    <p><%= event_to_attend ? login_to_attend(event_to_attend) : t('design_2026.form.login_text') %></p>
     <ul class="logins">
       <% login_providers.each do |provider| %>
         <li><%= button_to sign_in_label(provider), label_auth_url(provider), authenticity_token: false, class: 'button button--quiet' %></li>

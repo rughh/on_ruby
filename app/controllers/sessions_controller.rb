@@ -3,6 +3,9 @@
 class SessionsController < ApplicationController
   include WithEmailAuth
   include Design2026
+  include Attending
+
+  helper_method :event_to_attend
 
   def offline_login
     user = User.find_by(nickname: params[:nickname])
@@ -11,7 +14,9 @@ class SessionsController < ApplicationController
     redirect_to root_path, notice: 'Offline Login!'
   end
 
-  def index; end
+  def index
+    redirect_to event_to_attend if signed_in? && event_to_attend
+  end
 
   def create
     begin
@@ -19,12 +24,12 @@ class SessionsController < ApplicationController
       authorization = Authorization.handle_authorization(user_to_connect(auth), auth)
       sign_in(authorization.user)
       user_name = current_user.missing_name? ? '' : current_user.name
-      options = { notice: t('flash.logged_in', name: user_name) }
+      options = event_to_attend ? attend(event_to_attend) : { notice: t('flash.logged_in', name: user_name) }
     rescue User::DuplicateNickname => e
       options = { alert: t('flash.duplicate_nick', name: e.nickname) }
     end
 
-    destination = current_user.missing_name? ? edit_user_path(current_user) : request.env['omniauth.origin'].presence || root_path
+    destination = current_user.missing_name? ? edit_user_path(current_user) : request.env['omniauth.origin'].presence || event_to_attend || root_path
     redirect_to destination, options
   end
 
@@ -39,6 +44,16 @@ class SessionsController < ApplicationController
     Appsignal.report_error(error) if error
 
     redirect_to root_path, alert: t('flash.login_error')
+  end
+
+  # The event somebody wants to attend, but had to sign in first. OmniAuth keeps it in the session.
+  # Links in emails may be opened in another browser, so they contain it themselves.
+  private def event_to_attend
+    return @event_to_attend if defined?(@event_to_attend)
+
+    param = params[:attend] || request.env.dig('omniauth.params', 'attend') || request.env.dig('omniauth.auth', 'extra', 'attend')
+    event = Event.find_by(id: param.to_s[/\d+\z/])
+    @event_to_attend = (event if event&.end_date&.future?)
   end
 
   # Signing in while being signed in adds the login to the profile. Anybody can send a link from an
