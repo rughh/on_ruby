@@ -526,21 +526,14 @@ main:focus {
     position: relative;
     z-index: 1;
     max-width: 250px;
-    max-height: 250px;
+    max-height: clamp(144px, 19.5vw, 250px);
     margin: 0 var(--space-l) 0 auto;
+    // Like a sticker on the bar
+    translate: 0 20%;
 
-    // A sticker with its own white outline, so it may overlap the bar
-    &--hamburg {
-      width: clamp(120px, 17vw, 216px);
-      max-height: none;
-      margin-bottom: clamp(-64px, -5vw, -24px);
-    }
-
-    // These files have transparent space below the drawing
-    &--dresdenrb {
-      width: clamp(176px, 19.5vw, 250px);
-      margin-right: 0;
-      margin-bottom: clamp(-13px, -1vw, -9px);
+    // Can be turned off with "logo_outline: false" in whitelabel.yml
+    &--outline {
+      filter: drop-shadow(3px 0 var(--white)) drop-shadow(-3px 0 var(--white)) drop-shadow(0 3px var(--white)) drop-shadow(0 -3px var(--white));
     }
 
     &--bird {
@@ -549,14 +542,10 @@ main:focus {
       width: var(--width);
       max-width: none;
       max-height: none;
+      translate: none;
       // The bird's feet stand on the card
       margin-bottom: calc(var(--width) * -0.17);
       pointer-events: none;
-    }
-
-    &--madridrb,
-    &--tallinn_rug {
-      margin-bottom: -2px;
     }
   }
 }
