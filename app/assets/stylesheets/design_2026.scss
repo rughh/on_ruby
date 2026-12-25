@@ -371,6 +371,10 @@ main:focus {
     padding-top: var(--space-xl);
   }
 
+  &__more {
+    margin-top: var(--space-m);
+  }
+
   &__header {
     margin-block: var(--space-xs) var(--space-m);
 

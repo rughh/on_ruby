@@ -12,7 +12,6 @@
     (t('profile.available') if user.available?),
   ].compact
   topics = user.topics.includes(:event)
-  liked_topics = user.liked_topics.includes(:event)
   lists = {
     t('design_2026.hosted') => user.events.reorder(date: :desc),
     t('design_2026.visited') => user.participations.reorder(date: :desc),
@@ -29,25 +28,23 @@
     </div>
   </header>
 
-  <% if user.description.present? || links.any? || topics.any? || user.materials.any? || liked_topics.any? %>
+  <% if user.description.present? || links.any? || topics.any? || user.materials.any? %>
     <div class="details">
       <div class="details__body">
         <%= markdown(user.description.presence) %>
 
-        <% { t('main.topics') => topics, t('design_2026.liked_topics') => liked_topics }.each do |heading, list| %>
-          <% if list.any? %>
-            <section>
-              <h2 class="heading"><%= heading %></h2>
-              <ul class="proposals">
-                <% list.each do |topic| %>
-                  <li>
-                    <%= link_to topic.name, topic %><br>
-                    <%= topic.event ? l(topic.event.date, format: :design_2026_date) : t('design_2026.unscheduled') %>
-                  </li>
-                <% end %>
-              </ul>
-            </section>
-          <% end %>
+        <% if topics.any? %>
+          <section>
+            <h2 class="heading"><%= t('main.topics') %></h2>
+            <ul class="proposals">
+              <% topics.each do |topic| %>
+                <li>
+                  <%= link_to topic.name, topic %><br>
+                  <%= topic.event ? l(topic.event.date, format: :design_2026_date) : t('design_2026.unscheduled') %>
+                </li>
+              <% end %>
+            </ul>
+          </section>
         <% end %>
 
         <% if user.materials.any? %>
@@ -78,7 +75,10 @@
     <% if events.any? %>
       <section class="page__section">
         <h2 class="section-title"><%= heading %></h2>
-        <%= render 'shared/event_list', events: %>
+        <%= render 'shared/event_list', events: events.limit(12) %>
+        <% if events.size > 12 %>
+          <p class="page__more"><%= t('design_2026.latest', count: 12, total: events.size) %></p>
+        <% end %>
       </section>
     <% end %>
   <% end %>

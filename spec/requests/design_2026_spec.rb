@@ -227,6 +227,18 @@ describe 'Design 2026', type: :request do
         expect(response.body).not_to include(edit_user_path(speaker))
       end
 
+      it 'shows the latest 12 meetups of a person and no likes', :aggregate_failures do
+        create(:like, topic: create(:topic, name: 'Liked talk'), user: speaker)
+        events = Array.new(13) { |index| create(:event, date: Time.zone.local(2025, 1, 1, 19) + index.months) }
+        events.each { |event| create(:participant, event:, user: speaker) }
+        get user_url(speaker, locale: 'en')
+
+        links = Nokogiri::HTML(response.body).css('.page__section .grid a').pluck('href')
+        expect(links).to eq(events.last(12).reverse.map { |event| event_path(event) })
+        expect(response.body).to include('The latest 12 of 13')
+        expect(response.body).not_to include('Liked talk')
+      end
+
       it 'shows a virtual location without a map', :aggregate_failures do
         get location_url(create(:virtual_location), locale: 'en')
 

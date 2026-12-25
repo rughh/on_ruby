@@ -52,7 +52,7 @@ de:
     meetup: "Treffen"
     talks: "Vorträge auf unseren Treffen"
     unscheduled: "Noch kein Termin"
-    liked_topics: "Gefällt mir"
+    latest: "Die letzten %{count} von %{total}"
     hosted: "Ausgerichtete Treffen"
     visited: "Treffen"
     website: "Website"
