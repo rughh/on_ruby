@@ -1,6 +1,7 @@
 ---
 - !ruby/object:Usergroup
   label_id: hamburg
+  logo_outline: false
   canonical_url: https://hamburg.onruby.de
   status: enabled
   default_locale: de
@@ -427,6 +428,7 @@
     :banner: github.png
 - !ruby/object:Usergroup
   label_id: tallinn_rug
+  logo_outline: false
   status: enabled
   default_locale: en
   tld: ee

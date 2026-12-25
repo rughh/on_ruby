@@ -11,7 +11,7 @@
     </p>
   </div>
 
-  <%= image_tag label_logo_asset, alt: '', class: "hero__logo hero__logo--#{Whitelabel[:label_id]}" %>
+  <%= image_tag label_logo_asset, alt: '', class: ['hero__logo', { 'hero__logo--outline': Whitelabel.label.logo_outline? }] %>
 </header>
 
 <%= render 'next_meetup', event: current_event %>

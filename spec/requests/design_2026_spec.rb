@@ -78,6 +78,16 @@ describe 'Design 2026', type: :request do
       )
     end
 
+    it 'outlines the logo unless the community turned it off', :aggregate_failures do
+      expect(get_home).to include('class="hero__logo"')
+
+      host! 'madridrb.onruby.test'
+      sign_in_via_github
+      get root_url
+
+      expect(response.body).to include('class="hero__logo hero__logo--outline"')
+    end
+
     it 'shows dates day first and on a 24 hour clock', :aggregate_failures do
       travel_to Time.zone.local(2027, 1, 4, 12) do
         create(:event, date: Time.zone.local(2027, 1, 13, 19))

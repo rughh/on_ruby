@@ -17,7 +17,7 @@ class Usergroup
   attr_accessor :label_id, :default_locale, :domains, :recurring, :custom_recurring, :email, :google_group, :coc
   attr_accessor :default_time_zone, :twitter, :organizers, :location, :imprint, :other_usergroups, :tld # TODO: get rid of tld
   attr_accessor :sponsors, :slackin_url, :country, :country_code, :status, :github_org, :github_repo, :github_issue_template
-  attr_accessor :canonical_url, :bluesky, :discord, :rubyevents_series_id, :rubyevents_event_id
+  attr_accessor :canonical_url, :bluesky, :discord, :rubyevents_series_id, :rubyevents_event_id, :logo_outline
 
   def parse_recurring_date(date)
     number, day, = recurring.split(DELIMITER_DATE)
@@ -79,6 +79,11 @@ class Usergroup
     # fall back to default locale
     recurrence_text = I18n.tw('custom_recurrence', locale: default_locale) if recurrence_text == 'n/a'
     recurrence_text == 'n/a' ? nil : recurrence_text
+  end
+
+  # A white edge around the logo, on by default because many logos are as red as the bar behind them
+  def logo_outline?
+    logo_outline != false
   end
 
   def enabled?
