@@ -110,6 +110,20 @@ es:
       DE: "Alemania"
       ES: "España"
       EE: "Estonia"
+    errors:
+      home: "Ir a la página de inicio"
+      400:
+        title: "No lo hemos entendido"
+        text: "Revisa la dirección o los datos e inténtalo de nuevo."
+      404:
+        title: "Aquí no hay nada"
+        text: "Esta página no existe o ya no existe."
+      422:
+        title: "No ha funcionado"
+        text: "Quizá la página llevaba demasiado tiempo abierta. Recárgala e inténtalo de nuevo."
+      500:
+        title: "Algo ha salido mal"
+        text: "Es culpa nuestra, no tuya. Ya estamos avisados y lo revisaremos."
     landing:
       title: "Encuentra tu comunidad Ruby local"
       text: "OnRuby es el hogar open source de los grupos locales de Ruby y Rails en Europa. Descubre reuniones, charlas y otros rubyistas cerca de ti."

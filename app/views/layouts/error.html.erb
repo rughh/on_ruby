@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+
+<html lang="<%= I18n.locale %>">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title><%= t("design_2026.errors.#{@error}.title") %></title>
+    <link rel="icon" href="/favicon.ico">
+    <%= stylesheet_link_tag :fonts, :design_2026 %>
+  </head>
+
+  <body>
+    <main class="error container"><%= yield %></main>
+  </body>
+</html>

@@ -14,6 +14,12 @@ describe 'Users', type: :request do
       expect(response).to be_ok
     end
 
+    it 'shows a user who only added material' do
+      get user_path(create(:material).user)
+
+      expect(response).to be_ok
+    end
+
     it 'is not found for a user who never participated' do
       get user_path(create(:user))
 

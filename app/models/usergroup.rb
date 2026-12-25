@@ -18,6 +18,7 @@ class Usergroup
   attr_accessor :default_time_zone, :twitter, :organizers, :location, :imprint, :other_usergroups, :tld # TODO: get rid of tld
   attr_accessor :sponsors, :slackin_url, :country, :country_code, :status, :github_org, :github_repo, :github_issue_template
   attr_accessor :canonical_url, :bluesky, :discord, :rubyevents_series_id, :rubyevents_event_id, :logo_outline
+  attr_accessor :design_2026 # rubocop:disable Naming/VariableNumber
 
   def parse_recurring_date(date)
     number, day, = recurring.split(DELIMITER_DATE)
@@ -84,6 +85,10 @@ class Usergroup
   # A white edge around the logo, on by default because many logos are as red as the bar behind them
   def logo_outline?
     logo_outline != false
+  end
+
+  def design_2026?
+    design_2026 == true
   end
 
   def enabled?
