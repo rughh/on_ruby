@@ -6,7 +6,7 @@
     <p><%= t('design_2026.form.login_text') %></p>
     <ul class="logins">
       <% login_providers.each do |provider| %>
-        <li><%= button_to sign_in_label(provider), label_auth_url(provider), class: 'button button--quiet' %></li>
+        <li><%= button_to sign_in_label(provider), label_auth_url(provider), authenticity_token: false, class: 'button button--quiet' %></li>
       <% end %>
     </ul>
   </div>

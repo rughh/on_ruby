@@ -2,7 +2,7 @@ require 'spec_helper'
 
 RSpec.describe 'OAuth authentication', type: :system do
   before do
-    driven_by :rack_test
+    driven_by_rack_test
     OmniAuth.config.test_mode = true
   end
 

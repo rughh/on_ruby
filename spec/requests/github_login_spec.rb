@@ -46,7 +46,7 @@ describe 'GitHub login', type: :request do
   end
 
   it 'signs the user in through the real omniauth-github and omniauth-oauth2 gems' do
-    post '/auth/github'
+    post '/auth/github', headers: { 'Sec-Fetch-Site' => 'same-origin' }
     state = session['omniauth.state']
 
     get '/auth/github/callback', params: { code: 'fake-code', state: state }

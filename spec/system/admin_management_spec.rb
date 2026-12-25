@@ -5,7 +5,7 @@ require 'spec_helper'
 # semantic selectors so it survives CSS/markup churn.
 RSpec.describe 'Admin management', type: :system do
   before do
-    driven_by :rack_test
+    driven_by_rack_test
     Capybara.app_host = 'http://hamburg.onruby.de'
   end
 

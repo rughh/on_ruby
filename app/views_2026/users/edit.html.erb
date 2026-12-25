@@ -35,7 +35,7 @@
               <% if connected.include?(provider) %>
                 <%= t('design_2026.form.connected', provider: provider_name(provider)) %>
               <% else %>
-                <%= button_to t('design_2026.form.connect', provider: provider_name(provider)), label_auth_url(provider), class: 'button button--quiet' %>
+                <%= button_to t('design_2026.form.connect', provider: provider_name(provider)), label_auth_url(provider), authenticity_token: false, class: 'button button--quiet' %>
               <% end %>
             </li>
           <% end %>

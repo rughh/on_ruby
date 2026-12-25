@@ -25,7 +25,7 @@
           <%= link_to t('login.logout'), destroy_session_path(current_user) %>
         <% else %>
           <% login_providers.each do |provider| %>
-            <%= button_to sign_in_label(provider), label_auth_url(provider) %>
+            <%= button_to sign_in_label(provider), label_auth_url(provider), authenticity_token: false %>
           <% end %>
         <% end %>
       </div>
