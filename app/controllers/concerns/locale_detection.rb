@@ -4,14 +4,19 @@ module LocaleDetection
   protected
 
   def switch_locale
-    locale = params[:locale] || cookies[:locale] || available_accepted_locales
-    I18n.locale = allowed_locale?(locale) ? locale : default_locale
+    preferred = (available_accepted_locales || default_locale).to_s
+    chosen = [params[:locale], cookies[:locale]].find { |locale| allowed_locale?(locale) } || preferred
 
-    cookies[:locale] = {
-      value: locale,
-      expires: 1.year.from_now,
-      domain: request.domain,
-    }
+    I18n.locale = chosen
+    remember_locale(chosen == preferred ? nil : chosen)
+  end
+
+  # The browser already tells us its language, so only a different choice needs a cookie
+  def remember_locale(locale)
+    return if locale == cookies[:locale]
+    return cookies.delete(:locale, domain: request.domain) unless locale
+
+    cookies[:locale] = { value: locale, expires: 1.year.from_now, domain: request.domain }
   end
 
   def allowed_locale?(locale)

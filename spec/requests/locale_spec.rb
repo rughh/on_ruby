@@ -45,9 +45,37 @@ describe 'Locale' do
   end
 
   context 'GET page storing the chosen locale' do
-    it 'remembers the requested locale in a cookie' do
-      get root_url(subdomain: 'hamburg', locale: :de)
-      expect(cookies[:locale]).to eq('de')
+    let(:headers) { { 'Accept-Language' => 'de-DE, de;q=0.9' } }
+
+    it 'does not set a cookie nobody asked for' do
+      get(root_url(subdomain: 'hamburg'), headers:)
+
+      expect(I18n.locale).to be(:de)
+      expect(response.headers['Set-Cookie'].to_s).not_to include('locale=')
+    end
+
+    it 'remembers a language that differs from the browser', :aggregate_failures do
+      get(root_url(subdomain: 'hamburg', locale: :en), headers:)
+      expect(cookies[:locale]).to eq('en')
+
+      get(root_url(subdomain: 'hamburg'), headers:)
+      expect(I18n.locale).to be(:en)
+      # Only sent when it changes
+      expect(response.headers['Set-Cookie'].to_s).not_to include('locale=')
+    end
+
+    it 'forgets it when the language of the browser is chosen again', :aggregate_failures do
+      get(root_url(subdomain: 'hamburg', locale: :en), headers:)
+      get(root_url(subdomain: 'hamburg', locale: :de), headers:)
+
+      expect(I18n.locale).to be(:de)
+      expect(cookies[:locale]).to be_blank
+    end
+
+    it 'does not remember languages we do not have' do
+      get(root_url(subdomain: 'hamburg', locale: :fr), headers:)
+
+      expect(cookies[:locale]).to be_blank
     end
   end
 
