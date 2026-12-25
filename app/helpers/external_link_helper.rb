@@ -67,10 +67,4 @@ module ExternalLinkHelper
     group_name = Whitelabel[:google_group] || 'rubyonrails-ug-germany'
     "https://groups.google.com/forum/feed/#{group_name}/topics/rss.xml?num=#{count}"
   end
-
-  def slackin_js
-    return if Whitelabel[:slackin_url].blank?
-
-    javascript_include_tag Whitelabel[:slackin_url], async: true, defer: true
-  end
 end

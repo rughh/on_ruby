@@ -143,7 +143,6 @@
   domains:
   - rug-b.de
   google_group: rug-b
-  slackin_url: http://slack.rubyberlin.org/slackin.js
 - !ruby/object:Usergroup
   label_id: leipzig
   canonical_url: https://leipzig.onruby.de
@@ -172,7 +171,6 @@
       :email: leipzigonrails@googlegroups.com
   tld: de
   google_group: leipzigonrails
-  slackin_url: http://slack-onruby.herokuapp.com/slackin.js
 - !ruby/object:Usergroup
   label_id: dresden
   default_locale: de
