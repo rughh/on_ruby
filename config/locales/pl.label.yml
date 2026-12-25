@@ -96,3 +96,10 @@ pl:
       :subtitle: The Ruby User Group in Dresden!
       :meta_desc: The Ruby User Group in Dresden!
       :custom_recurrence: co trzy miesiące
+    tallinn_rug:
+      :city: Tallinn
+      :name: Tallinn Ruby Usergroup
+      :title: Tallinn Ruby Usergroup
+      :subtitle: Społeczność Ruby i Rails w Estonii
+      :meta_desc: Nowa grupa użytkowników Ruby w Tallinnie
+      :custom_recurrence: ostatni wtorek miesiąca od 18:00
