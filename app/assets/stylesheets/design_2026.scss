@@ -1278,7 +1278,7 @@ main:focus {
   }
 }
 
-.card + :is(.card, .details) {
+.admin .card + :is(.card, .details) {
   margin-top: var(--space-s);
 }
 
