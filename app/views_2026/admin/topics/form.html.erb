@@ -1,0 +1,26 @@
+<%= render 'record_header', record: @topic %>
+
+<div class="details">
+  <div class="details__body">
+    <%= form_with model: [area, @topic], class: 'form' do |form| %>
+      <%= render 'field', form:, name: :name, required: true, maxlength: 255 %>
+      <%= render 'field', form:, name: :description, type: :text_area, hint: t('design_2026.form.markdown_html'), rows: 10, required: true %>
+      <%= render 'select', form:, name: :proposal_type, options: Topic::PROPOSAL_TYPES.map { |type| [type.humanize, type] }, blank: false %>
+      <%= render 'person_field', form: %>
+      <%= render 'select', form:, name: :event_id, options: event_options %>
+      <%= render 'submit', form: %>
+    <% end %>
+  </div>
+
+  <% if @topic.persisted? %>
+    <aside class="details__aside">
+      <p><%= t('design_2026.likes', count: @topic.likes.size) %></p>
+      <section>
+        <h2 class="heading">Materials</h2>
+        <%= render 'links', records: @topic.materials %>
+      </section>
+
+      <%= render 'delete', record: @topic %>
+    </aside>
+  <% end %>
+</div>

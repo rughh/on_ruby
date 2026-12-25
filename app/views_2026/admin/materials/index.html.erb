@@ -1,0 +1,12 @@
+<%= render layout: 'list_header', locals: { model: Material } do %><% end %>
+
+<%= render layout: 'table', locals: { records: @materials, columns: [:name, *community_column, :user, :event] } do %>
+  <% @materials.each do |material| %>
+    <tr>
+      <td><%= link_to material.name, [:edit, area, material] %></td>
+      <%= community_cell(material.event) %>
+      <td><%= user_name(material.user) %></td>
+      <td><%= material.event&.name %></td>
+    </tr>
+  <% end %>
+<% end %>

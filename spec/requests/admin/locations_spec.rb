@@ -19,7 +19,7 @@ describe 'Admin: location management', type: :request do
       expect(location).to have_attributes(name: 'Betahaus', label: 'hamburg')
       expect(location).not_to be_company
       expect(location).not_to be_virtual
-      expect(response).to redirect_to(admin_location_path(location))
+      expect(response).to redirect_to(admin_locations_path)
     end
 
     it 'creates a location flagged as a company' do
@@ -45,7 +45,7 @@ describe 'Admin: location management', type: :request do
       patch admin_location_path(location), params: { location: { name: 'Renamed Venue' } }
 
       expect(location.reload.name).to eq('Renamed Venue')
-      expect(response).to redirect_to(admin_location_path(location))
+      expect(response).to redirect_to(admin_locations_path)
     end
   end
 

@@ -1,21 +1,38 @@
+# frozen_string_literal: true
+
 module Admin
-  class MaterialsController < Admin::ApplicationController
-    # To customize the behavior of this controller,
-    # you can overwrite any of the RESTful actions. For example:
-    #
-    # def index
-    #   super
-    #   @resources = Material.
-    #     page(params[:page]).
-    #     per(10)
-    # end
+  class MaterialsController < ApplicationController
+    before_action(only: %i[edit update destroy]) { @material = find_record(Material) }
 
-    # Define a custom finder by overriding the `find_resource` method:
-    # def find_resource(param)
-    #   Material.find_by!(slug: param)
-    # end
+    def index
+      @materials = list(search(records(Material), :name).order(created_at: :desc).includes(:user, :event))
+    end
 
-    # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
-    # for more information
+    def new
+      @material = Material.new(event_id: params[:event_id])
+      render :form
+    end
+
+    def edit
+      render :form
+    end
+
+    def create
+      @material = Material.new(material_params)
+      save @material
+    end
+
+    def update
+      @material.assign_attributes(material_params)
+      save @material
+    end
+
+    def destroy
+      remove @material
+    end
+
+    private def material_params
+      with_user_id(params.expect(material: %i[name description url user_id event_id topic_id preview_type preview_code]))
+    end
   end
 end

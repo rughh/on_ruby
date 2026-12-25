@@ -24,8 +24,7 @@ describe 'Admin: highlight management', type: :request do
         }
       end.to change(Highlight, :count).by(1)
 
-      highlight = Highlight.order(:created_at).last
-      expect(response).to redirect_to(admin_highlight_path(highlight))
+      expect(response).to redirect_to(admin_highlights_path)
     end
 
     it 'does not create an invalid highlight' do
@@ -44,7 +43,7 @@ describe 'Admin: highlight management', type: :request do
       patch admin_highlight_path(highlight), params: { highlight: { description: 'Updated blurb' } }
 
       expect(highlight.reload.description).to eq('Updated blurb')
-      expect(response).to redirect_to(admin_highlight_path(highlight))
+      expect(response).to redirect_to(admin_highlights_path)
     end
   end
 

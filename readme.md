@@ -261,7 +261,7 @@ The default deadline is the end of year 2024. If needed it can be ajusted by set
 
 ## Admin Interface
 
-The app comes with a [Administrate](https://github.com/thoughtbot/administrate) interface to
+The app comes with an admin interface to
 manage the model data.
 
 In order to access the admin stuff, you need to be a registered user with the

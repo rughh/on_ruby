@@ -1,21 +1,38 @@
+# frozen_string_literal: true
+
 module Admin
-  class HighlightsController < Admin::ApplicationController
-    # To customize the behavior of this controller,
-    # you can overwrite any of the RESTful actions. For example:
-    #
-    # def index
-    #   super
-    #   @resources = Highlight.
-    #     page(params[:page]).
-    #     per(10)
-    # end
+  class HighlightsController < ApplicationController
+    before_action(only: %i[edit update destroy]) { @highlight = find_record(Highlight) }
 
-    # Define a custom finder by overriding the `find_resource` method:
-    # def find_resource(param)
-    #   Highlight.find_by!(slug: param)
-    # end
+    def index
+      @highlights = list(search(records(Highlight), :description).order(end_at: :desc))
+    end
 
-    # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
-    # for more information
+    def new
+      @highlight = Highlight.new
+      render :form
+    end
+
+    def edit
+      render :form
+    end
+
+    def create
+      @highlight = Highlight.new(highlight_params)
+      save @highlight
+    end
+
+    def update
+      @highlight.assign_attributes(highlight_params)
+      save @highlight
+    end
+
+    def destroy
+      remove @highlight
+    end
+
+    private def highlight_params
+      params.expect(highlight: %i[description url start_at end_at])
+    end
   end
 end

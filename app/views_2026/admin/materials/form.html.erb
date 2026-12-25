@@ -1,0 +1,23 @@
+<%= render 'record_header', record: @material, public: false %>
+
+<div class="details">
+  <div class="details__body">
+    <%= form_with model: [area, @material], class: 'form' do |form| %>
+      <%= render 'field', form:, name: :name, required: true %>
+      <%= render 'field', form:, name: :url, type: :url_field, required: true %>
+      <%= render 'field', form:, name: :description, type: :text_area, rows: 4 %>
+      <%= render 'person_field', form: %>
+      <%= render 'select', form:, name: :event_id, options: event_options %>
+      <%= render 'select', form:, name: :topic_id, options: Topic.ordered.pluck(:name, :id) %>
+      <%= render 'field', form:, name: :preview_type, hint: 'Determined automatically.' %>
+      <%= render 'field', form:, name: :preview_code %>
+      <%= render 'submit', form: %>
+    <% end %>
+  </div>
+
+  <% if @material.persisted? %>
+    <aside class="details__aside">
+      <%= render 'delete', record: @material %>
+    </aside>
+  <% end %>
+</div>

@@ -1,0 +1,14 @@
+<%# locals: (record:, public: true) -%>
+<%# The title of a form: the name of the record, or what is going to be added -%>
+<% name = record.persisted? ? record.try(:name_was) || record.try(:description_was) : "New #{controller_name.singularize}" %>
+<%= render layout: 'header', locals: { heading: name } do %>
+  <% if record.persisted? && public %>
+    <%= link_to 'View on the website', public_record_url(record), class: 'button button--quiet' %>
+  <% end %>
+<% end %>
+<% if all_communities? && !record.is_a?(User) %>
+  <p class="admin-community"><%= community_name(Whitelabel[:label_id]) %></p>
+<% end %>
+<% if record.errors.any? %>
+  <p class="card notice" role="alert">This couldn't be saved. Please check what you entered.</p>
+<% end %>

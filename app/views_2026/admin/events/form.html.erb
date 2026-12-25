@@ -1,0 +1,24 @@
+<%= render 'record_header', record: @event %>
+
+<div class="details">
+  <div class="details__body">
+    <%= form_with model: [area, @event], class: 'form' do |form| %>
+      <%= render 'field', form:, name: :name, required: true %>
+      <%= render 'field', form:, name: :date, type: :datetime_local_field, include_seconds: false, required: true %>
+      <%= render 'field', form:, name: :description, type: :text_area, hint: t('design_2026.form.markdown_html'), rows: 12, required: true %>
+      <%= render 'field', form:, name: :attendee_information, type: :text_area, hint: 'Only visible to people who are signed in.', rows: 4 %>
+      <%= render 'select', form:, name: :location_id, options: Location.ordered.pluck(:name, :id) %>
+      <%= render 'person_field', form:, label: 'Host' %>
+      <%= render 'field', form:, name: :limit, type: :number_field, min: 0, hint: 'Leave this empty if there is no limit.' %>
+      <%= render 'field', form:, name: :remote_url, type: :url_field, hint: 'A video call, for example.' %>
+      <%= render 'field', form:, name: :github_issue, type: :number_field, min: 1, hint: 'Only the number.' %>
+      <%= render 'submit', form: %>
+    <% end %>
+  </div>
+
+  <% if @event.persisted? %>
+    <aside class="details__aside">
+      <%= render 'delete', record: @event %>
+    </aside>
+  <% end %>
+</div>

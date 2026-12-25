@@ -1,0 +1,13 @@
+<%= render layout: 'list_header', locals: { model: Topic } do %><% end %>
+
+<%= render layout: 'table', locals: { records: @topics, columns: [:name, *community_column, :user, :event, :created_at] } do %>
+  <% @topics.each do |topic| %>
+    <tr>
+      <td><%= link_to topic.name, [:edit, area, topic] %></td>
+      <%= community_cell(topic) %>
+      <td><%= user_name(topic.user) %></td>
+      <td><%= topic.event&.name || (topic.proposal_type == 'enquiry' ? 'Wish' : 'No date yet') %></td>
+      <td><%= l(topic.created_at, format: :design_2026_date) %></td>
+    </tr>
+  <% end %>
+<% end %>

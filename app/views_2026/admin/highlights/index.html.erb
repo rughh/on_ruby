@@ -1,0 +1,11 @@
+<%= render layout: 'list_header', locals: { model: Highlight } do %><% end %>
+
+<%= render layout: 'table', locals: { records: @highlights, columns: [:description, *community_column, :visible] } do %>
+  <% @highlights.each do |highlight| %>
+    <tr>
+      <td><%= link_to highlight.description, [:edit, area, highlight] %></td>
+      <%= community_cell(highlight) %>
+      <td><%= [highlight.start_at, highlight.end_at].map { |date| l(date, format: :design_2026_date) }.join(' – ') %></td>
+    </tr>
+  <% end %>
+<% end %>

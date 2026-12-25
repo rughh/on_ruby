@@ -109,7 +109,7 @@ a {
   }
 }
 
-:is(a, button, summary, input, textarea):focus-visible {
+:is(a, button, summary, input, textarea, select):focus-visible {
   outline: 3px solid var(--ruby);
   outline-offset: 3px;
 }
@@ -278,7 +278,7 @@ p + .button_to {
   gap: var(--space-xs);
   width: 100%;
 
-  :is(input, textarea) {
+  :is(input, textarea, select) {
     width: 100%;
     min-height: 48px;
     padding: 10px var(--space-s);
@@ -1136,5 +1136,184 @@ main:focus {
   &__line {
     padding-block: var(--space-s);
     border-top: 1px solid var(--line);
+  }
+}
+
+// Admin
+
+.admin {
+  padding-bottom: var(--space-xl);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-m);
+  border-bottom: 1px solid var(--line);
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+  }
+
+  [aria-current] {
+    border-color: currentColor;
+    color: var(--ruby);
+  }
+}
+
+.notice {
+  margin-top: var(--space-m);
+  padding-block: var(--space-s);
+  color: var(--ink);
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-l);
+  margin-bottom: var(--space-m);
+
+  h1 {
+    margin: 0;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+}
+
+.admin-community {
+  margin: calc(var(--space-s) * -1) 0 var(--space-m);
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-bottom: var(--space-s);
+
+  :is(input, select) {
+    flex: 0 1 320px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px var(--space-s);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font: inherit;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-wrap: break-word;
+
+  :is(th, td) {
+    padding: 12px var(--space-m) 12px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+
+    &:last-child {
+      padding-right: 0;
+    }
+  }
+
+  th {
+    padding-top: 0;
+    color: var(--ink);
+    font-weight: var(--bold);
+    white-space: nowrap;
+  }
+
+  td:first-child {
+    min-width: 200px;
+  }
+
+  tbody tr:last-child td {
+    padding-bottom: 0;
+    border: 0;
+  }
+}
+
+// A block per row on small screens
+@media (max-width: 700px) {
+  .table {
+    &,
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    td,
+    tbody tr:last-child td {
+      padding: 0;
+      border: 0;
+    }
+
+    tr + tr {
+      margin-top: var(--space-s);
+      padding-top: var(--space-s);
+      border-top: 1px solid var(--line);
+    }
+
+    .text-button {
+      min-height: 44px;
+    }
+  }
+}
+
+.card + :is(.card, .details) {
+  margin-top: var(--space-s);
+}
+
+.text-button {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ruby);
+  }
+}
+
+.proposal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-l);
+
+  p {
+    flex: 1 1 280px;
+    min-width: 0;
+  }
+
+  .button_to {
+    margin: 0;
+  }
+
+  a {
+    color: var(--ink);
+    font-weight: var(--bold);
+    text-decoration: none;
   }
 }

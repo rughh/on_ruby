@@ -1,0 +1,6 @@
+<%# locals: (heading:) -%>
+<% content_for :title, heading %>
+<div class="admin-header">
+  <h1><%= heading %></h1>
+  <div class="admin-header__actions"><%= yield %></div>
+</div>

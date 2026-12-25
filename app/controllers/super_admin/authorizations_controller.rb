@@ -1,21 +1,16 @@
+# frozen_string_literal: true
+
 module SuperAdmin
-  class AuthorizationsController < SuperAdmin::ApplicationController
-    # To customize the behavior of this controller,
-    # you can overwrite any of the RESTful actions. For example:
-    #
-    # def index
-    #   super
-    #   @resources = Authorization.
-    #     page(params[:page]).
-    #     per(10)
-    # end
+  class AuthorizationsController < Admin::ApplicationController
+    include AllCommunities
 
-    # Define a custom finder by overriding the `find_resource` method:
-    # def find_resource(param)
-    #   Authorization.find_by!(slug: param)
-    # end
+    def index
+      records = search(records(Authorization).left_joins(:user), :uid, User.arel_table[:name], User.arel_table[:nickname])
+      @authorizations = list(records.order(created_at: :desc).includes(:user))
+    end
 
-    # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
-    # for more information
+    def destroy
+      remove find_record(Authorization)
+    end
   end
 end

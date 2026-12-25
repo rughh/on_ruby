@@ -1,21 +1,16 @@
+# frozen_string_literal: true
+
 module SuperAdmin
-  class ParticipantsController < SuperAdmin::ApplicationController
-    # To customize the behavior of this controller,
-    # you can overwrite any of the RESTful actions. For example:
-    #
-    # def index
-    #   super
-    #   @resources = Participant.
-    #     page(params[:page]).
-    #     per(10)
-    # end
+  class ParticipantsController < Admin::ApplicationController
+    include AllCommunities
 
-    # Define a custom finder by overriding the `find_resource` method:
-    # def find_resource(param)
-    #   Participant.find_by!(slug: param)
-    # end
+    def index
+      records = search(records(Participant).joins(:user), User.arel_table[:name], User.arel_table[:nickname])
+      @participants = list(records.order(created_at: :desc).includes(:user, :event))
+    end
 
-    # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
-    # for more information
+    def destroy
+      remove find_record(Participant)
+    end
   end
 end

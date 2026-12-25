@@ -1,0 +1,12 @@
+<%= render layout: 'list_header' do %><% end %>
+
+<%= render layout: 'table', locals: { records: @participants, columns: %i[user event created_at actions] } do %>
+  <% @participants.each do |participant| %>
+    <tr>
+      <td><%= link_to user_name(participant.user), [:edit, area, participant.user] %></td>
+      <td><%= participant.event&.name || '-' %></td>
+      <td><%= l(participant.created_at, format: :design_2026_date) %></td>
+      <td><%= render 'delete', record: participant, name: user_name(participant.user), button: 'text-button' %></td>
+    </tr>
+  <% end %>
+<% end %>

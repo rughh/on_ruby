@@ -1,0 +1,16 @@
+<%# locals: (model: nil) -%>
+<%# The title of a list, a button for new records and the search -%>
+<%= render layout: 'header', locals: { heading: admin_section_name(controller_name) } do %>
+  <%= yield %>
+  <% if model %>
+    <%= link_to "New #{controller_name.singularize}", new_polymorphic_path([area, model], community: params[:community].presence), class: 'button button--red' %>
+  <% end %>
+<% end %>
+
+<%= form_with url: url_for(action: :index), method: :get, class: 'search', role: 'search' do |form| %>
+  <%= form.search_field :q, value: params[:q], placeholder: 'Search', 'aria-label': 'Search' %>
+  <% if community_filter?(model) %>
+    <%= form.select :community, community_options, { include_blank: t('design_2026.all_communities'), selected: params[:community] }, 'aria-label': 'Community' %>
+  <% end %>
+  <%= form.button 'Search', name: nil, class: 'button button--quiet' %>
+<% end %>
