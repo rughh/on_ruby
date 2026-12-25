@@ -11,7 +11,6 @@ class HomeController < ApplicationController
   expose(:done_topics)      { Topic.ordered.done.limit(10) }
   expose(:organizers)       { User.organizers.with_counts }
   expose(:locations)        { Location.joins(:events).merge(Event.where(date: (2.years.ago.beginning_of_year)..)).distinct }
-  expose(:zoom)             { Whitelabel[:location][:zoom] }
 
   def index; end
 end

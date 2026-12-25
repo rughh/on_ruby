@@ -1,3 +1,5 @@
+@import "static_map";
+
 // The 2026 design. Keep it to these tokens: four font sizes, two weights,
 // four text colors and five spacing steps.
 :root {
@@ -809,9 +811,8 @@ main:focus {
 
   &__map {
     height: 240px;
-    background: var(--ground);
 
-    .map_canvas {
+    .static-map {
       height: 100%;
     }
   }
@@ -970,10 +971,9 @@ main:focus {
     flex: 3 1 480px;
     min-width: 0;
 
-    .map_canvas {
+    .static-map {
       height: 100%;
       min-height: 440px;
-      background: var(--ground);
     }
   }
 }

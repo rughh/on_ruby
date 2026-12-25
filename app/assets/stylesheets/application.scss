@@ -5,6 +5,7 @@ $link-decoration: underline;
 
 @import "bootstrap";
 @import "font-awesome";
+@import "static_map";
 
 :root {
   --color-text: #555;
@@ -220,9 +221,7 @@ header {
       }
     }
   }
-  .map_canvas {
-    margin: 0 auto;
-    height: 30em;
+  .static-map {
     border: var(--border);
     border-radius: var(--radius);
   }
@@ -282,10 +281,6 @@ header {
         content: counter(enumeration) ". ";
       }
     }
-  }
-  .inline-wheelmap-status {
-    height: 12px;
-    padding-left: 7px;
   }
   .wheelmap-status {
     display: block;

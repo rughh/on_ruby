@@ -21,4 +21,53 @@ describe 'Locations', type: :request do
       expect(response.body).to include(location.name)
     end
   end
+
+  describe 'maps' do
+    let(:location) { create(:location) }
+
+    before { stub_request(:get, %r{\Ahttps://vector\.openstreetmap\.org/}).to_return(body: vector_tile('ocean' => [[:polygon, {}, [[0, 0], [4096, 0], [4096, 4096]]]])) }
+
+    it 'delivers them as pictures that everyone may cache', :aggregate_failures do
+      [location_path(location, format: :svg), locations_path(format: :svg)].each do |path|
+        get path
+
+        expect(response).to be_ok
+        expect(response.media_type).to eq('image/svg+xml')
+        expect(response.headers['Cache-Control']).to include('public', 'max-age=604800')
+        expect(response.headers['Set-Cookie']).to be_blank
+        expect(response.body).to start_with('<svg')
+      end
+    end
+
+    it 'does not ask OpenStreetMap for anything we do not know', :aggregate_failures do
+      [location_path('unknown-0', format: :svg), location_path(create(:virtual_location), format: :svg)].each do |path|
+        get path
+
+        expect(response).to be_not_found
+      end
+      expect(a_request(:get, /openstreetmap/)).not_to have_been_made
+    end
+
+    it 'is not cached if OpenStreetMap does not answer', :aggregate_failures do
+      stub_request(:get, /openstreetmap/).to_timeout
+      get location_path(location, format: :svg)
+
+      expect(response).to have_http_status(:service_unavailable)
+      expect(response.headers['Cache-Control']).not_to include('public')
+    end
+
+    it 'does not load anything from Google or Shields', :aggregate_failures do
+      location.update!(wheelmap_id: '42')
+      event = create(:event, location:)
+
+      [root_path, event_path(event), locations_path, location_path(location)].each do |path|
+        get path
+
+        page = Nokogiri::HTML(response.body)
+        expect(page.css('.static-map')).not_to be_empty, path
+        expect(page.css('script[src], img[src]').pluck('src').grep(/google|shields/)).to be_empty, path
+      end
+      expect(response.body).to include('https://wheelmap.org/nodes/42')
+    end
+  end
 end

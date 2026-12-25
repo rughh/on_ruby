@@ -278,7 +278,7 @@ describe 'Design 2026', type: :request do
         get location_url(create(:virtual_location), locale: 'en')
 
         expect(response.body).to include(marker, 'Virtual Location')
-        expect(response.body).not_to include('map_canvas')
+        expect(response.body).not_to include('static-map')
       end
     end
   end

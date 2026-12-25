@@ -106,6 +106,7 @@ es:
     open_in: "Abrir con"
     google_maps: "Google Maps"
     virtual_location: "Sede Virtual"
+    wheelmap: "Accesibilidad en Wheelmap"
   topic:
     topic: "Tema"
     all_topics: "Todos los temas"

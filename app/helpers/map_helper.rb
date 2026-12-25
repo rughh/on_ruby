@@ -1,36 +1,38 @@
 # frozen_string_literal: true
 
 module MapHelper
-  def static_map(*locations)
-    locations = locations.select(&:geocoded?)
-    options = {
-      zoom: 12,
-      sensor: false,
-      key: ENV.fetch('GOOGLE_MAPS_API_KEY', 'AIzaSyBskJCTxAU9UbH3qijy46oNtZ1-4ad14PM'),
-    }
-    params =  options.collect { |k, v| "#{k}=#{v}" }
-    params += locations.map { |l| "markers=#{l.lat},#{l.long}" }
-    url = 'http://maps.googleapis.com/maps/api/staticmap'
-    Addressable::URI.encode("#{url}?#{params.join('&')}")
+  def single_map(location)
+    map = StaticMap.for_location(location) if location
+    return unless map
+
+    pin = tag.span(class: 'static-map__pin', style: 'left: 50%; top: 50%')
+    static_map(map, location_path(location, format: :svg, v: map.digest), pin)
   end
 
-  def single_map(location, init = { zoom: 14 })
-    return unless location&.geocoded?
+  # The picture shows the area of all locations, so that every page can use the same one
+  def map(locations)
+    map = StaticMap.for_locations(Location.ordered)
+    return unless map
 
-    data = {
-      map: Array(location).to_json,
-      init: location.attributes.merge(init).to_json,
-    }
-    tag.div('', class: 'map_canvas', data:)
+    pins = locations.reject(&:virtual?).select(&:geocoded?).filter_map { |location| map_pin(map, location) }
+    static_map(map, locations_path(format: :svg, v: map.digest), safe_join(pins))
   end
 
-  def map(locations, init = { zoom: 12 })
-    locations = locations.select(&:geocoded?)
-    init = Whitelabel[:location].merge(init)
-    data = {
-      map: locations.to_json,
-      init: init.to_json,
-    }
-    tag.div('', class: 'map_canvas', data:)
+  private def static_map(map, url, pins)
+    # The page already says where it is, the picture adds nothing for people who can't see it
+    image = image_tag(url, alt: '', width: map.width, height: map.height, loading: :lazy)
+    credit = link_to('© OpenStreetMap', 'https://www.openstreetmap.org/copyright', class: 'static-map__credit')
+
+    size = "--min-width: #{map.min_width}px; --ratio: #{map.width.fdiv(map.height).round(3)}"
+
+    tag.div(tag.div(image + pins, class: 'static-map__picture', style: size) + credit, class: 'static-map')
+  end
+
+  private def map_pin(map, location)
+    left, top = map.position(location.lat, location.long)
+    return unless left.between?(0, map.width) && top.between?(0, map.height)
+
+    style = format('left: %.2f%%; top: %.2f%%', 100 * left / map.width, 100 * top / map.height)
+    link_to('', location, class: 'static-map__pin', style:, title: location.name, 'aria-label': location.name)
   end
 end
