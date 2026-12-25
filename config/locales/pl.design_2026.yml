@@ -60,7 +60,7 @@ pl:
     meetup: "Spotkanie"
     talks: "Prelekcje na naszych spotkaniach"
     unscheduled: "Jeszcze bez terminu"
-    liked_topics: "Ulubione tematy"
+    latest: "Ostatnie %{count} z %{total}"
     hosted: "Zorganizowane spotkania"
     visited: "Spotkania"
     website: "Strona internetowa"

@@ -52,7 +52,7 @@ en:
     meetup: "Meetup"
     talks: "Talks at our meetups"
     unscheduled: "Not scheduled yet"
-    liked_topics: "Liked topics"
+    latest: "The latest %{count} of %{total}"
     hosted: "Hosted meetups"
     visited: "Meetups"
     website: "Website"

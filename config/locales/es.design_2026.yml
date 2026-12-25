@@ -52,7 +52,7 @@ es:
     meetup: "Reunión"
     talks: "Charlas en nuestras reuniones"
     unscheduled: "Todavía sin fecha"
-    liked_topics: "Temas que le gustan"
+    latest: "Las últimas %{count} de %{total}"
     hosted: "Reuniones organizadas"
     visited: "Reuniones"
     website: "Sitio web"
