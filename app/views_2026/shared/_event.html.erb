@@ -3,18 +3,34 @@
   <div class="bar bar--attached">
     <div class="bar__text">
       <% if label %>
-        <h2 id="next-heading" class="bar__label"><%= label %></h2>
+        <p><%= label %></p>
+        <h2 id="next-heading" class="bar__label"><%= link_to event.name, event %></h2>
       <% end %>
 
       <%= tag.public_send(label ? :p : :h2, l(event.date, format: event_date_format(event)), class: 'date') %>
 
       <p>
         <% if event.location %>
-          <%= safe_join([link_to(event.location.name, event.location), (event.location.address unless event.location.virtual?)].compact, ', ') %>
+          <%= link_to event.location.name, event.location %>
         <% else %>
           <%= t('show.no_location') %>
         <% end %>
       </p>
+
+      <% if event.end_date.future? %>
+        <div class="bar__people">
+          <% if event.participants.any? %>
+            <div class="bar__avatars">
+              <% event.users.limit(5).each do |user| %>
+                <%= avatar(user) %>
+              <% end %>
+            </div>
+            <p><%= link_to seats(event), '#attendees-heading' %></p>
+          <% else %>
+            <p><%= t('design_2026.be_the_first') %></p>
+          <% end %>
+        </div>
+      <% end %>
     </div>
 
     <% if event.end_date.future? %>

@@ -427,6 +427,45 @@ describe 'Design 2026', type: :request do
     end
   end
 
+  describe 'the red bar' do
+    let!(:event) { create(:event, name: 'Winter Ruby', date: 2.days.from_now, limit: 20, location: create(:location, name: 'Betahaus', street: 'Eifflerstr.')) }
+
+    before { switch_on }
+
+    def bar = Nokogiri::HTML(response.body).at_css('.bar')
+
+    it 'names the event and says who is coming', :aggregate_failures do
+      create_list(:participant, 6, event:)
+      get root_path
+
+      expect(bar.at_css('h2 a')).to have_attributes(text: 'Winter Ruby')
+      expect(bar.at_css('h2 a')[:href]).to eq(event_path(event))
+      expect(bar.css('.avatar').size).to eq(5)
+      expect(bar.at_css('a[href="#attendees-heading"]').text).to eq('6 von 20 Plätzen')
+      expect(response.body).to include('id="attendees-heading"')
+      expect(bar.text).to include('Betahaus')
+      expect(bar.text).not_to include('Eifflerstr.')
+    end
+
+    it 'invites people if nobody is coming yet', :aggregate_failures do
+      get root_path
+
+      expect(bar.text).to include(I18n.t('design_2026.be_the_first'))
+      expect(bar.css('.avatar')).to be_empty
+    end
+
+    it 'has no name on the page of the event and no seats when it is over', :aggregate_failures do
+      create(:participant, event:)
+      get event_path(event)
+      expect(bar.text).not_to include('Winter Ruby')
+      expect(bar.css('.avatar').size).to eq(1)
+
+      event.update!(date: 2.days.ago)
+      get event_path(event)
+      expect(bar.at_css('.bar__people')).to be_nil
+    end
+  end
+
   describe 'signed out' do
     before do
       Whitelabel.label = Whitelabel.label_for('hamburg')
