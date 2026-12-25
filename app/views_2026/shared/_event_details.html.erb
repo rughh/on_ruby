@@ -45,10 +45,15 @@
       </div>
     <% end %>
 
-    <div>
-      <h3><%= t('design_2026.host') %></h3>
-      <div class="links"><%= link_to_user(event.user) %></div>
-    </div>
+    <% if event.user %>
+      <div>
+        <h3><%= t('design_2026.host') %></h3>
+        <div class="person">
+          <%= avatar(event.user) %>
+          <p class="meta"><%= link_to user_name(event.user), event.user %></p>
+        </div>
+      </div>
+    <% end %>
 
     <div class="links links--stacked">
       <%= link_to t('design_2026.calendar'), event_path(event, format: :ics) %>
