@@ -32,6 +32,7 @@ es:
     patron: "Hazte mecenas"
     fork: "Fork en GitHub"
     seats: "%{count} de %{limit} plazas"
+    be_the_first: "¡Apúntate antes que nadie!"
     coming:
       one: "Viene una persona"
       other: "Vienen %{count} personas"

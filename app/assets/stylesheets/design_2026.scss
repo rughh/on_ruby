@@ -641,9 +641,31 @@ main:focus {
   }
 
   &__label {
+    margin-top: var(--space-xs);
     font-size: var(--size-large);
     font-weight: var(--bold);
     line-height: 1.2;
+  }
+
+  &__people {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin-top: var(--space-s);
+  }
+
+  &__avatars {
+    display: flex;
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--ruby);
+
+      & + .avatar {
+        margin-left: calc(var(--space-xs) * -1);
+      }
+    }
   }
 
   &__actions {
@@ -655,6 +677,14 @@ main:focus {
   .date {
     margin-block: var(--space-xs);
     color: inherit;
+  }
+
+  &__label a {
+    color: inherit;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
   p a:hover {

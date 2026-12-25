@@ -32,6 +32,7 @@ de:
     patron: "Patron werden"
     fork: "Fork auf GitHub"
     seats: "%{count} von %{limit} Plätzen"
+    be_the_first: "Sei als Erstes dabei!"
     coming:
       one: "Eine Person kommt"
       other: "%{count} Leute kommen"

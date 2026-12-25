@@ -32,6 +32,7 @@ en:
     patron: "Become a patron"
     fork: "Fork on GitHub"
     seats: "%{count} of %{limit} seats"
+    be_the_first: "Be the first to attend!"
     coming:
       one: "One person is coming"
       other: "%{count} people are coming"
