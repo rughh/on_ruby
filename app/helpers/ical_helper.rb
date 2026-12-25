@@ -1,10 +1,14 @@
 # frozen_string_literal: true
 
 module IcalHelper
-  def icalendar(*events)
+  # The name is what calendar apps show for a subscription, a single event doesn't need one
+  def icalendar(*events, name: nil)
     cal = Icalendar::Calendar.new
+    %w[NAME X-WR-CALNAME].each { |property| cal.append_custom_property(property, name) } if name
     events.map do |event|
       cal.event do |item|
+        # Always the same, so that calendar apps update an event instead of adding it again
+        item.uid         = "event-#{event.id}@onruby.eu"
         item.summary     = event.name
         item.description = "#{event.description} #{event_url(event)}"
         item.dtstart     = Icalendar::Values::DateTime.new event.date.utc, tzid: 'UTC'

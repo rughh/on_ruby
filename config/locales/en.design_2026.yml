@@ -41,7 +41,11 @@ en:
     meetups:
       one: "1 meetup"
       other: "%{count} meetups"
-    calendar_all: "Subscribe to the calendar"
+    subscribe: "Subscribe to all meetups"
+    subscribe_next: "Subscribe and don't miss the next date"
+    calendar_app: "Apple Calendar, Outlook"
+    copy_address: "Copy address"
+    copied: "Address copied"
     calendar_mine: "Calendar of my meetups"
     pages: "Pages"
     previous: "Previous"

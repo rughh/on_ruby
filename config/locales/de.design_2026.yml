@@ -41,7 +41,11 @@ de:
     meetups:
       one: "1 Treffen"
       other: "%{count} Treffen"
-    calendar_all: "Kalender abonnieren"
+    subscribe: "Alle Treffen abonnieren"
+    subscribe_next: "Abonnieren und keinen Termin verpassen"
+    calendar_app: "Apple Kalender, Outlook"
+    copy_address: "Adresse kopieren"
+    copied: "Adresse kopiert"
     calendar_mine: "Kalender meiner Treffen"
     pages: "Seiten"
     previous: "Zurück"

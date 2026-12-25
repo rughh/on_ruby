@@ -1,0 +1,9 @@
+<%# locals: (event:) -%>
+<details class="menu menu--text" name="calendar-menu">
+  <summary><span><%= t('design_2026.calendar') %></span></summary>
+
+  <div class="menu__items">
+    <%= link_to t('design_2026.calendar_app'), event_path(event, format: :ics) %>
+    <%= link_to 'Google Calendar', google_calendar_url(event), target: '_blank', rel: 'noopener' %>
+  </div>
+</details>

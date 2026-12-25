@@ -160,6 +160,30 @@ describe 'Design 2026', type: :request do
         expect(response.body).not_to include('class="button')
       end
 
+      it 'offers to subscribe to all events', :aggregate_failures do
+        [root_url(subdomain: 'hamburg'), events_url(subdomain: 'hamburg'), event_url(event, subdomain: 'hamburg')].each do |url|
+          get url
+          page = Nokogiri::HTML(response.body)
+
+          expect(page.css('.menu--text a[href^="webcal://"][href$="/events.ics"]').size).to eq(1), url
+          expect(page.at_css('.menu--text [data-copy]')['data-copy']).to end_with('/events.ics')
+        end
+      end
+
+      it 'offers to add a single event to the calendar', :aggregate_failures do
+        event.update!(date: Time.utc(2027, 1, 13, 18), location: create(:location, name: 'Ruby & Co', street: 'Weg', house_number: 1, zip: 20_000, city: 'Hamburg'))
+        get event_url(event, subdomain: 'hamburg')
+
+        page = Nokogiri::HTML(response.body)
+        google = URI.parse(page.at_css('a[href*="action=TEMPLATE"]')[:href])
+        expect(page.css(".menu--text a[href='#{event_path(event, format: :ics)}']").size).to eq(1)
+        expect(Rack::Utils.parse_query(google.query)).to include(
+          'text' => 'Forking Rails',
+          'dates' => '20270113T180000Z/20270113T200000Z',
+          'location' => 'Ruby & Co, Weg 1, 20000 Hamburg'
+        )
+      end
+
       it 'lists all events page by page', :aggregate_failures do
         create_list(:event, Kaminari.config.default_per_page + 1)
         get events_url(subdomain: 'hamburg', locale: 'en')

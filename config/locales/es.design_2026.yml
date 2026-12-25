@@ -41,7 +41,11 @@ es:
     meetups:
       one: "1 reunión"
       other: "%{count} reuniones"
-    calendar_all: "Suscribirse al calendario"
+    subscribe: "Suscribirse a todas las reuniones"
+    subscribe_next: "Suscríbete y no te pierdas la próxima fecha"
+    calendar_app: "Apple Calendar, Outlook"
+    copy_address: "Copiar dirección"
+    copied: "Dirección copiada"
     calendar_mine: "Calendario de mis reuniones"
     pages: "Páginas"
     previous: "Anterior"
