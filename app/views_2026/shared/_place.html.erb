@@ -1,11 +1,10 @@
 <%# locals: (location:) -%>
-<% if location.virtual? %>
-  <h3><%= link_to location.name, location %></h3>
-  <p><%= t('location.virtual_location') %></p>
-<% else %>
-  <h3><%= location.street %></h3>
-  <p class="meta">
-    <%= "#{location.zip} #{location.city}" %><br>
-    <%= link_to location.name, location %>
-  </p>
-<% end %>
+<h3><%= link_to location.name, location %></h3>
+<p>
+  <% if location.virtual? %>
+    <%= t('location.virtual_location') %>
+  <% else %>
+    <%= "#{location.street} #{location.house_number}" %><br>
+    <%= "#{location.zip} #{location.city}" %>
+  <% end %>
+</p>
