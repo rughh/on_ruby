@@ -1,0 +1,8 @@
+<%# locals: (form:) -%>
+<% if all_communities? && params[:community].present? %>
+  <%= hidden_field_tag :community, params[:community], id: nil %>
+<% end %>
+<div class="admin-header__actions">
+  <%= form.button 'Save', class: 'button button--red' %>
+  <%= link_to 'Cancel', form.object.is_a?(Event) && form.object.persisted? ? [area, form.object] : { action: :index, community: params[:community].presence }, class: 'button button--quiet' %>
+</div>

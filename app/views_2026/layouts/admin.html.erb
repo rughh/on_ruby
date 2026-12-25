@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title><%= [content_for(:title), admin_area_name].compact.join(' - ') %></title>
+    <%= browser_icon %>
+    <%= touch_icon %>
+    <%= csrf_meta_tag %>
+    <%= stylesheet_link_tag :fonts, :design_2026 %>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#content"><%= t('design_2026.skip') %></a>
+
+    <header class="nav container">
+      <%= link_to [area, :root], class: 'nav__brand' do %>
+        <%= image_tag 'onruby_logo.svg', alt: '', width: 40, height: 40 %>
+        <%= admin_area_name %>
+      <% end %>
+
+      <div class="nav__links">
+        <%= link_to 'Go to the website', root_path %>
+        <% if all_communities? && current_user.admin? %>
+          <%= link_to 'Community-Admin', admin_root_path %>
+        <% elsif !all_communities? && current_user.super_admin? %>
+          <%= link_to 'Super-Admin', super_admin_root_path %>
+        <% end %>
+      </div>
+    </header>
+
+    <div class="container">
+      <nav class="tabs" aria-label="<%= t('design_2026.navigation') %>">
+        <% admin_sections.each do |section| %>
+          <%= link_to admin_section_name(section), [area, section], 'aria-current': ('page' if controller_name == section.to_s) %>
+        <% end %>
+      </nav>
+
+      <% flash.each do |_, message| %>
+        <p class="card notice" role="status"><%= message %></p>
+      <% end %>
+
+      <main id="content" class="page admin" tabindex="-1"><%= yield %></main>
+    </div>
+
+    <%= javascript_include_tag :application %>
+  </body>
+</html>

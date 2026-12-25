@@ -1,0 +1,18 @@
+<%= render 'record_header', record: @job, public: false %>
+
+<div class="details">
+  <div class="details__body">
+    <%= form_with model: [area, @job], class: 'form' do |form| %>
+      <%= render 'field', form:, name: :name, required: true %>
+      <%= render 'field', form:, name: :url, type: :url_field, required: true %>
+      <%= render 'select', form:, name: :location_id, options: Location.ordered.pluck(:name, :id) %>
+      <%= render 'submit', form: %>
+    <% end %>
+  </div>
+
+  <% if @job.persisted? %>
+    <aside class="details__aside">
+      <%= render 'delete', record: @job %>
+    </aside>
+  <% end %>
+</div>

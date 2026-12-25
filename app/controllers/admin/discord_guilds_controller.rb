@@ -2,7 +2,11 @@
 
 module Admin
   # The Discord servers a usergroup syncs its events to; see DiscordEventSyncJob.
-  class DiscordGuildsController < Admin::ApplicationController
+  class DiscordGuildsController < ApplicationController
+    def index
+      @discord_guilds = list(records(DiscordGuild).order(:name))
+    end
+
     # Sends the admin to Discord to add the bot to a server; see DiscordController#callback.
     def new
       state = Rails.application.message_verifier(:discord).generate(
@@ -12,17 +16,10 @@ module Admin
       redirect_to DiscordApi.authorize_url(state), allow_other_host: true
     end
 
-    private def scoped_resource
-      DiscordGuild.where(label: Whitelabel[:label_id])
+    def destroy
+      remove find_record(DiscordGuild)
     end
 
-    private def find_resource(param)
-      scoped_resource.find(param)
-    end
-
-    # The index renders its own connect button; Administrate's would read "discord server erstellen".
-    private def authorized_action?(_resource, action_name)
-      action_name.to_s != 'new'
-    end
+    private def records(model) = model.where(label: Whitelabel[:label_id])
   end
 end

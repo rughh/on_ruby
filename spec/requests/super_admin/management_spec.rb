@@ -18,7 +18,7 @@ describe 'Super admin: resource management', type: :request do
       end.to change(Job, :count).by(1)
 
       job = Job.unscoped.order(:created_at).last
-      expect(response).to redirect_to(super_admin_job_path(job))
+      expect(response).to redirect_to(super_admin_jobs_path)
 
       expect { delete super_admin_job_path(job) }.to change(Job, :count).by(-1)
       expect(response).to redirect_to(super_admin_jobs_path)
@@ -37,7 +37,7 @@ describe 'Super admin: resource management', type: :request do
       end.to change(Location, :count).by(1)
 
       location = Location.unscoped.order(:created_at).last
-      expect(response).to redirect_to(super_admin_location_path(location))
+      expect(response).to redirect_to(super_admin_locations_path)
 
       expect { delete super_admin_location_path(location) }.to change(Location, :count).by(-1)
       expect(response).to redirect_to(super_admin_locations_path)
@@ -59,7 +59,7 @@ describe 'Super admin: resource management', type: :request do
       end.to change(Topic, :count).by(1)
 
       topic = Topic.unscoped.order(:created_at).last
-      expect(response).to redirect_to(super_admin_topic_path(topic))
+      expect(response).to redirect_to(super_admin_topics_path)
 
       expect { delete super_admin_topic_path(topic) }.to change(Topic, :count).by(-1)
       expect(response).to redirect_to(super_admin_topics_path)
@@ -73,7 +73,7 @@ describe 'Super admin: resource management', type: :request do
       patch super_admin_user_path(user), params: { user: { name: 'Renamed By Super Admin' } }
 
       expect(user.reload.name).to eq('Renamed By Super Admin')
-      expect(response).to redirect_to(super_admin_user_path(user))
+      expect(response).to redirect_to(super_admin_users_path)
 
       expect { delete super_admin_user_path(user) }.to change(User, :count).by(-1)
       expect(response).to redirect_to(super_admin_users_path)

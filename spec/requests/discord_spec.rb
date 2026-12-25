@@ -49,7 +49,8 @@ describe 'Discord installation', type: :request do
       hamburg = DiscordGuild.create!(label: 'hamburg', guild_id: '42')
       berlin = DiscordGuild.create!(label: 'berlin', guild_id: '42')
 
-      expect { delete "/admin/discord_guilds/#{berlin.id}" }.to raise_error(ActiveRecord::RecordNotFound)
+      expect { delete "/admin/discord_guilds/#{berlin.id}" }.not_to change(DiscordGuild, :count)
+      expect(response).to have_http_status(:not_found)
 
       delete "/admin/discord_guilds/#{hamburg.id}"
       expect(response).to redirect_to('/admin/discord_guilds')

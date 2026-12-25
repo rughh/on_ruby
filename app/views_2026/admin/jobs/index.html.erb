@@ -1,0 +1,12 @@
+<%= render layout: 'list_header', locals: { model: Job } do %><% end %>
+
+<%= render layout: 'table', locals: { records: @jobs, columns: [:name, *community_column, :location, :created_at] } do %>
+  <% @jobs.each do |job| %>
+    <tr>
+      <td><%= link_to job.name, [:edit, area, job] %></td>
+      <%= community_cell(job) %>
+      <td><%= job.location&.name %></td>
+      <td><%= l(job.created_at, format: :design_2026_date) %></td>
+    </tr>
+  <% end %>
+<% end %>

@@ -1,33 +1,23 @@
 OnRuby::Application.routes.draw do
+  concern :event_tools do
+    post :duplicate, on: :collection
+    post :connect, on: :member
+  end
+
   namespace :admin do
-    resources :events do
-      post :duplicate, on: :collection
-      post :connect, on: :member
-    end
-    resources :locations
-    resources :topics
-    resources :materials
-    resources :highlights
-    resources :jobs
+    resources :events, concerns: :event_tools
+    resources :locations, :topics, :materials, :highlights, :jobs, except: :show
     resources :discord_guilds, only: %i[index new destroy]
-    resources :users
+    resources :users, only: %i[index edit update destroy]
 
     root to: 'events#index'
   end
+
   namespace :super_admin do
-    resources :events do
-      post :duplicate, on: :collection
-      post :connect, on: :member
-    end
-    resources :locations
-    resources :topics
-    resources :materials
-    resources :highlights
-    resources :jobs
-    resources :authorizations
-    resources :likes
-    resources :participants
-    resources :users
+    resources :events, concerns: :event_tools
+    resources :locations, :topics, :materials, :highlights, :jobs, except: :show
+    resources :users, only: %i[index edit update destroy]
+    resources :participants, :likes, :authorizations, only: %i[index destroy]
 
     root to: 'events#index'
   end

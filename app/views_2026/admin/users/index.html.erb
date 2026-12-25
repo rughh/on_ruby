@@ -1,0 +1,14 @@
+<%= render layout: 'list_header' do %><% end %>
+
+<%= render layout: 'table', locals: { records: @users, columns: [:name, :nickname, *(:events unless all_communities?), :created_at] } do %>
+  <% @users.each do |user| %>
+    <tr>
+      <td><%= link_to user_name(user), [:edit, area, user] %></td>
+      <td><%= user.nickname.truncate(24) %></td>
+      <% unless all_communities? %>
+        <td><%= admin_count(user.participations_count, 'event') %></td>
+      <% end %>
+      <td><%= l(user.created_at, format: :design_2026_date) %></td>
+    </tr>
+  <% end %>
+<% end %>

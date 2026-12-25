@@ -1,0 +1,10 @@
+<%# locals: (form:, name:, options:, blank: true) -%>
+<% error = field_error(form, name) %>
+<% error_id = form.field_id(name, :error) if error %>
+<div class="field">
+  <%= form.label name, admin_label(name) %>
+  <%= form.select name, options, { include_blank: blank }, 'aria-invalid': (true if error), 'aria-describedby': error_id %>
+  <% if error %>
+    <p id="<%= error_id %>"><strong><%= error %></strong></p>
+  <% end %>
+</div>

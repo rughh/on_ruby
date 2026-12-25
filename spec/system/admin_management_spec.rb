@@ -1,13 +1,8 @@
 require 'spec_helper'
 
-# Browser-facing walk-through of the administrate dashboard. Fine-grained CRUD
-# and authorization assertions live in spec/requests/admin/*; this file exercises
-# the real forms with semantic selectors so it survives CSS/markup churn.
-#
-# Deletion is intentionally not covered here: the custom
-# app/views/admin/events/_collection.html.erb renders the destroy control as a
-# `link_to ... method: :delete` (rails-ujs), which needs JavaScript. The suite
-# runs on :rack_test, so destroy is verified in spec/requests/admin instead.
+# Browser-facing walk-through of the admin pages. Fine-grained CRUD and authorization
+# assertions live in spec/requests/admin/*; this file exercises the real forms with
+# semantic selectors so it survives CSS/markup churn.
 RSpec.describe 'Admin management', type: :system do
   before do
     driven_by :rack_test
@@ -32,9 +27,9 @@ RSpec.describe 'Admin management', type: :system do
     fill_in 'Name', with: 'Capybara Meetup'
     fill_in 'Description', with: 'Walking the admin UI end to end'
     fill_in 'Date', with: 1.month.from_now.change(hour: 18, min: 0).strftime('%Y-%m-%dT%H:%M')
-    select 'Olive Organizer', from: 'User'
+    fill_in 'Host', with: "Olive Organizer (#{organizer.id})"
     select 'Betahaus Hamburg', from: 'Location'
-    find('input[type="submit"]').click
+    click_button 'Save'
 
     expect(page).to have_content('Capybara Meetup')
     event = Event.find_by!(name: 'Capybara Meetup')
@@ -42,7 +37,7 @@ RSpec.describe 'Admin management', type: :system do
 
     visit edit_admin_event_path(event)
     fill_in 'Name', with: 'Capybara Meetup (updated)'
-    find('input[type="submit"]').click
+    click_button 'Save'
 
     expect(page).to have_content('Capybara Meetup (updated)')
     expect(event.reload.name).to eq('Capybara Meetup (updated)')
@@ -53,13 +48,13 @@ RSpec.describe 'Admin management', type: :system do
 
     visit '/admin/locations/new'
     fill_in 'Name', with: 'Acme Inc'
-    fill_in 'Url', with: 'https://acme.example'
+    fill_in 'URL', with: 'https://acme.example'
     check 'Company'
     fill_in 'Street', with: 'Eifflerstraße'
     fill_in 'House number', with: '43'
     fill_in 'City', with: 'Hamburg'
-    fill_in 'Zip', with: '22769'
-    find('input[type="submit"]').click
+    fill_in 'Zip code', with: '22769'
+    click_button 'Save'
 
     expect(page).to have_content('Acme Inc')
     expect(Location.find_by!(name: 'Acme Inc')).to be_company

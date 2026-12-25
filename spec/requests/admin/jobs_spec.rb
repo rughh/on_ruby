@@ -23,7 +23,7 @@ describe 'Admin: job management', type: :request do
 
       job = Job.order(:created_at).last
       expect(job).to have_attributes(name: 'Senior Rubyist', location: location, label: 'hamburg')
-      expect(response).to redirect_to(admin_job_path(job))
+      expect(response).to redirect_to(admin_jobs_path)
     end
 
     it 'does not create an invalid job posting' do
@@ -41,7 +41,7 @@ describe 'Admin: job management', type: :request do
 
       patch admin_job_path(job), params: { job: { name: 'Staff Rubyist' } }
 
-      expect(response).to redirect_to(admin_job_path(job))
+      expect(response).to redirect_to(admin_jobs_path)
       expect(job.reload.name).to eq('Staff Rubyist')
     end
   end

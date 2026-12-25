@@ -1,0 +1,11 @@
+<%# locals: (records:) -%>
+<%# Links to the forms of related records. Meetups have a page of their own. -%>
+<% if records.any? %>
+  <ul class="proposals">
+    <% records.each do |record| %>
+      <li><%= link_to record.name, [(:edit unless record.is_a?(Event)), area, record].compact %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>There is nothing here yet.</p>
+<% end %>

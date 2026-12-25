@@ -1,21 +1,38 @@
+# frozen_string_literal: true
+
 module Admin
-  class TopicsController < Admin::ApplicationController
-    # To customize the behavior of this controller,
-    # you can overwrite any of the RESTful actions. For example:
-    #
-    # def index
-    #   super
-    #   @resources = Topic.
-    #     page(params[:page]).
-    #     per(10)
-    # end
+  class TopicsController < ApplicationController
+    before_action(only: %i[edit update destroy]) { @topic = find_record(Topic) }
 
-    # Define a custom finder by overriding the `find_resource` method:
-    # def find_resource(param)
-    #   Topic.find_by!(slug: param)
-    # end
+    def index
+      @topics = list(search(records(Topic), :name).ordered.includes(:user, :event))
+    end
 
-    # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
-    # for more information
+    def new
+      @topic = Topic.new
+      render :form
+    end
+
+    def edit
+      render :form
+    end
+
+    def create
+      @topic = Topic.new(topic_params)
+      save @topic
+    end
+
+    def update
+      @topic.assign_attributes(topic_params)
+      save @topic
+    end
+
+    def destroy
+      remove @topic
+    end
+
+    private def topic_params
+      with_user_id(params.expect(topic: %i[name description proposal_type user_id event_id]))
+    end
   end
 end

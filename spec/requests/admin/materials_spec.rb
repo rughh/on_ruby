@@ -31,7 +31,7 @@ describe 'Admin: material management', type: :request do
 
       material = Material.order(:created_at).last
       expect(material).to have_attributes(name: 'Slides', event:, user: owner)
-      expect(response).to redirect_to(admin_material_path(material))
+      expect(response).to redirect_to(admin_materials_path)
     end
 
     it 'does not create a material with an invalid url' do
@@ -52,7 +52,7 @@ describe 'Admin: material management', type: :request do
       patch admin_material_path(material), params: { material: { name: 'Renamed slides' } }
 
       expect(material.reload.name).to eq('Renamed slides')
-      expect(response).to redirect_to(admin_material_path(material))
+      expect(response).to redirect_to(admin_materials_path)
     end
   end
 

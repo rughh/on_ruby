@@ -1,0 +1,2 @@
+<%# locals: (record:, name: nil, button: 'button button--quiet') -%>
+<%= button_to 'Delete', [area, record], method: :delete, class: button, params: { community: params[:community].presence }.compact, data: { confirm: 'Really delete this?' }, 'aria-label': ("#{name}: Delete" if name) %>

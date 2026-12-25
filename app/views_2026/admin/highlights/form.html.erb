@@ -1,0 +1,19 @@
+<%= render 'record_header', record: @highlight, public: false %>
+
+<div class="details">
+  <div class="details__body">
+    <%= form_with model: [area, @highlight], class: 'form' do |form| %>
+      <%= render 'field', form:, name: :description, required: true %>
+      <%= render 'field', form:, name: :url, type: :url_field, required: true %>
+      <%= render 'field', form:, name: :start_at, type: :datetime_local_field, include_seconds: false, required: true %>
+      <%= render 'field', form:, name: :end_at, type: :datetime_local_field, include_seconds: false, required: true %>
+      <%= render 'submit', form: %>
+    <% end %>
+  </div>
+
+  <% if @highlight.persisted? %>
+    <aside class="details__aside">
+      <%= render 'delete', record: @highlight %>
+    </aside>
+  <% end %>
+</div>

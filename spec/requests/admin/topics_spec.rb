@@ -29,7 +29,7 @@ describe 'Admin: topic management', type: :request do
 
       topic = Topic.order(:created_at).last
       expect(topic).to have_attributes(name: valid_params[:name], user: proposer, event: event, label: 'hamburg')
-      expect(response).to redirect_to(admin_topic_path(topic))
+      expect(response).to redirect_to(admin_topics_path)
     end
 
     it 'does not create an invalid topic' do
@@ -48,7 +48,7 @@ describe 'Admin: topic management', type: :request do
       patch admin_topic_path(topic), params: { topic: { name: 'Reworked proposal' } }
 
       expect(topic.reload.name).to eq('Reworked proposal')
-      expect(response).to redirect_to(admin_topic_path(topic))
+      expect(response).to redirect_to(admin_topics_path)
     end
   end
 end

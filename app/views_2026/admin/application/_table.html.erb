@@ -1,0 +1,20 @@
+<%# locals: (records:, columns:) -%>
+<% if records.any? %>
+  <div class="card">
+    <table class="table">
+      <thead>
+        <tr>
+          <% columns.each do |column| %>
+            <th scope="col"><%= admin_label(column) %></th>
+          <% end %>
+        </tr>
+      </thead>
+
+      <tbody><%= yield %></tbody>
+    </table>
+  </div>
+
+  <%= paginate records %>
+<% else %>
+  <p class="card"><%= params[:q].present? ? 'Nothing found.' : 'There is nothing here yet.' %></p>
+<% end %>

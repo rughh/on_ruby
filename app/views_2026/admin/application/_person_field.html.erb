@@ -1,0 +1,9 @@
+<%# locals: (form:, label: 'User') -%>
+<%# A text field with suggestions, because a select with everybody in it can't be searched %>
+<% list_id = form.field_id(:user_id, :list) %>
+<%= render 'field', form:, name: :user_id, label:, hint: 'Type a name and choose the person from the list.', value: person_option(form.object.user), list: list_id, autocomplete: 'off', required: true %>
+<datalist id="<%= list_id %>">
+  <% User.order(:name).select(:id, :name, :nickname).each do |user| %>
+    <option value="<%= person_option(user) %>"></option>
+  <% end %>
+</datalist>

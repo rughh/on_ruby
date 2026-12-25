@@ -1,0 +1,43 @@
+<%= render 'record_header', record: @user %>
+
+<div class="details">
+  <div class="details__body">
+    <%= form_with model: [area, @user], class: 'form' do |form| %>
+      <%= render 'field', form:, name: :nickname, required: true %>
+      <%= render 'field', form:, name: :name, required: true %>
+      <%= render 'field', form:, name: :image, required: true %>
+      <%= render 'field', form:, name: :email, type: :email_field %>
+      <%= render 'field', form:, name: :location %>
+      <%= render 'field', form:, name: :description, type: :text_area, hint: t('design_2026.form.markdown_html'), rows: 6 %>
+      <%= render 'field', form:, name: :url %>
+      <%= render 'field', form:, name: :github %>
+      <%= render 'field', form:, name: :linkedin %>
+      <div>
+        <%= render 'shared/checkbox', form:, name: :freelancer, label: 'Works as a freelancer' %>
+        <%= render 'shared/checkbox', form:, name: :available, label: 'Available for new projects' %>
+        <%= render 'shared/checkbox', form:, name: :hide_jobs, label: 'Does not see job offers' %>
+        <%= render 'shared/checkbox', form:, name: :admin, label: 'Admin' %>
+      </div>
+      <%= render 'submit', form: %>
+    <% end %>
+  </div>
+
+  <% if @user.persisted? %>
+    <aside class="details__aside">
+      <div class="person">
+        <%= avatar(@user) %>
+        <p><%= admin_count(@user.participations_count, 'event') %></p>
+      </div>
+      <section>
+        <h2 class="heading"><%= t('design_2026.form.logins') %></h2>
+        <p><%= @user.authorizations.map { |authorization| provider_name(authorization.provider) }.uniq.to_sentence.presence || '-' %></p>
+      </section>
+      <section>
+        <h2 class="heading">Topics</h2>
+        <%= render 'links', records: @user.topics.limit(5) %>
+      </section>
+
+      <%= render 'delete', record: @user %>
+    </aside>
+  <% end %>
+</div>

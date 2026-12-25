@@ -1,0 +1,18 @@
+<%= render layout: 'list_header', locals: { model: Event } do %>
+  <% if Event.exists? %>
+    <%= button_to 'Copy the last event', [:duplicate, area, :events], params: { community: params[:community].presence }.compact, class: 'button button--quiet' %>
+  <% end %>
+<% end %>
+
+<%= render layout: 'table', locals: { records: @events, columns: [:name, *community_column, :date, :location, :participants, :topics] } do %>
+  <% @events.each do |event| %>
+    <tr>
+      <td><%= link_to event.name, [area, event] %></td>
+      <%= community_cell(event) %>
+      <td><%= event_time(event) %></td>
+      <td><%= event.location&.name || '-' %></td>
+      <td><%= admin_count(event.participants.size, 'participant') %></td>
+      <td><%= admin_count(event.topics.size, 'topic') %></td>
+    </tr>
+  <% end %>
+<% end %>

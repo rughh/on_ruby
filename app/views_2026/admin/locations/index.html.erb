@@ -1,0 +1,12 @@
+<%= render layout: 'list_header', locals: { model: Location } do %><% end %>
+
+<%= render layout: 'table', locals: { records: @locations, columns: [:name, *community_column, :address, :events] } do %>
+  <% @locations.each do |location| %>
+    <tr>
+      <td><%= link_to location.name, [:edit, area, location] %></td>
+      <%= community_cell(location) %>
+      <td><%= location.virtual? ? 'Online' : location.address %></td>
+      <td><%= admin_count(location.events.size, 'event') %></td>
+    </tr>
+  <% end %>
+<% end %>

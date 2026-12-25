@@ -1,0 +1,36 @@
+<%= render 'record_header', record: @location %>
+
+<div class="details">
+  <div class="details__body">
+    <%= form_with model: [area, @location], class: 'form' do |form| %>
+      <%= render 'field', form:, name: :name, required: true %>
+      <%= render 'field', form:, name: :url, type: :url_field, required: true %>
+      <div>
+        <%= render 'shared/checkbox', form:, name: :company, label: 'Company' %>
+        <%= render 'shared/checkbox', form:, name: :virtual, label: 'Online' %>
+      </div>
+      <%= render 'field', form:, name: :street %>
+      <%= render 'field', form:, name: :house_number %>
+      <%= render 'field', form:, name: :zip %>
+      <%= render 'field', form:, name: :city %>
+      <%= render 'field', form:, name: :wheelmap_id, hint: 'The number in the address of the place on wheelmap.org.' %>
+      <%= render 'field', form:, name: :lat, type: :number_field, step: 'any', hint: 'Taken from the address when you save.' %>
+      <%= render 'field', form:, name: :long, type: :number_field, step: 'any' %>
+      <%= render 'submit', form: %>
+    <% end %>
+  </div>
+
+  <% if @location.persisted? %>
+    <aside class="details__aside">
+      <% unless @location.virtual? %>
+        <%= render 'shared/route', location: @location %>
+      <% end %>
+      <section>
+        <h2 class="heading">Events</h2>
+        <%= render 'links', records: @location.events.ordered.limit(5) %>
+      </section>
+
+      <%= render 'delete', record: @location %>
+    </aside>
+  <% end %>
+</div>

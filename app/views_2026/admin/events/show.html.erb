@@ -1,0 +1,87 @@
+<%= render layout: 'header', locals: { heading: @event.name } do %>
+  <%= link_to 'View on the website', public_record_url(@event), class: 'button button--quiet' %>
+  <%= link_to 'Edit', [:edit, area, @event], class: 'button button--red' %>
+<% end %>
+<% if all_communities? %>
+  <p class="admin-community"><%= community_name(@event.label) %></p>
+<% end %>
+
+<div class="details">
+  <div class="details__body">
+    <section>
+      <h2 class="heading"><%= t('main.topics') %></h2>
+      <%= render 'links', records: @event.topics %>
+    </section>
+
+    <% if @proposals.any? %>
+      <section>
+        <h2 class="heading">Open proposals</h2>
+        <ul class="proposals">
+          <% @proposals.each do |topic| %>
+            <li class="proposal">
+              <p>
+                <%= link_to topic.name, [:edit, area, topic] %><br>
+                <%= topic.proposal_type.humanize %>, <%= user_name(topic.user) %>
+              </p>
+              <%= button_to 'Add to this event', [:connect, area, @event], params: { topic_id: topic.id }, class: 'button button--quiet', 'aria-label': "#{topic.name}: Add to this event" %>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+
+    <section>
+      <h2 class="heading"><%= t('main.materials') %></h2>
+      <%= render 'links', records: @event.materials %>
+      <div class="links">
+        <%= link_to 'New material', new_polymorphic_path([area, Material], event_id: @event.id, community: (@event.label if all_communities?)) %>
+      </div>
+    </section>
+  </div>
+
+  <aside class="details__aside">
+    <div>
+      <h2 class="heading">Date</h2>
+      <p><%= l(@event.date, format: :design_2026_full) %></p>
+    </div>
+
+    <div>
+      <h2 class="heading">Location</h2>
+      <p class="meta">
+        <% if @event.location %>
+          <%= link_to @event.location.name, [:edit, area, @event.location] %>
+        <% else %>
+          -
+        <% end %>
+      </p>
+    </div>
+
+    <% if @event.user %>
+      <div>
+        <h2 class="heading"><%= t('design_2026.host') %></h2>
+        <div class="person">
+          <%= avatar(@event.user) %>
+          <p class="meta"><%= link_to user_name(@event.user), @event.user %></p>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="links links--stacked">
+      <% if @event.github_issue? %>
+        <%= link_to t('design_2026.planning'), github_issue_url(@event.github_issue), target: '_blank', rel: 'noopener' %>
+      <% elsif Whitelabel[:github_org].present? && Whitelabel[:github_repo].present? %>
+        <%= link_to 'Create an issue on GitHub', github_new_issue_url, target: '_blank', rel: 'noopener' %>
+      <% end %>
+    </div>
+
+    <%= render 'delete', record: @event %>
+  </aside>
+
+  <% people = @event.users.with_counts.order(:name) %>
+  <section class="details__attendees">
+    <div class="details__attendees-header">
+      <h2 class="section-title"><%= seats(@event) || 'Nobody has signed up yet' %></h2>
+    </div>
+    <%= render 'shared/people', users: people %>
+  </section>
+</div>
