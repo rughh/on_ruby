@@ -473,6 +473,12 @@ main:focus {
     }
   }
 
+  &__items hr {
+    margin: var(--space-xs) 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
   &__items {
     position: absolute;
     z-index: 2;
@@ -1375,5 +1381,55 @@ main:focus {
   &__code {
     color: var(--ruby);
     font-weight: var(--bold);
+  }
+}
+
+// Small screens
+
+@media (min-width: 701px) {
+  .narrow-only {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .wide-only {
+    display: none;
+  }
+
+  .nav--one-row {
+    flex-wrap: nowrap;
+    gap: var(--space-s);
+    padding-block: var(--space-xs);
+
+    .nav__brand {
+      gap: var(--space-xs);
+    }
+
+    .nav__links {
+      flex-wrap: nowrap;
+      gap: var(--space-m);
+    }
+
+    .menu__items {
+      right: 0;
+      left: auto;
+    }
+  }
+
+  .notes {
+    padding: var(--space-s);
+  }
+
+  .hero {
+    padding-top: var(--space-s);
+
+    &__text {
+      padding-bottom: 0;
+    }
+
+    &__logo:not(.hero__logo--bird) {
+      max-height: 112px;
+    }
   }
 }

@@ -427,6 +427,16 @@ describe 'Design 2026', type: :request do
     end
   end
 
+  it 'has a menu with all sections and languages for phones', :aggregate_failures do
+    switch_on
+    get events_path
+
+    menu = Nokogiri::HTML(response.body).at_css('nav details.narrow-only')
+    expect(menu.at_css('summary').text).to eq('Menü')
+    expect(menu.css('a').map(&:text)).to eq(%w[Treffen Themen Leute Orte Deutsch English Español Polski])
+    expect(menu.css('a').pluck('href').last(4)).to eq(%w[/de/events /en/events /es/events /pl/events])
+  end
+
   describe 'the red bar' do
     let!(:event) { create(:event, name: 'Winter Ruby', date: 2.days.from_now, limit: 20, location: create(:location, name: 'Betahaus', street: 'Eifflerstr.')) }
 

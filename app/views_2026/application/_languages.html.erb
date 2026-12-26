@@ -2,8 +2,6 @@
   <summary aria-label="<%= t('design_2026.language', language: t("languages.#{I18n.locale}")) %>"><%= t("languages.#{I18n.locale}") %></summary>
 
   <div class="menu__items">
-    <% I18n.available_locales.each do |locale| %>
-      <%= link_to t("languages.#{locale}"), language_url(locale), lang: locale, 'aria-current': (locale == I18n.locale ? 'true' : nil) %>
-    <% end %>
+    <%= render 'application/language_links' %>
   </div>
 </details>

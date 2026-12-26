@@ -1,13 +1,17 @@
-<nav class="nav container" id="nav" aria-label="<%= t('design_2026.navigation') %>">
+<nav class="nav nav--one-row container" id="nav" aria-label="<%= t('design_2026.navigation') %>">
   <%= link_to landing_page_url, class: 'nav__brand' do %>
     <%= image_tag 'onruby_logo.svg', alt: '', width: 40, height: 40 %>
     OnRuby
   <% end %>
 
-  <div class="nav__links">
+  <% sections = capture do %>
     <% %i[events topics people locations].each do |section| %>
       <%= link_to t("main.#{section}"), root_path(anchor: section) %>
     <% end %>
+  <% end %>
+
+  <div class="nav__links">
+    <div class="nav__links wide-only"><%= sections %></div>
 
     <details class="menu" name="nav-menu">
       <summary><%= signed_in? ? t('login.profile') : t('login.login') %></summary>
@@ -31,6 +35,16 @@
       </div>
     </details>
 
-    <%= render 'application/languages' %>
+    <div class="wide-only"><%= render 'application/languages' %></div>
+
+    <details class="menu narrow-only" name="nav-menu">
+      <summary><%= t('design_2026.menu') %></summary>
+
+      <div class="menu__items">
+        <%= sections %>
+        <hr>
+        <%= render 'application/language_links' %>
+      </div>
+    </details>
   </div>
 </nav>

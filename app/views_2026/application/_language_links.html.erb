@@ -1,0 +1,3 @@
+<% I18n.available_locales.each do |locale| %>
+  <%= link_to t("languages.#{locale}"), language_url(locale), lang: locale, 'aria-current': (locale == I18n.locale ? 'true' : nil) %>
+<% end %>
