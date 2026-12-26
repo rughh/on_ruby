@@ -10,6 +10,7 @@ en:
     language: "Language: %{language}"
     skip: "Skip to content"
     navigation: "Main"
+    menu: "Menu"
     rhythm: "Our meetups: %{recurring}."
     welcome: "Everyone is welcome, with or without Ruby experience."
     nothing_scheduled: "We're still looking for a location and talks. A lightning talk counts too."

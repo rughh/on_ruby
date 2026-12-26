@@ -10,6 +10,7 @@ de:
     language: "Sprache: %{language}"
     skip: "Zum Inhalt springen"
     navigation: "Hauptmenü"
+    menu: "Menü"
     rhythm: "Unsere Treffen: %{recurring}."
     welcome: "Alle sind willkommen, mit oder ohne Ruby-Erfahrung."
     nothing_scheduled: "Wir suchen noch einen Ort und Vorträge. Auch ein Lightning Talk zählt."
