@@ -61,5 +61,30 @@ describe 'Admin authorization', type: :request do
 
       expect(response).to have_http_status(:ok)
     end
+
+    it 'keeps them out of the other communities' do
+      host! 'berlin.onruby.test'
+      sign_in_via_github(admin: true)
+      get '/admin'
+
+      expect(response).to redirect_to(root_path)
+      expect(flash[:alert]).to eq(I18n.t('flash.only_admins'))
+      expect { post '/admin/events', params: create_event_params }.not_to change(Event.unscoped, :count)
+    end
+  end
+
+  it 'keeps out organizers without the admin flag' do
+    login_as(create(:admin_user, admin: false))
+    get '/admin'
+
+    expect(response).to redirect_to(root_path)
+  end
+
+  it 'gives super admins access to every community' do
+    host! 'berlin.onruby.test'
+    sign_in_via_github(super_admin: true)
+    get '/admin'
+
+    expect(response).to have_http_status(:ok)
   end
 end

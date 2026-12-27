@@ -68,6 +68,11 @@ class User < ApplicationRecord
     Whitelabel[:organizers].include? nickname
   end
 
+  # The flag only counts in the communities somebody organizes, super admins have access to all
+  def admin?
+    super_admin? || (super && organizer?)
+  end
+
   def update_from_auth!(hash)
     send :"handle_#{hash['provider']}_attributes", hash
     save! if changed?

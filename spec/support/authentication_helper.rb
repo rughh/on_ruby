@@ -53,6 +53,12 @@ module AuthenticationHelper
 
   def promote(user, admin:, super_admin:)
     user.update!(admin:, super_admin:) if admin || super_admin
+    organize(Whitelabel.labels.first, user) if admin && !super_admin
     user
+  end
+
+  # Admins only have access to the communities they organize
+  def organize(label, user)
+    allow(label).to receive(:organizers).and_return([user.nickname])
   end
 end

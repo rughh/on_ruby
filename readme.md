@@ -258,7 +258,7 @@ The app comes with an admin interface to
 manage the model data.
 
 In order to access the admin stuff, you need to be a registered user with the
-"admin role".
+"admin role" and be listed under `organizers` of your label in `config/whitelabel.yml`.
 
 Typus is mounted under `/admin` of your label, so it's
 `https://hamburg.onruby.de/admin` for Hamburg.
