@@ -29,6 +29,8 @@ es:
     all_locations: "Todos los lugares"
     organizers: "Quién organiza el grupo"
     mailing_list: "Lista de correo"
+    friends: "Amigos"
+    other_communities: "Otras comunidades"
     all_communities: "Todas las comunidades"
     fork: "Fork en GitHub"
     seats: "%{count} de %{limit} plazas"

@@ -437,6 +437,28 @@ describe 'Design 2026', type: :request do
     expect(menu.css('a').pluck('href').last(4)).to eq(%w[/de/events /en/events /es/events /pl/events])
   end
 
+  describe 'the footer' do
+    let(:friends) { Nokogiri::HTML(response.body).css('footer nav[aria-labelledby=friends] a') }
+    let(:communities) { Nokogiri::HTML(response.body).css('footer nav[aria-labelledby=other-communities] a') }
+
+    it 'links to friends and to the other active communities', :aggregate_failures do
+      switch_on
+      get events_path
+
+      expect(friends.map(&:text)).to eq(%w[HH.js Cocoaheads])
+      expect(communities.map(&:text)).to eq(['Berlin', 'Leipzig', 'Madrid', 'Sevilla, Málaga', 'Dresden', 'Tallinn'])
+    end
+
+    it 'has no friends when a community has none', :aggregate_failures do
+      switch_on(Whitelabel.label_for('leipzig'))
+      host! 'leipzig.onruby.test'
+      get events_path
+
+      expect(friends).to be_empty
+      expect(communities.map(&:text)).to include('Hamburg')
+    end
+  end
+
   describe 'the navigation' do
     let(:sections) { Nokogiri::HTML(response.body).css('nav .wide-only:first-child a') }
     let(:current) { sections.filter_map { |link| [link.text, link['aria-current']] if link['aria-current'] } }

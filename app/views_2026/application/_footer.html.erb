@@ -5,10 +5,25 @@
 
   <div class="footer__line">
     <div class="container">
+      <% if Whitelabel[:other_usergroups].present? %>
+        <nav class="links" aria-labelledby="friends">
+          <span id="friends"><%= t('design_2026.friends') %>:</span>
+          <% Whitelabel[:other_usergroups].each do |usergroup| %>
+            <%= link_to usergroup[:name], usergroup[:url] %>
+          <% end %>
+        </nav>
+      <% end %>
+
+      <nav class="links" aria-labelledby="other-communities">
+        <span id="other-communities"><%= t('design_2026.other_communities') %>:</span>
+        <% other_communities.each do |label| %>
+          <%= link_to t("label.#{label.label_id}.city"), label_url(label) %>
+        <% end %>
+      </nav>
+
       <div class="links">
         <%= link_to t('design_2026.all_communities'), landing_page_url %>
         <%= link_to t('design_2026.fork'), 'https://github.com/phoet/on_ruby' %>
-        <%= link_to 'Status', 'https://status.onruby.eu/' %>
         <%= link_to 'Ruby Berlin e.V.', 'http://rubyberlin.org/' %>
       </div>
 
