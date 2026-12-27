@@ -4,7 +4,6 @@
       <h2 id="locations-heading" class="section-title"><%= t('design_2026.where') %></h2>
 
       <div class="links">
-        <%= link_to t('design_2026.all_locations'), locations_path, class: 'more' %>
         <%= link_to t('design_2026.offer_location'), none_locations_path %>
       </div>
     </div>
@@ -16,6 +15,9 @@
             <li>
               <%= render 'shared/place', location: %>
             </li>
+          <% end %>
+          <% if other_locations?(recent) %>
+            <li class="links"><%= link_to t('design_2026.other_locations'), locations_path, class: 'more' %></li>
           <% end %>
         </ul>
       <% end %>

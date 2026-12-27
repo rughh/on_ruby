@@ -2,12 +2,18 @@ require 'spec_helper'
 
 describe 'Locations', type: :request do
   describe 'GET /locations' do
-    it 'renders the index' do
-      create(:location)
+    it 'only lists the places we met at', :aggregate_failures do
+      create(:event, location: create(:location, name: 'Betahaus'))
+      create(:location, name: 'Only a job')
 
-      get locations_path
+      [false, true].each do |switched_on|
+        allow(Whitelabel.label).to receive(:design_2026?).and_return(switched_on)
+        get locations_path
 
-      expect(response).to be_ok
+        expect(response).to be_ok
+        expect(response.body).to include('Betahaus')
+        expect(response.body).not_to include('Only a job')
+      end
     end
   end
 
@@ -28,6 +34,8 @@ describe 'Locations', type: :request do
     before { stub_request(:get, %r{\Ahttps://vector\.openstreetmap\.org/}).to_return(body: vector_tile('ocean' => [[:polygon, {}, [[0, 0], [4096, 0], [4096, 4096]]]])) }
 
     it 'delivers them as pictures that everyone may cache', :aggregate_failures do
+      create(:event, location:)
+
       [location_path(location, format: :svg), locations_path(format: :svg)].each do |path|
         get path
 

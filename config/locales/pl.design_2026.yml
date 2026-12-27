@@ -26,6 +26,7 @@ pl:
     wishlist: "O czym chcesz posłuchać?"
     wishlist_text: "Dodaj temat do listy życzeń, nawet jeśli nie chcesz sam o nim mówić. Społeczność powie ci, co o nim myśli."
     where: "Gdzie się spotykamy"
+    other_locations: "i inne …"
     all_locations: "Wszystkie miejsca"
     organizers: "Kto organizuje grupę"
     mailing_list: "Lista mailingowa"

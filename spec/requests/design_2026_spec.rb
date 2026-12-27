@@ -451,7 +451,18 @@ describe 'Design 2026', type: :request do
       create(:event, date: 1.week.ago, location: create(:location))
 
       heads = Nokogiri::HTML(get_home).css('.section-head').to_h { |head| [head.at_css('h2')[:id], head.css('a').pluck('href')] }
-      expect(heads).to eq('events-heading' => %w[/events /topics], 'locations-heading' => %w[/locations /locations/none], 'people-heading' => %w[/users])
+      expect(heads).to eq('events-heading' => %w[/events /topics], 'locations-heading' => %w[/locations/none], 'people-heading' => %w[/users])
+    end
+
+    it 'links to the other locations when there are more than shown', :aggregate_failures do
+      5.times { |i| create(:event, name: "Meetup #{i}", date: (i + 1).weeks.ago, location: create(:location, name: "Place #{i}")) }
+      list = -> { Nokogiri::HTML(get_home).css('.places__list li a').to_h { |link| [link.text, link[:href]] } }
+
+      expect(list.call.keys).to eq(['Place 0', 'Place 1', 'Place 2', 'Place 3', 'und weitere …'])
+      expect(list.call['und weitere …']).to eq('/locations')
+
+      Event.find_by!(name: 'Meetup 4').destroy!
+      expect(list.call.keys).to eq(['Place 0', 'Place 1', 'Place 2', 'Place 3'])
     end
 
     it 'leaves out descriptions that say nothing', :aggregate_failures do

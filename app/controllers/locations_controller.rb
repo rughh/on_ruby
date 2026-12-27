@@ -8,7 +8,7 @@ class LocationsController < ApplicationController
 
   # Not "location", redirect_to needs the method of that name
   expose(:venue, model: :location, find: ->(id, scope) { scope.from_slug(id) })
-  expose(:locations)  { Location.ordered }
+  expose(:locations)  { Location.hosting.ordered }
   expose(:organizers) { User.organizers.with_counts }
   expose(:stats)      { Event.stats }
 
