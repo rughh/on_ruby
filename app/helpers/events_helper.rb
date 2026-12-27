@@ -28,7 +28,7 @@ module EventsHelper
   end
 
   def login_to_attend(event)
-    t('show.login_to_attend', event: event.name, date: l(event.date, format: :design_2026_date))
+    t('show.login_to_attend', event: event.name, date: l(event.date.to_date, format: :long))
   end
 
   # Might be a door code: only for people who are coming and those who organize the event

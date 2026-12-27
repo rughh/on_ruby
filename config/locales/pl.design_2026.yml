@@ -1,11 +1,4 @@
 pl:
-  time:
-    formats:
-      design_2026_long: "%A, %-d.%m, %H:%M"
-      design_2026_full: "%A, %-d.%m.%Y, %H:%M"
-      design_2026_short: "%-d %b"
-      design_2026_date: "%-d.%m.%Y"
-      design_2026_time: "%A, %H:%M"
   design_2026:
     language: "Język: %{language}"
     skip: "Przejdź do treści"

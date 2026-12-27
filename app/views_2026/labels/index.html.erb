@@ -24,10 +24,10 @@
             <% date = event.date.in_time_zone(label.default_time_zone) %>
             <% in_community(label) do %>
               <li class="linked">
-                <p class="date"><%= l(date, format: :design_2026_short) %></p>
+                <p class="date"><%= l(date.to_date, format: :short) %></p>
                 <h3><%= link_to t("label.#{label.label_id}.title"), community_event_url(label, event) %></h3>
                 <p>
-                  <%= t("label.#{label.label_id}.city") %>, <%= l(date, format: :design_2026_time) %>
+                  <%= t("label.#{label.label_id}.city") %>, <%= l(date, format: :time) %>
                   <% if event.location %>
                     <br><%= event.location.name %>
                   <% end %>
@@ -54,9 +54,9 @@
         <ul class="grid grid--narrow">
           <% regular_dates.each do |label, date| %>
             <li class="linked">
-              <p class="date date--regular"><%= l(date, format: :design_2026_short) %></p>
+              <p class="date date--regular"><%= l(date.to_date, format: :short) %></p>
               <h3><%= link_to t("label.#{label.label_id}.title"), label_url(label) %></h3>
-              <p><%= t("label.#{label.label_id}.city") %>, <%= l(date, format: :design_2026_time) %></p>
+              <p><%= t("label.#{label.label_id}.city") %>, <%= l(date, format: :time) %></p>
             </li>
           <% end %>
         </ul>

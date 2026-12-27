@@ -5,7 +5,7 @@
     <tr>
       <td><%= link_to user_name(participant.user), [:edit, area, participant.user] %></td>
       <td><%= participant.event&.name || '-' %></td>
-      <td><%= l(participant.created_at, format: :design_2026_date) %></td>
+      <td><%= l(participant.created_at.to_date, format: :long) %></td>
       <td><%= render 'delete', record: participant, name: user_name(participant.user), button: 'text-button' %></td>
     </tr>
   <% end %>

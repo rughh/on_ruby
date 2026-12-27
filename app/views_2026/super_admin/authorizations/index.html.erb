@@ -6,7 +6,7 @@
       <td><%= authorization.user ? link_to(user_name(authorization.user), [:edit, area, authorization.user]) : '-' %></td>
       <td><%= provider_name(authorization.provider) %></td>
       <td><%= authorization.uid.truncate(40) %></td>
-      <td><%= l(authorization.created_at, format: :design_2026_date) %></td>
+      <td><%= l(authorization.created_at.to_date, format: :long) %></td>
       <td><%= render 'delete', record: authorization, name: user_name(authorization.user), button: 'text-button' %></td>
     </tr>
   <% end %>

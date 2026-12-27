@@ -3,7 +3,7 @@
   <% events.each do |event| %>
     <li>
       <p class="meetups__date">
-        <%= link_to l(event.date, format: :design_2026_short), event, class: 'date' %>
+        <%= link_to l(event.date.to_date, format: :short), event, class: 'date' %>
         <%= event.date.year %>
       </p>
 
