@@ -1,6 +1,5 @@
 # OnRuby
 
-[![donate at patreon](https://img.shields.io/badge/patreon-donate-green.svg)](https://www.patreon.com/on_ruby)
 [![build Status](https://github.com/phoet/on_ruby/workflows/build/badge.svg)](https://github.com/phoet/on_ruby/workflows/build/)
 [![vulnerability status](https://hakiri.io/github/phoet/on_ruby/master.svg)](https://hakiri.io/github/phoet/on_ruby/master)
 
@@ -14,11 +13,9 @@ Source for the Sites of the Ruby Communities:
 * [Madrid](https://madridrb.onruby.eu)
 * [Andalucia](https://andalucia.onruby.eu)
 
-## Support OnRuby
+## Former patrons
 
-The operation, development and maintenance of OnRuby can be supported via Patreon at [patreon.com/on_ruby](https://www.patreon.com/on_ruby).
-
-### Patrons
+Thank you for supporting OnRuby!
 
 * [floriank](https://github.com/floriank)
 * [fnordfish](https://github.com/fnordfish)

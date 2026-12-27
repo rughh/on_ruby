@@ -30,7 +30,6 @@ en:
     organizers: "People behind the group"
     mailing_list: "Mailing list"
     all_communities: "All communities"
-    patron: "Become a patron"
     fork: "Fork on GitHub"
     seats: "%{count} of %{limit} seats"
     be_the_first: "Be the first to attend!"
