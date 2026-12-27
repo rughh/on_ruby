@@ -441,6 +441,16 @@ describe 'Design 2026', type: :request do
     let(:friends) { Nokogiri::HTML(response.body).css('footer nav[aria-labelledby=friends] a') }
     let(:communities) { Nokogiri::HTML(response.body).css('footer nav[aria-labelledby=other-communities] a') }
 
+    it 'shows how to get in touch', :aggregate_failures do
+      switch_on
+      get events_path
+      contact = Nokogiri::HTML(response.body).css('footer nav[aria-labelledby=contact] a')
+
+      expect(contact.map(&:text)).to eq(%w[Discord Bluesky E-Mail Mailingliste GitHub])
+      expect(contact.pluck('href')).to include('mailto:hamburg@onruby.de')
+      expect(Nokogiri::HTML(response.body).css('footer a').map(&:text)).to include('Code of Conduct')
+    end
+
     it 'links to friends and to the other active communities', :aggregate_failures do
       switch_on
       get events_path

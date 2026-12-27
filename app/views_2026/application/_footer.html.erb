@@ -5,6 +5,13 @@
 
   <div class="footer__line">
     <div class="container">
+      <nav class="links" aria-labelledby="contact">
+        <span id="contact"><%= t('footer.contact') %>:</span>
+        <% contact_links.each do |name, url| %>
+          <%= link_to name, url %>
+        <% end %>
+      </nav>
+
       <% if Whitelabel[:other_usergroups].present? %>
         <nav class="links" aria-labelledby="friends">
           <span id="friends"><%= t('design_2026.friends') %>:</span>
@@ -23,6 +30,9 @@
 
       <div class="links">
         <%= link_to t('design_2026.all_communities'), landing_page_url %>
+        <% if Whitelabel[:coc].present? %>
+          <%= link_to 'Code of Conduct', Whitelabel[:coc] %>
+        <% end %>
         <%= link_to t('design_2026.fork'), 'https://github.com/phoet/on_ruby' %>
         <%= link_to 'Ruby Berlin e.V.', 'http://rubyberlin.org/' %>
       </div>
