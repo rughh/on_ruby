@@ -2,7 +2,7 @@ require 'spec_helper'
 
 describe 'Discord installation', type: :request do
   let(:verifier) { Rails.application.message_verifier(:discord) }
-  let(:admin) { create(:user, admin: true) }
+  let(:admin) { create(:admin_user) }
   let(:return_to) { 'https://hamburg.onruby.de/admin/discord_guilds' }
 
   before do
@@ -64,6 +64,12 @@ describe 'Discord installation', type: :request do
     get '/admin/discord_guilds'
 
     expect(response).to redirect_to(root_path)
+  end
+
+  it 'rejects admins of another community' do
+    get '/discord/callback', params: { code: 'abc', state: state_for(admin, label: 'berlin') }
+
+    expect(response).to have_http_status(:forbidden)
   end
 
   it 'stores the guild Discord confirms for the code' do

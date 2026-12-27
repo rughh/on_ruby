@@ -12,6 +12,7 @@ FactoryBot.define do
   end
 
   factory :admin_user, parent: :user do
+    nickname { Whitelabel[:organizers].first }
     admin { true }
     super_admin { false }
   end

@@ -6,7 +6,7 @@ class DiscordController < ApplicationController
   def callback
     state = Rails.application.message_verifier(:discord).verified(params[:state].to_s)
     return head(:bad_request) unless state
-    return head(:forbidden) unless User.find_by(id: state['user_id'])&.admin?
+    return head(:forbidden) unless Whitelabel.with_label(Whitelabel.find_label(state['label'])) { User.find_by(id: state['user_id'])&.admin? }
 
     if params[:code].present?
       guild = DiscordApi.exchange_code(params[:code])

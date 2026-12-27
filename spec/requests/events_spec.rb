@@ -163,7 +163,7 @@ describe 'Events', type: :request do
     end
 
     it 'is visible for admins', :aggregate_failures do
-      login_as(create(:user, admin: true))
+      login_as(create(:admin_user))
 
       expect(sees_information?).to eq([true, true])
     end
