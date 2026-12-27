@@ -136,6 +136,20 @@ img {
   line-height: 1.2;
 }
 
+// The title of a section and the links that belong to it, on phones below each other
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-l);
+  margin-bottom: var(--space-m);
+
+  .section-title {
+    margin: 0;
+  }
+}
+
 .lead {
   max-width: 640px;
   font-size: var(--size-large);
@@ -539,6 +553,7 @@ main:focus {
     flex: none;
     width: 8px;
     height: 8px;
+    margin-right: 2px;
     border: solid currentColor;
     border-width: 2px 2px 0 0;
     content: "";

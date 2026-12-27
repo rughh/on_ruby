@@ -1,12 +1,14 @@
 <% if events.any? %>
   <section class="container section" id="events" aria-labelledby="events-heading">
-    <h2 id="events-heading" class="section-title"><%= t('home.past_events') %></h2>
+    <div class="section-head">
+      <h2 id="events-heading" class="section-title"><%= t('home.past_events') %></h2>
+
+      <div class="links">
+        <%= link_to t('home.all_events'), events_path, class: 'more' %>
+        <%= link_to t('topic.all_topics'), topics_path, class: 'more' %>
+      </div>
+    </div>
 
     <%= render 'shared/meetups', events: %>
-
-    <div class="links">
-      <%= link_to t('home.all_events'), events_path, class: 'more' %>
-      <%= link_to t('topic.all_topics'), topics_path, class: 'more' %>
-    </div>
   </section>
 <% end %>

@@ -447,6 +447,13 @@ describe 'Design 2026', type: :request do
       expect(names).to eq(['Meetup 0', 'Meetup 1', 'Meetup 2'])
     end
 
+    it 'has the links to the full lists next to the titles' do
+      create(:event, date: 1.week.ago, location: create(:location))
+
+      heads = Nokogiri::HTML(get_home).css('.section-head').to_h { |head| [head.at_css('h2')[:id], head.css('a').pluck('href')] }
+      expect(heads).to eq('events-heading' => %w[/events /topics], 'locations-heading' => %w[/locations /locations/none], 'people-heading' => %w[/users])
+    end
+
     it 'leaves out descriptions that say nothing', :aggregate_failures do
       event = create(:event, date: 1.week.ago, description: '-')
       topic = create(:topic, event: create(:event, date: 2.weeks.ago), description: ' - ')
