@@ -36,7 +36,7 @@ describe 'Locations', type: :request do
     it 'delivers them as pictures that everyone may cache', :aggregate_failures do
       create(:event, location:)
 
-      [location_path(location, format: :svg), locations_path(format: :svg)].each do |path|
+      [location_path(location, format: :svg), locations_path(format: :svg), recent_locations_path(format: :svg)].each do |path|
         get path
 
         expect(response).to be_ok
@@ -45,6 +45,39 @@ describe 'Locations', type: :request do
         expect(response.headers['Set-Cookie']).to be_blank
         expect(response.body).to start_with('<svg')
       end
+    end
+
+    it 'has pins that fit to the picture, the home page only shows the last 24 months', :aggregate_failures do
+      { 'Recent' => [1.month, 53.55, 9.99], 'Long ago' => [3.years, 53.62, 10.15], 'Never' => [nil, 53.45, 9.8] }.each do |name, (ago, lat, long)|
+        place = create(:location, name:)
+        place.update_columns(lat:, long:) # rubocop:disable Rails/SkipsModelValidations
+        create(:event, name:, date: ago.ago, location: place) if ago
+      end
+
+      [false, true].each do |switched_on|
+        allow(Whitelabel.label_for('hamburg')).to receive(:design_2026?).and_return(switched_on)
+        { root_path => ['Recent'], locations_path => ['Recent', 'Long ago'] }.each do |path, names|
+          get path
+          page = Nokogiri::HTML(response.body)
+          expect(page.css('.static-map__pin').pluck('title')).to match_array(names), path
+
+          drawn = nil
+          allow(StaticMap).to(receive(:for_locations).and_wrap_original { |original, *args| drawn = original.call(*args) })
+          get page.at_css('.static-map img')[:src]
+          expect(response).to be_ok
+          expect(page.at_css('.static-map img')[:src]).to include(drawn.digest)
+        end
+      end
+    end
+
+    it 'shows a pin for every place of the last 24 months, not only for those in the list', :aggregate_failures do
+      allow(Whitelabel.label_for('hamburg')).to receive(:design_2026?).and_return(true)
+      6.times { |i| create(:event, name: "Meetup #{i}", date: ((4 * i) + 1).months.ago, location: create(:location, name: "Place #{i}")) }
+
+      get root_path
+      page = Nokogiri::HTML(response.body)
+      expect(page.css('.places__list h3').size).to eq(4)
+      expect(page.css('.places .static-map__pin').size).to eq(6)
     end
 
     it 'does not ask OpenStreetMap for anything we do not know', :aggregate_failures do

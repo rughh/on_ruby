@@ -1,5 +1,5 @@
 <%= section_box :locations do %>
-  <p><%= map(locations) %></p>
+  <p><%= map(locations, url: :recent_locations_path) %></p>
   <% options = { location_link: link_to(t("main.locations"), locations_path, title: t("main.locations")) } %>
 
   <p><%== I18n.tw("home.usergroup_locations", options) %></p>

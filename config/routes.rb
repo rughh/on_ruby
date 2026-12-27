@@ -37,6 +37,7 @@ OnRuby::Application.routes.draw do
 
     resources :locations do
       get :none, on: :collection
+      get :recent, on: :collection, constraints: { format: 'svg' }
     end
 
     resources :events, only: %i[index show] do

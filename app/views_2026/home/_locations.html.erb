@@ -22,7 +22,7 @@
         </ul>
       <% end %>
 
-      <div class="places__map"><%= map(locations) %></div>
+      <div class="places__map"><%= map(locations, url: :recent_locations_path) %></div>
     </div>
   </section>
 <% end %>
