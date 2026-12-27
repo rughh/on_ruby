@@ -105,6 +105,19 @@ describe User do
       expect(User.peers.size).to eq(3)
     end
 
+    it 'shuffles people once a day', :aggregate_failures do
+      create_list(:event_with_participants, 5)
+      today = User.peers.shuffled.pluck(:id)
+
+      expect(User.peers.shuffled.pluck(:id)).to eq(today)
+      expect(User.peers.shuffled.limit(10).pluck(:id) + User.peers.shuffled.offset(10).pluck(:id)).to eq(today)
+
+      travel(1.day) do
+        expect(User.peers.shuffled.pluck(:id)).to match_array(today)
+        expect(User.peers.shuffled.pluck(:id)).not_to eq(today)
+      end
+    end
+
     it 'participate?s' do
       expect do
         admin_user.participants.create!(event:, user: admin_user)
