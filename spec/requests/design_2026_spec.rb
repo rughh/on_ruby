@@ -81,7 +81,7 @@ describe 'Design 2026', type: :request do
 
       name = 'Ada &lt;b&gt;L.&lt;/b&gt;'
       expect(get_home(locale: 'en')).to include(
-        %(<p class="meta"><a href="#{user_path(speaker)}">#{name}</a></p>),
+        %(<a href="#{user_path(speaker)}">#{name}</a>\n),
         %(<a href="#{user_path(speaker)}">#{name}</a> wants to give this talk),
         %(<a href="#{location_path(location)}">Betahaus</a>)
       )
@@ -114,14 +114,14 @@ describe 'Design 2026', type: :request do
     end
 
     it 'lists recent meetups with their talks', :aggregate_failures do
-      event = create(:event, date: 10.days.ago, limit: 20)
+      event = create(:event, name: 'June meetup', date: 10.days.ago, limit: 20)
       create(:topic, event:, name: 'Encryption in Rails', description: 'A **bold** move')
       create(:participant, event:)
 
       body = get_home(locale: 'en')
 
       expect(body).to include('Encryption in Rails', 'A bold move', '1 of 20 seats')
-      expect(body).to include(%(href="#{event_path(event)}"))
+      expect(body).to include(%(<h3><a href="#{event_path(event)}">June meetup</a></h3>))
     end
   end
 
@@ -451,7 +451,7 @@ describe 'Design 2026', type: :request do
       create(:event, date: 1.week.ago, location: create(:location))
 
       heads = Nokogiri::HTML(get_home).css('.section-head').to_h { |head| [head.at_css('h2')[:id], head.css('a').pluck('href')] }
-      expect(heads).to eq('events-heading' => %w[/events /topics], 'locations-heading' => %w[/locations/none], 'people-heading' => %w[/users])
+      expect(heads).to eq('events-heading' => %w[/events], 'locations-heading' => %w[/locations/none], 'people-heading' => %w[/users])
     end
 
     it 'links to the other locations when there are more than shown', :aggregate_failures do
@@ -470,7 +470,7 @@ describe 'Design 2026', type: :request do
       topic = create(:topic, event: create(:event, date: 2.weeks.ago), description: ' - ')
       create(:event, date: 3.weeks.ago, description: 'C++')
 
-      texts = Nokogiri::HTML(get_home).css('#events .talk > p:not(.meta)').map(&:text)
+      texts = Nokogiri::HTML(get_home).css('.meetups__event p').map(&:text)
       expect(texts).to eq(['C++'])
 
       [event_path(event), topic_path(topic)].each do |path|
