@@ -34,7 +34,7 @@
         <div class="container footer__landing">
           <%= link_to 'https://appsignal.com', class: 'footer__sponsor', target: '_blank', rel: 'noopener' do %>
             <%= t('footer.sponsored_by') %>
-            <%= image_tag 'labels/hamburg/sponsors/appsignal.png', alt: 'AppSignal', width: 150 %>
+            <%= sponsor_logo 'hamburg', { name: 'AppSignal', banner: 'appsignal.png' }, width: 150 %>
           <% end %>
 
           <%= render 'application/community_support' %>

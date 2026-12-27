@@ -17,7 +17,7 @@ class StaticMap
   EXPIRES_IN = 90.days
   RETRY_AFTER = 5.minutes
   # Has to be changed when the drawing changes
-  VERSION = 1
+  VERSION = 2
 
   FAILED = 'failed'
   DRAWING = Mutex.new

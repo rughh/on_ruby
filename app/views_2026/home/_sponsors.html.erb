@@ -5,7 +5,7 @@
     <div class="grid grid--narrow">
       <% sponsors.each do |sponsor| %>
         <%= link_to sponsor[:url], class: 'card sponsor', target: '_blank', rel: 'noopener' do %>
-          <%= image_tag "labels/#{Whitelabel[:label_id]}/sponsors/#{sponsor[:banner]}", alt: sponsor[:name] %>
+          <%= sponsor_logo Whitelabel[:label_id], sponsor %>
         <% end %>
       <% end %>
     </div>
