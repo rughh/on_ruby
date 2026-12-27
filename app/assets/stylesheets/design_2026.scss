@@ -399,7 +399,7 @@ p + .button_to {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: var(--line);
+  background: #dedbd8;
   object-fit: cover;
 }
 
@@ -768,7 +768,7 @@ main:focus {
     .avatar {
       width: 40px;
       height: 40px;
-      border: 2px solid var(--accent);
+      border: 2px solid var(--ruby);
 
       & + .avatar {
         margin-left: calc(var(--space-xs) * -1);

@@ -19,7 +19,7 @@ class ImagesController < ActionController::Base
       url = model.send(attribute_name)
 
       if url.present?
-        URI.open(url) do |f|
+        URI.open(source(url)) do |f|
           send_data(f.read, filename:, disposition: :inline, content_type: f.content_type)
         end
       else
@@ -36,7 +36,18 @@ class ImagesController < ActionController::Base
 
   private
 
+  # Without a picture, Gravatar would send its own logo
+  def source(url)
+    uri = URI.parse(url)
+    uri.query = URI.encode_www_form(d: 404, s: 200) if uri.host.to_s.end_with?('gravatar.com')
+    uri.to_s
+  end
+
+  # Only for a day, because the picture may be there tomorrow
   def send_default_image
-    send_file(Rails.root.join('app/assets/images/logo.gif').to_s, filename: 'default-image.gif', disposition: :inline, content_type: 'image/gif')
+    response.headers.delete('ETag')
+    response.headers.delete('Last-Modified')
+    response.cache_control.replace(public: true, max_age: 1.day)
+    send_file(Rails.root.join('app/assets/images/birds/bullfinch_avatar.png').to_s, filename: 'bird.png', disposition: :inline, content_type: 'image/png')
   end
 end
