@@ -62,7 +62,7 @@
             </li>
 
             <li>
-              <%= link_to(destroy_session_path(current_user), class: 'dropdown-item') do %>
+              <%= link_to(destroy_session_path, class: 'dropdown-item') do %>
                 <%= fa_icon('times', class: 'fa-fw', text: t("login.logout")) %>
               <% end %>
             </li>
