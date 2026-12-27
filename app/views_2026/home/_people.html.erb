@@ -11,7 +11,7 @@
   </div>
 
   <div class="links">
-    <%= link_to t('home.all_people'), users_path %>
+    <%= link_to t('home.all_people'), users_path, class: 'more' %>
     <% contact_links.each do |name, url| %>
       <%= link_to name, url %>
     <% end %>

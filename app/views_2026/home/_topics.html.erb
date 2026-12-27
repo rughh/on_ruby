@@ -5,14 +5,14 @@
     <% if topics.any? %>
       <div class="card">
         <%= render 'shared/proposals', topics: topics.includes(:user).limit(5) %>
-        <div class="links"><%= link_to t('topic.all_topics'), topics_path %></div>
+        <div class="links"><%= link_to t('topic.all_topics'), topics_path, class: 'more' %></div>
       </div>
     <% end %>
 
     <div class="card">
       <h3><%= t('design_2026.wishlist') %></h3>
       <p><%= t('design_2026.wishlist_text') %></p>
-      <div class="links"><%= link_to t('home.add_topic'), new_topic_path %></div>
+      <div class="links"><%= link_to t('home.add_topic'), new_topic_path, class: 'button button--quiet' %></div>
     </div>
   </div>
 </section>

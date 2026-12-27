@@ -6,7 +6,7 @@
     <section class="card" aria-labelledby="proposals-heading">
       <h2 id="proposals-heading" class="heading"><%= t('home.new_topics') %></h2>
       <%= render 'shared/proposals', topics: undone_topics.includes(:user) %>
-      <div class="links"><%= link_to t('home.add_topic'), new_topic_path %></div>
+      <div class="links"><%= link_to t('home.add_topic'), new_topic_path, class: 'button button--quiet' %></div>
     </section>
   <% end %>
 

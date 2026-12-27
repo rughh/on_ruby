@@ -4,7 +4,7 @@
 
   <article class="details">
     <div class="details__body">
-      <%= markdown(topic.description) %>
+      <%= markdown(topic.description) if described?(topic) %>
 
       <% if topic.materials.any? %>
         <section aria-labelledby="materials-heading">

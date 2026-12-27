@@ -437,6 +437,31 @@ describe 'Design 2026', type: :request do
     expect(menu.css('a').pluck('href').last(4)).to eq(%w[/de/events /en/events /es/events /pl/events])
   end
 
+  describe 'the home page' do
+    before { switch_on }
+
+    it 'shows the last three events' do
+      4.times { |i| create(:event, name: "Meetup #{i}", date: (i + 1).weeks.ago) }
+
+      names = Nokogiri::HTML(get_home).css('#events .meetups h3').map(&:text)
+      expect(names).to eq(['Meetup 0', 'Meetup 1', 'Meetup 2'])
+    end
+
+    it 'leaves out descriptions that say nothing', :aggregate_failures do
+      event = create(:event, date: 1.week.ago, description: '-')
+      topic = create(:topic, event: create(:event, date: 2.weeks.ago), description: ' - ')
+      create(:event, date: 3.weeks.ago, description: 'C++')
+
+      texts = Nokogiri::HTML(get_home).css('#events .talk > p:not(.meta)').map(&:text)
+      expect(texts).to eq(['C++'])
+
+      [event_path(event), topic_path(topic)].each do |path|
+        get path
+        expect(Nokogiri::HTML(response.body).css('.details__body .markdown')).to be_empty, path
+      end
+    end
+  end
+
   describe 'the footer' do
     let(:friends) { Nokogiri::HTML(response.body).css('footer nav[aria-labelledby=friends] a') }
     let(:communities) { Nokogiri::HTML(response.body).css('footer nav[aria-labelledby=other-communities] a') }

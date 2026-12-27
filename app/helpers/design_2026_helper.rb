@@ -96,6 +96,11 @@ module Design2026Helper
     event.end_date.future? ? :design_2026_long : :design_2026_full
   end
 
+  # The description is required, so people enter a "-" when there is nothing to say
+  def described?(record)
+    record.description.to_s.match?(/[[:alnum:]]/)
+  end
+
   # String#truncate on purpose: the result is plain text and has to be escaped in the view.
   def summary(text, length: 160)
     markdown_to_text(text)&.squish&.truncate(length, separator: ' ')

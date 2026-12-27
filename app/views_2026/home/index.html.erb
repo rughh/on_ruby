@@ -17,7 +17,7 @@
 
   <%= render 'next_meetup', event: current_event %>
   <%= render 'topics', topics: undone_topics %>
-  <%= render 'events', events: events.includes(:location, :participants, topics: :user).limit(5) %>
+  <%= render 'events', events: events.includes(:location, :participants, topics: :user).limit(3) %>
   <%= render 'locations', locations:, recent: meetup_locations(events.includes(:location)) %>
   <%= render 'people', organizers: %>
   <%= render 'sponsors', sponsors: Whitelabel[:sponsors] %>

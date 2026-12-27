@@ -5,8 +5,8 @@
     <%= render 'shared/meetups', events: %>
 
     <div class="links">
-      <%= link_to t('home.all_events'), events_path %>
-      <%= link_to t('topic.all_topics'), topics_path %>
+      <%= link_to t('home.all_events'), events_path, class: 'more' %>
+      <%= link_to t('topic.all_topics'), topics_path, class: 'more' %>
     </div>
   </section>
 <% end %>

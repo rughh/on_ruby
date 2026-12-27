@@ -1,6 +1,6 @@
 <div class="details">
   <div class="details__body">
-    <%= markdown(event.description) %>
+    <%= markdown(event.description) if described?(event) %>
 
     <% if event.attendee_information? %>
       <% if attendee_information_visible?(event) %>
