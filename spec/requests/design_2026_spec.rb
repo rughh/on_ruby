@@ -437,6 +437,32 @@ describe 'Design 2026', type: :request do
     expect(menu.css('a').pluck('href').last(4)).to eq(%w[/de/events /en/events /es/events /pl/events])
   end
 
+  describe 'the navigation' do
+    let(:sections) { Nokogiri::HTML(response.body).css('nav .wide-only:first-child a') }
+    let(:current) { sections.filter_map { |link| [link.text, link['aria-current']] if link['aria-current'] } }
+
+    before { switch_on }
+
+    it 'links to the pages, not to the sections of the home page', :aggregate_failures do
+      get root_path
+
+      expect(sections.pluck('href')).to eq(%w[/events /topics /users /locations])
+      expect(current).to be_empty
+    end
+
+    it 'marks the page' do
+      get '/de/events'
+
+      expect(current).to eq([%w[Treffen page]])
+    end
+
+    it 'marks the section of a single event' do
+      get event_path(create(:event))
+
+      expect(current).to eq([%w[Treffen true]])
+    end
+  end
+
   describe 'the red bar' do
     let!(:event) { create(:event, name: 'Winter Ruby', date: 2.days.from_now, limit: 20, location: create(:location, name: 'Betahaus', street: 'Eifflerstr.')) }
 

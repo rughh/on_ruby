@@ -439,6 +439,10 @@ main:focus {
     min-height: 44px;
   }
 
+  [aria-current] {
+    font-weight: var(--bold);
+  }
+
   &__brand {
     gap: var(--space-s);
     font-size: var(--size-large);
@@ -1386,13 +1390,13 @@ main:focus {
 
 // Small screens
 
-@media (min-width: 701px) {
+@media (min-width: 761px) {
   .narrow-only {
     display: none;
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .wide-only {
     display: none;
   }

@@ -66,6 +66,13 @@ module ApplicationHelper
     url_for(path_params: { locale: }, **)
   end
 
+  # 'page' for the page itself, 'true' for the pages below it, like a single event
+  def nav_current(path)
+    return 'page' if current_page?(path)
+
+    'true' if request.path.start_with?("#{path}/")
+  end
+
   def browser_icon
     icon 'shortcut icon'
   end
