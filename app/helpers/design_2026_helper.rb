@@ -117,6 +117,10 @@ module Design2026Helper
     events.filter_map(&:location).reject(&:virtual?).uniq.first(limit)
   end
 
+  def other_locations?(shown)
+    Location.hosting.where.not(id: shown).exists?
+  end
+
   def seats(event)
     count = event.participants.size
     return if count.zero?

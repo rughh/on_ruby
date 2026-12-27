@@ -16,6 +16,8 @@ class Location < ApplicationRecord
   validates :url, length: { maximum: 255 }
 
   scope :ordered, -> { order(name: :asc) }
+  # Not the ones that only have a job or never hosted a meetup
+  scope :hosting, -> { where(id: Event.select(:location_id)) }
   default_scope   -> { where(label: Whitelabel[:label_id]) }
 
   def geo_coder_address
