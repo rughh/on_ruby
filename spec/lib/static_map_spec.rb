@@ -52,6 +52,8 @@ describe StaticMap do
       expect(document.css('text').map(&:text)).to eq(['<script>Hafen & City', 'Brook'])
       expect(document.css('path[fill="#cfdbe0"]').size).to eq(1)
       expect(document.css('path[stroke="#fff"]').size).to eq(1)
+      expect(document.root[:id]).to eq('dark')
+      expect(document.at_css('style').text).to include('svg:target [fill="#cfdbe0"]{fill:#1f4a61}')
     end
 
     it 'downloads every tile only once and says who we are', :aggregate_failures do

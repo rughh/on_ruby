@@ -133,6 +133,17 @@ module Design2026Helper
     image_tag(cache_image_path(user), alt: '', class: 'avatar', loading: 'lazy', width: 64, height: 64)
   end
 
+  # Sponsors decide how their logo looks. A file like "appsignal-dark.svg" next to "appsignal.png" is
+  # used in the dark design. Without one, the logo gets a light background there.
+  def sponsor_logo(label_id, sponsor, **)
+    file = "labels/#{label_id}/sponsors/#{sponsor[:banner]}"
+    dark = %w[svg png].map { |type| file.sub(/\.\w+\z/, "-dark.#{type}") }.find { |path| asset_file_exists?(path) }
+    logo = image_tag(file, alt: sponsor[:name], class: ('on-light' unless dark), **)
+    return logo unless dark
+
+    tag.picture(tag.source(srcset: image_path(dark), media: '(prefers-color-scheme: dark)') + logo)
+  end
+
   def contact_links
     {
       'Discord' => Whitelabel[:discord],

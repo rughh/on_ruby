@@ -11,12 +11,19 @@
   --regular: 400;
   --bold: 700;
 
-  --ink: #231f20;
-  --text: #555;
-  --ruby: #c81b47;
+  // The same in the light and in the dark design
+  --black: #231f20;
   --white: #fff;
+  --ruby: #c81b47;
+
+  --ink: var(--black);
+  --text: #555;
+  --accent: var(--ruby);
   --ground: #f5f4f2;
+  --surface: var(--white);
   --line: #dedbd8;
+
+  color-scheme: light dark;
 
   --space-xs: 8px;
   --space-s: 16px;
@@ -25,6 +32,39 @@
   --space-xl: 72px;
 
   --radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  // All texts have a contrast of at least 7 to 1
+  :root {
+    --ink: var(--white);
+    --text: #d6d2ce;
+    --accent: #ff94ab;
+    --ground: #161413;
+    --surface: #2a2625;
+    --line: #6e6762;
+  }
+
+  .nav__brand img {
+    filter: brightness(1.5);
+  }
+
+  // Logos of sponsors that have no version for the dark design
+  .on-light {
+    box-sizing: content-box;
+    padding: var(--space-s);
+    background: #dedbd8;
+    border-radius: var(--radius);
+  }
+
+  .static-map {
+    background: var(--surface);
+
+    &__credit {
+      background: rgb(0 0 0 / 60%);
+      color: var(--text);
+    }
+  }
 }
 
 *,
@@ -84,7 +124,7 @@ a {
   text-decoration: none;
 
   &:hover {
-    color: var(--ruby);
+    color: var(--accent);
   }
 }
 
@@ -95,7 +135,7 @@ a {
   text-underline-offset: 3px;
 
   &:hover {
-    color: var(--ruby);
+    color: var(--accent);
   }
 }
 
@@ -105,12 +145,12 @@ a {
   text-decoration: none;
 
   &:hover {
-    color: var(--ruby);
+    color: var(--accent);
   }
 }
 
 :is(a, button, summary, input, textarea, select):focus-visible {
-  outline: 3px solid var(--ruby);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -157,7 +197,7 @@ img {
 
 .date {
   display: block;
-  color: var(--ruby);
+  color: var(--accent);
   font-size: var(--size-title);
   font-weight: var(--bold);
   line-height: 1.2;
@@ -165,7 +205,7 @@ img {
 
 .card {
   padding: var(--space-l);
-  background: var(--white);
+  background: var(--surface);
   border-radius: var(--radius);
 }
 
@@ -234,7 +274,7 @@ img {
 
   &--light {
     background: var(--white);
-    color: var(--ink);
+    color: var(--black);
   }
 
   &--outline {
@@ -253,7 +293,7 @@ img {
     color: var(--white);
 
     &:hover {
-      background: var(--ink);
+      background: var(--black);
       color: var(--white);
     }
   }
@@ -264,8 +304,8 @@ img {
     color: var(--ink);
 
     &:hover {
-      border-color: var(--ruby);
-      color: var(--ruby);
+      border-color: var(--accent);
+      color: var(--accent);
     }
   }
 }
@@ -296,7 +336,7 @@ p + .button_to {
   }
 
   strong {
-    color: var(--ruby);
+    color: var(--accent);
   }
 }
 
@@ -310,7 +350,7 @@ p + .button_to {
     width: 100%;
     min-height: 48px;
     padding: 10px var(--space-s);
-    background: var(--white);
+    background: var(--surface);
     border: 1px solid var(--text);
     border-radius: var(--radius);
     color: var(--ink);
@@ -322,7 +362,7 @@ p + .button_to {
   }
 
   [aria-invalid] {
-    border-color: var(--ruby);
+    border-color: var(--accent);
   }
 }
 
@@ -341,7 +381,7 @@ p + .button_to {
     width: 24px;
     height: 24px;
     margin: 0;
-    accent-color: var(--ruby);
+    accent-color: var(--accent);
   }
 }
 
@@ -369,7 +409,7 @@ p + .button_to {
   top: var(--space-xs);
   left: var(--space-m);
   padding: var(--space-xs) var(--space-s);
-  background: var(--white);
+  background: var(--surface);
   border-radius: var(--radius);
 
   &:not(:focus) {
@@ -426,7 +466,7 @@ main:focus {
     text-decoration: none;
 
     &:hover {
-      color: var(--ruby);
+      color: var(--accent);
     }
   }
 }
@@ -449,6 +489,20 @@ main:focus {
   [aria-current] {
     font-weight: var(--bold);
   }
+}
+
+// Our own dark logos would disappear in the dark design, so they get an outline. Nobody sees it in the light
+// one, where it has the color of the background.
+.community__logo,
+.footer__bird,
+.hero__logo--bird {
+  --outline: #f5f4f2;
+
+  filter: drop-shadow(2px 0 var(--outline)) drop-shadow(-2px 0 var(--outline)) drop-shadow(0 2px var(--outline)) drop-shadow(0 -2px var(--outline));
+}
+
+.card img {
+  --outline: var(--white);
 }
 
 // Navigation
@@ -501,7 +555,7 @@ main:focus {
     }
 
     &:hover {
-      color: var(--ruby);
+      color: var(--accent);
     }
   }
 
@@ -523,7 +577,7 @@ main:focus {
     right: 0;
     min-width: 200px;
     padding: var(--space-xs) var(--space-s);
-    background: var(--white);
+    background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
 
@@ -539,7 +593,7 @@ main:focus {
       cursor: pointer;
 
       &:hover {
-        color: var(--ruby);
+        color: var(--accent);
       }
     }
   }
@@ -610,7 +664,7 @@ main:focus {
     }
 
     .menu__items :focus-visible {
-      outline-color: var(--ruby);
+      outline-color: var(--accent);
     }
   }
 }
@@ -714,7 +768,7 @@ main:focus {
     .avatar {
       width: 40px;
       height: 40px;
-      border: 2px solid var(--ruby);
+      border: 2px solid var(--accent);
 
       & + .avatar {
         margin-left: calc(var(--space-xs) * -1);
@@ -758,7 +812,7 @@ main:focus {
   flex-wrap: wrap;
   gap: var(--space-l) var(--space-xl);
   padding: var(--space-l);
-  background: var(--white);
+  background: var(--surface);
   border-radius: var(--radius);
 
   .bar + & {
@@ -872,7 +926,7 @@ main:focus {
   border-radius: var(--radius);
 
   &:hover {
-    border-color: var(--ruby);
+    border-color: var(--accent);
   }
 
   summary {
@@ -885,7 +939,7 @@ main:focus {
     }
 
     &:hover {
-      color: var(--ruby);
+      color: var(--accent);
     }
 
     &:focus-visible {
@@ -1018,7 +1072,7 @@ main:focus {
     flex: 0 0 136px;
 
     .date {
-      color: var(--ruby);
+      color: var(--accent);
       text-decoration: none;
 
       &:hover {
@@ -1043,7 +1097,7 @@ main:focus {
   display: flex;
   flex-wrap: wrap;
   overflow: hidden;
-  background: var(--white);
+  background: var(--surface);
   border-radius: var(--radius);
 
   &__list {
@@ -1094,7 +1148,7 @@ main:focus {
     outline: none;
 
     &::after {
-      outline: 3px solid var(--ruby);
+      outline: 3px solid var(--accent);
       outline-offset: 3px;
     }
   }
@@ -1157,7 +1211,7 @@ main:focus {
 
   &__rhythm {
     margin-top: auto;
-    color: var(--ruby);
+    color: var(--accent);
   }
 
   &--start {
@@ -1264,7 +1318,7 @@ main:focus {
 
   [aria-current] {
     border-color: currentColor;
-    color: var(--ruby);
+    color: var(--accent);
   }
 }
 
@@ -1308,7 +1362,7 @@ main:focus {
     min-width: 0;
     min-height: 48px;
     padding: 10px var(--space-s);
-    background: var(--white);
+    background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     color: var(--ink);
@@ -1394,7 +1448,7 @@ main:focus {
   cursor: pointer;
 
   &:hover {
-    color: var(--ruby);
+    color: var(--accent);
   }
 }
 
@@ -1446,7 +1500,7 @@ main:focus {
   }
 
   &__code {
-    color: var(--ruby);
+    color: var(--accent);
     font-weight: var(--bold);
   }
 }

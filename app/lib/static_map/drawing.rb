@@ -5,6 +5,8 @@
 class StaticMap
   class Drawing
     COLORS = { ground: '#f0eeeb', green: '#e0e6d8', water: '#cfdbe0', building: '#e4e0db', rail: '#d3cfcb', street: '#fff', edge: '#d8d4d0', text: '#555', title: '#231f20' }.freeze
+    # Replace the colors above when the address of the picture ends with "#dark"
+    DARK = { ground: '#24201f', green: '#2d3f2d', water: '#1f4a61', building: '#3b3532', rail: '#574f4b', street: '#7a716b', edge: '#24201f', text: '#f0edea', title: '#fff' }.freeze
     GREENS = %w[allotments cemetery forest garden golf_course grass grassland heath meadow park playground recreation_ground scrub village_green].to_set.freeze
     # From the bottom to the top, with their width
     STREETS = {
@@ -35,8 +37,8 @@ class StaticMap
       end
 
       <<~SVG.delete("\n")
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 #{@map.width} #{@map.height}" width="#{@map.width}" height="#{@map.height}">
-        <style>#{font}text{font-family:Raleway,sans-serif;paint-order:stroke;stroke:#{COLORS[:ground]};stroke-width:3px;stroke-linejoin:round;text-anchor:middle}</style>
+        <svg id="dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 #{@map.width} #{@map.height}" width="#{@map.width}" height="#{@map.height}">
+        <style>#{font}text{font-family:Raleway,sans-serif;paint-order:stroke;stroke:#{COLORS[:ground]};stroke-width:3px;stroke-linejoin:round;text-anchor:middle}#{dark}</style>
         <rect width="100%" height="100%" fill="#{COLORS[:ground]}"/>
         #{areas}#{streets}#{place_names}#{street_names}
         </svg>
@@ -220,6 +222,13 @@ class StaticMap
       end
       @used.concat(boxes) if free
       free
+    end
+
+    # One file for both designs, so that it is only drawn and cached once
+    private def dark
+      colors = COLORS.flat_map { |name, color| %w[fill stroke].map { |type| %(svg:target [#{type}="#{color}"]{#{type}:#{DARK[name]}}) } }
+
+      [*colors, "svg:target text{stroke:#{DARK[:ground]}}"].join
     end
 
     # An SVG within an <img> can't load any files, so the font has to be part of it

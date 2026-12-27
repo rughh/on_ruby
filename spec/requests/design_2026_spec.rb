@@ -465,6 +465,18 @@ describe 'Design 2026', type: :request do
       expect(list.call.keys).to eq(['Place 0', 'Place 1', 'Place 2', 'Place 3'])
     end
 
+    it 'uses the logo that a sponsor has for the dark design', :aggregate_failures do
+      helper = ApplicationController.helpers
+      sponsor = { name: 'AppSignal', banner: 'appsignal.png' }
+
+      allow(helper).to receive(:asset_file_exists?).and_return(false)
+      expect(helper.sponsor_logo('hamburg', sponsor)).to start_with('<img').and include('class="on-light"')
+
+      allow(helper).to receive(:asset_file_exists?).with('labels/hamburg/sponsors/appsignal-dark.svg').and_return(true)
+      allow(helper).to receive(:image_path).with('labels/hamburg/sponsors/appsignal-dark.svg').and_return('/dark.svg')
+      expect(helper.sponsor_logo('hamburg', sponsor)).to start_with('<picture><source srcset="/dark.svg" media="(prefers-color-scheme: dark)">')
+    end
+
     it 'leaves out descriptions that say nothing', :aggregate_failures do
       event = create(:event, date: 1.week.ago, description: '-')
       topic = create(:topic, event: create(:event, date: 2.weeks.ago), description: ' - ')

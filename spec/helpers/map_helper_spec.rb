@@ -11,6 +11,15 @@ describe MapHelper do
     expect(html.text).to include('© OpenStreetMap')
   end
 
+  it 'has a dark version in the 2026 design only', :aggregate_failures do
+    dark = -> { Nokogiri::HTML.fragment(helper.single_map(location)).at_css('source') }
+    expect(dark.call).to be_nil
+
+    allow(Whitelabel.label).to receive(:design_2026?).and_return(true)
+    expect(dark.call[:media]).to eq('(prefers-color-scheme: dark)')
+    expect(dark.call[:srcset]).to match(/\.svg\?v=\h{8}#dark\z/)
+  end
+
   it 'links the locations on the map of the community', :aggregate_failures do
     create(:location, lat: 53.6, long: 10.01)
     html = Nokogiri::HTML.fragment(helper.map([location]))

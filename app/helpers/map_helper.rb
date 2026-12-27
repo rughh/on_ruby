@@ -21,6 +21,7 @@ module MapHelper
   private def static_map(map, url, pins)
     # The page already says where it is, the picture adds nothing for people who can't see it
     image = image_tag(url, alt: '', width: map.width, height: map.height, loading: :lazy)
+    image = tag.picture(tag.source(srcset: "#{url}#dark", media: '(prefers-color-scheme: dark)') + image) if Whitelabel.label&.design_2026?
     credit = link_to('© OpenStreetMap', 'https://www.openstreetmap.org/copyright', class: 'static-map__credit')
 
     size = "--min-width: #{map.min_width}px; --ratio: #{map.width.fdiv(map.height).round(3)}"
