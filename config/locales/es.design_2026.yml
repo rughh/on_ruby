@@ -30,7 +30,6 @@ es:
     organizers: "Quién organiza el grupo"
     mailing_list: "Lista de correo"
     all_communities: "Todas las comunidades"
-    patron: "Hazte mecenas"
     fork: "Fork en GitHub"
     seats: "%{count} de %{limit} plazas"
     be_the_first: "¡Apúntate antes que nadie!"
