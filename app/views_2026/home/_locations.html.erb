@@ -1,6 +1,13 @@
 <% if locations.any?(&:geocoded?) %>
   <section class="container section" id="locations" aria-labelledby="locations-heading">
-    <h2 id="locations-heading" class="section-title"><%= t('design_2026.where') %></h2>
+    <div class="section-head">
+      <h2 id="locations-heading" class="section-title"><%= t('design_2026.where') %></h2>
+
+      <div class="links">
+        <%= link_to t('design_2026.all_locations'), locations_path, class: 'more' %>
+        <%= link_to t('design_2026.offer_location'), none_locations_path %>
+      </div>
+    </div>
 
     <div class="places">
       <% if recent.any? %>
@@ -14,11 +21,6 @@
       <% end %>
 
       <div class="places__map"><%= map(locations) %></div>
-    </div>
-
-    <div class="links">
-      <%= link_to t('design_2026.all_locations'), locations_path, class: 'more' %>
-      <%= link_to t('design_2026.offer_location'), none_locations_path %>
     </div>
   </section>
 <% end %>

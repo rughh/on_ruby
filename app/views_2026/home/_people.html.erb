@@ -1,5 +1,11 @@
 <section class="container section" id="people" aria-labelledby="people-heading">
-  <h2 id="people-heading" class="section-title"><%= t('design_2026.organizers') %></h2>
+  <div class="section-head">
+    <h2 id="people-heading" class="section-title"><%= t('design_2026.organizers') %></h2>
+
+    <div class="links">
+      <%= link_to t('home.all_people'), users_path, class: 'more' %>
+    </div>
+  </div>
 
   <div class="grid">
     <% organizers.each do |user| %>
@@ -11,7 +17,6 @@
   </div>
 
   <div class="links">
-    <%= link_to t('home.all_people'), users_path, class: 'more' %>
     <% contact_links.each do |name, url| %>
       <%= link_to name, url %>
     <% end %>
