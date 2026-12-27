@@ -26,7 +26,7 @@
           <% if current_user.super_admin? %>
             <%= link_to 'Super-Admin', '/super_admin' %>
           <% end %>
-          <%= link_to t('login.logout'), destroy_session_path(current_user) %>
+          <%= link_to t('login.logout'), destroy_session_path %>
         <% else %>
           <% login_providers.each do |provider| %>
             <%= button_to sign_in_label(provider), label_auth_url(provider), authenticity_token: false %>
