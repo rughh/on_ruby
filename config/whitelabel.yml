@@ -1,6 +1,7 @@
 ---
 - !ruby/object:Usergroup
   label_id: hamburg
+  design_2026: true
   logo_outline: false
   canonical_url: https://hamburg.onruby.de
   status: enabled
@@ -32,11 +33,11 @@
     :banner: appsignal.png
   imprint:
     :address: |-
-      Bergstr. 4
-      17098 Friedland
+      Kritenbarg 10
+      22391 Hamburg
     :contributors:
-    - :name: Peter Schröder
-      :email: phoetmail@googlemail.com
+    - :name: Benjamin Rexin
+      :email: ben@rexin.at
   other_usergroups:
   - :name: HH.js
     :url: http://www.meetup.com/hamburg-js/
