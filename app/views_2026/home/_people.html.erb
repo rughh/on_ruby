@@ -15,13 +15,4 @@
       </div>
     <% end %>
   </div>
-
-  <div class="links">
-    <% contact_links.each do |name, url| %>
-      <%= link_to name, url %>
-    <% end %>
-    <% if Whitelabel[:coc].present? %>
-      <%= link_to 'Code of Conduct', Whitelabel[:coc] %>
-    <% end %>
-  </div>
 </section>
