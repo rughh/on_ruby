@@ -388,6 +388,7 @@
 - !ruby/object:Usergroup
   label_id: dresdenrb
   rubyevents_series_id: dresden-rb
+  design_2026: true
   status: enabled
   default_locale: de
   tld: de
