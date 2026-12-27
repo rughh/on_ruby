@@ -40,7 +40,7 @@
               <% topics.each do |topic| %>
                 <li>
                   <%= link_to topic.name, topic %><br>
-                  <%= topic.event ? l(topic.event.date, format: :design_2026_date) : t('design_2026.unscheduled') %>
+                  <%= topic.event ? l(topic.event.date.to_date, format: :long) : t('design_2026.unscheduled') %>
                 </li>
               <% end %>
             </ul>

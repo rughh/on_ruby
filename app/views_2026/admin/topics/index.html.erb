@@ -7,7 +7,7 @@
       <%= community_cell(topic) %>
       <td><%= user_name(topic.user) %></td>
       <td><%= topic.event&.name || (topic.proposal_type == 'enquiry' ? 'Wish' : 'No date yet') %></td>
-      <td><%= l(topic.created_at, format: :design_2026_date) %></td>
+      <td><%= l(topic.created_at.to_date, format: :long) %></td>
     </tr>
   <% end %>
 <% end %>

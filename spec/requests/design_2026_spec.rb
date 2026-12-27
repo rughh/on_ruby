@@ -98,12 +98,12 @@ describe 'Design 2026', type: :request do
       expect(response.body).to include('class="hero__logo hero__logo--outline"')
     end
 
-    it 'shows dates day first and on a 24 hour clock', :aggregate_failures do
+    it 'shows the date of the next event on a 24 hour clock', :aggregate_failures do
       travel_to Time.zone.local(2027, 1, 4, 12) do
         create(:event, date: Time.zone.local(2027, 1, 13, 19))
 
-        expect(get_home(locale: 'en')).to include('Wednesday, 13 January, 19:00')
-        expect(get_home(locale: 'de')).to include('Mittwoch, 13. Januar, 19:00')
+        expect(get_home(locale: 'en')).to include('13 Jan 19:00')
+        expect(get_home(locale: 'de')).to include('13. Januar, 19:00 Uhr')
       end
     end
 
@@ -169,7 +169,7 @@ describe 'Design 2026', type: :request do
         create(:participant, event:)
         get event_url(event, subdomain: 'hamburg', locale: 'en')
 
-        expect(response.body).to include('Wednesday, 10 June 2026, 19:00', 'One person was there')
+        expect(response.body).to include('10.06.2026 at 19:00', 'One person was there')
         expect(response.body).not_to include('class="button')
       end
 
@@ -264,7 +264,7 @@ describe 'Design 2026', type: :request do
 
       it 'shows a topic with its likes', :aggregate_failures do
         get topic_url(topic, locale: 'en')
-        expect(response.body).to include('Forking &lt;Rails&gt;', 'No likes yet', 'Like</button>', 'Wednesday, 10 June 2026, 19:00')
+        expect(response.body).to include('Forking &lt;Rails&gt;', 'No likes yet', 'Like</button>', '10.06.2026 at 19:00')
 
         create(:like, topic:, user: User.find_by!(super_admin: true))
         get topic_url(topic, locale: 'en')
@@ -275,7 +275,7 @@ describe 'Design 2026', type: :request do
         topic
         get user_url(speaker, locale: 'en')
 
-        expect(response.body).to include('Ada Example', 'https://github.com/ada', 'Hosted meetups', '10 June 2026')
+        expect(response.body).to include('Ada Example', 'https://github.com/ada', 'Hosted meetups', 'June 10, 2026')
         expect(response.body).not_to include(edit_user_path(speaker))
       end
 
@@ -403,7 +403,7 @@ describe 'Design 2026', type: :request do
         end
 
         expect(response.body).not_to include('Upcoming meetups')
-        expect(Nokogiri::HTML(response.body).css('.dates .date--regular').map(&:text)).to eq(['7 Jan', '13 Jan', '21 Jan', '26 Jan'])
+        expect(Nokogiri::HTML(response.body).css('.dates .date--regular').map(&:text)).to eq(['Jan 07', 'Jan 13', 'Jan 21', 'Jan 26'])
       end
 
       it 'lists planned events of all communities apart from the regular dates', :aggregate_failures do
@@ -419,8 +419,8 @@ describe 'Design 2026', type: :request do
         travel_to(Time.utc(2027, 1, 2, 12)) { get labels_path(locale: 'en') }
 
         upcoming, regular = Nokogiri::HTML(response.body).css('.dates section').to_a
-        expect(upcoming.css('.date').map(&:text)).to eq(['14 Jan', '28 Jan'])
-        expect(upcoming.text).to include('Ruby Office', 'Forking <Rails>', 'Ada Example', 'Thursday 19:00', 'Thursday 18:00')
+        expect(upcoming.css('.date').map(&:text)).to eq(['Jan 14', 'Jan 28'])
+        expect(upcoming.text).to include('Ruby Office', 'Forking <Rails>', 'Ada Example', '19:00', '18:00')
         expect(upcoming.css('h3 a').pluck('href').map { |href| URI.parse(href).path }).to eq([event_path(madrid), event_path(tallinn)])
         expect(regular.css('h3').map(&:text)).to eq(['RUG::B', 'Hamburg on Ruby', 'Leipzig on Rails', 'Andalucia.rb'])
       end

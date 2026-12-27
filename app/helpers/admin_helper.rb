@@ -43,7 +43,7 @@ module AdminHelper
   def event_time(event)
     zone = Whitelabel.label_for(event.label)&.default_time_zone || Time.zone
 
-    l(event.date.in_time_zone(zone), format: '%-d %B %Y, %H:%M')
+    l(event.date.in_time_zone(zone), format: :long)
   end
 
   # Stays on one line in the lists
@@ -68,6 +68,6 @@ module AdminHelper
   end
 
   def event_options
-    Event.ordered.map { |event| ["#{event.name} (#{l(event.date, format: :design_2026_date)})", event.id] }
+    Event.ordered.map { |event| ["#{event.name} (#{l(event.date.to_date, format: :long)})", event.id] }
   end
 end

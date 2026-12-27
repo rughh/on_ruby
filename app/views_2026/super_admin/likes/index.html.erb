@@ -5,7 +5,7 @@
     <tr>
       <td><%= link_to user_name(like.user), [:edit, area, like.user] %></td>
       <td><%= like.topic&.name || '-' %></td>
-      <td><%= l(like.created_at, format: :design_2026_date) %></td>
+      <td><%= l(like.created_at.to_date, format: :long) %></td>
       <td><%= render 'delete', record: like, name: user_name(like.user), button: 'text-button' %></td>
     </tr>
   <% end %>

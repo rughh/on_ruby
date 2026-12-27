@@ -5,7 +5,7 @@
     <tr>
       <td><%= link_to highlight.description, [:edit, area, highlight] %></td>
       <%= community_cell(highlight) %>
-      <td><%= [highlight.start_at, highlight.end_at].map { |date| l(date, format: :design_2026_date) }.join(' – ') %></td>
+      <td><%= [highlight.start_at, highlight.end_at].map { |date| l(date.to_date, format: :long) }.join(' – ') %></td>
     </tr>
   <% end %>
 <% end %>

@@ -8,7 +8,7 @@
       <% unless all_communities? %>
         <td><%= admin_count(user.participations_count, 'event') %></td>
       <% end %>
-      <td><%= l(user.created_at, format: :design_2026_date) %></td>
+      <td><%= l(user.created_at.to_date, format: :long) %></td>
     </tr>
   <% end %>
 <% end %>

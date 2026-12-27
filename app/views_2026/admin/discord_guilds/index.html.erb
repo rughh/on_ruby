@@ -17,7 +17,7 @@
   <% @discord_guilds.each do |guild| %>
     <tr>
       <td><%= guild.name || guild.guild_id %></td>
-      <td><%= l(guild.created_at, format: :design_2026_date) %></td>
+      <td><%= l(guild.created_at.to_date, format: :long) %></td>
       <td><%= render 'delete', record: guild, name: guild.name, button: 'text-button' %></td>
     </tr>
   <% end %>

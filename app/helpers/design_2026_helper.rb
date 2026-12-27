@@ -86,14 +86,14 @@ module Design2026Helper
   # The date of the next regular meetup, or the rhythm if the date can't be derived from it.
   def next_regular_meetup
     date = Whitelabel[:next_event_date] unless Whitelabel[:custom_recurring]
-    return l(date, format: :design_2026_long) if date
+    return l(date, format: :short) if date
 
     Whitelabel[:localized_recurring]&.upcase_first
   end
 
   # The year only matters for events that aren't coming up
   def event_date_format(event)
-    event.end_date.future? ? :design_2026_long : :design_2026_full
+    event.end_date.future? ? :short : :long
   end
 
   # The description is required, so people enter a "-" when there is nothing to say
