@@ -459,6 +459,16 @@ describe 'Design 2026', type: :request do
       expect(communities.map(&:text)).to eq(['Berlin', 'Leipzig', 'Madrid', 'Sevilla, Málaga', 'Dresden', 'Tallinn'])
     end
 
+    it 'links to those who help all communities, on the overview too', :aggregate_failures do
+      switch_on
+      [events_path, 'http://www.onruby.test/'].each do |url|
+        get url
+        links = Nokogiri::HTML(response.body).css('footer nav[aria-labelledby=community-support] a')
+
+        expect(links.map(&:text)).to eq(['Ruby Berlin e.V.', 'BOOT - Best Of Open Technologies e.V.', 'RubyEvents.org']), url
+      end
+    end
+
     it 'has no friends when a community has none', :aggregate_failures do
       switch_on(Whitelabel.label_for('leipzig'))
       host! 'leipzig.onruby.test'
