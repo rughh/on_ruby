@@ -122,7 +122,6 @@ module Design2026Helper
       t('design_2026.email') => "mailto:#{Whitelabel[:email]}",
       t('design_2026.mailing_list') => mailing_list_url,
       'GitHub' => (github_url if Whitelabel[:github_org].present? && Whitelabel[:github_repo].present?),
-      'Code of Conduct' => Whitelabel[:coc],
     }.compact_blank
   end
 
