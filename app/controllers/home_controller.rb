@@ -10,7 +10,7 @@ class HomeController < ApplicationController
   expose(:upcoming_topics)  { Topic.ordered.upcoming }
   expose(:done_topics)      { Topic.ordered.done.limit(10) }
   expose(:organizers)       { User.organizers.with_counts }
-  expose(:locations)        { Location.joins(:events).merge(Event.where(date: (2.years.ago.beginning_of_year)..)).distinct }
+  expose(:locations)        { Location.recent }
 
   def index; end
 end

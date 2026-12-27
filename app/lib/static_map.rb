@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 # A map that we draw from OpenStreetMap data and serve ourselves, so that visitors never contact a
-# map service. Only we decide which maps exist: one for every location and one for all locations of
-# a community. The tiles are cached here, the finished map is cached by the controller.
+# map service. Only we decide which maps exist: one for every location, one for all locations
+# of a community and one for the recent ones. The tiles are cached here, the finished map is cached by the controller.
 class StaticMap
   TILE_URL = 'https://vector.openstreetmap.org/shortbread_v1/%<zoom>d/%<x>d/%<y>d.mvt'
   TILE_SIZE = 512

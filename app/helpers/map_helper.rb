@@ -9,13 +9,13 @@ module MapHelper
     static_map(map, location_path(location, **picture(map)), pin)
   end
 
-  # The picture shows the area of all locations, so that every page can use the same one
-  def map(locations)
-    map = StaticMap.for_locations(Location.ordered)
+  # The locations have to be the same ones that the controller draws the picture for
+  def map(locations, url: :locations_path)
+    map = StaticMap.for_locations(locations)
     return unless map
 
     pins = locations.reject(&:virtual?).select(&:geocoded?).filter_map { |location| map_pin(map, location) }
-    static_map(map, locations_path(**picture(map)), safe_join(pins))
+    static_map(map, public_send(url, **picture(map)), safe_join(pins))
   end
 
   private def static_map(map, url, pins)

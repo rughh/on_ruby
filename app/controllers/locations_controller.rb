@@ -26,6 +26,9 @@ class LocationsController < ApplicationController
     end
   end
 
+  # Only the map, for the home page
+  def recent = render_map(StaticMap.for_locations(Location.recent))
+
   def none; end
 
   private def map?

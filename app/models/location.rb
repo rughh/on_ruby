@@ -18,7 +18,9 @@ class Location < ApplicationRecord
   scope :ordered, -> { order(name: :asc) }
   # Not the ones that only have a job or never hosted a meetup
   scope :hosting, -> { where(id: Event.select(:location_id)) }
-  default_scope   -> { where(label: Whitelabel[:label_id]) }
+  # The last 24 months and what is planned, or all of them if there was nothing
+  scope :recent, -> { where(id: Event.where(date: 24.months.ago.beginning_of_day..).select(:location_id)).presence || hosting }
+  default_scope -> { where(label: Whitelabel[:label_id]) }
 
   def geo_coder_address
     "#{street} #{house_number}, #{zip} #{city}, #{country}"
