@@ -193,6 +193,10 @@ img {
     min-height: 44px;
   }
 
+  .button {
+    margin-top: var(--space-xs);
+  }
+
   .section > & {
     margin-top: var(--space-s);
   }
@@ -524,6 +528,21 @@ main:focus {
         color: var(--ruby);
       }
     }
+  }
+}
+
+// A link to the full list of what a section shows
+.more {
+  gap: var(--space-xs);
+
+  &::after {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    content: "";
+    transform: rotate(45deg);
   }
 }
 

@@ -15,7 +15,9 @@
         <% else %>
           <div class="talk">
             <h3><%= link_to event.name, event %></h3>
-            <p><%= summary(event.description) %></p>
+            <% if described?(event) %>
+              <p><%= summary(event.description) %></p>
+            <% end %>
           </div>
         <% end %>
       </div>
