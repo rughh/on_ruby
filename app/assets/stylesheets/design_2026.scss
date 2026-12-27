@@ -1006,7 +1006,7 @@ main:focus {
   border-bottom: 1px solid var(--line);
   list-style: none;
 
-  li {
+  > li {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-s) var(--space-l);
@@ -1027,10 +1027,11 @@ main:focus {
     }
   }
 
-  .talks {
+  &__event {
     flex: 3 1 280px;
     min-width: 0;
     max-width: 560px;
+    overflow-wrap: anywhere;
   }
 
   &__place {

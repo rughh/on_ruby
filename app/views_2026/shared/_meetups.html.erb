@@ -3,22 +3,27 @@
   <% events.each do |event| %>
     <li>
       <p class="meetups__date">
-        <%= link_to l(event.date, format: :design_2026_short), event, class: 'date', title: event.name %>
+        <%= link_to l(event.date, format: :design_2026_short), event, class: 'date' %>
         <%= event.date.year %>
       </p>
 
-      <div class="talks">
+      <div class="meetups__event">
+        <h3><%= link_to event.name, event %></h3>
+
         <% if event.topics.any? %>
-          <% event.topics.each do |topic| %>
-            <%= render 'shared/talk', topic: %>
-          <% end %>
-        <% else %>
-          <div class="talk">
-            <h3><%= link_to event.name, event %></h3>
-            <% if described?(event) %>
-              <p><%= summary(event.description) %></p>
+          <ul class="proposals">
+            <% event.topics.each do |topic| %>
+              <li>
+                <%= link_to topic.name, topic %><br>
+                <%= link_to user_name(topic.user), topic.user %>
+                <% if described?(topic) %>
+                  <p><%= summary(topic.description) %></p>
+                <% end %>
+              </li>
             <% end %>
-          </div>
+          </ul>
+        <% elsif described?(event) %>
+          <p><%= summary(event.description) %></p>
         <% end %>
       </div>
 
