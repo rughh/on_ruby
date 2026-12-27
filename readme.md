@@ -3,8 +3,6 @@
 [![build Status](https://github.com/phoet/on_ruby/workflows/build/badge.svg)](https://github.com/phoet/on_ruby/workflows/build/)
 [![vulnerability status](https://hakiri.io/github/phoet/on_ruby/master.svg)](https://hakiri.io/github/phoet/on_ruby/master)
 
-[site status & uptime](http://status.onruby.eu/)
-
 Source for the Sites of the Ruby Communities:
 
 * [Hamburg](https://hamburg.onruby.de)

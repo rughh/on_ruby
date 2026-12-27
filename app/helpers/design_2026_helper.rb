@@ -34,6 +34,10 @@ module Design2026Helper
     in_community(label) { label.localized_recurring&.upcase_first }
   end
 
+  def other_communities
+    Whitelabel.labels.select(&:enabled?) - [Whitelabel.label]
+  end
+
   # Events, topics and some translations depend on the current label. Whitelabel.with_label
   # doesn't reset it on the main domain, where there is none.
   def in_community(label)

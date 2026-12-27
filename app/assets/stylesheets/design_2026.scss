@@ -1177,6 +1177,20 @@ main:focus {
     padding-block: var(--space-s);
     border-top: 1px solid var(--line);
   }
+
+  .links {
+    align-items: baseline;
+  }
+
+  @media (max-width: 760px) {
+    nav {
+      margin-bottom: var(--space-xs);
+    }
+
+    nav span {
+      flex-basis: 100%;
+    }
+  }
 }
 
 // Admin
