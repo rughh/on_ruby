@@ -1,6 +1,6 @@
 # OnRuby
 
-[![build Status](https://github.com/phoet/on_ruby/workflows/build/badge.svg)](https://github.com/phoet/on_ruby/workflows/build/)
+[![build Status](https://github.com/rughh/on_ruby/workflows/build/badge.svg)](https://github.com/rughh/on_ruby/workflows/build/)
 [![vulnerability status](https://hakiri.io/github/phoet/on_ruby/master.svg)](https://hakiri.io/github/phoet/on_ruby/master)
 
 Source for the Sites of the Ruby Communities:
@@ -168,7 +168,7 @@ These are the steps to get your Ruby Usergroup Site:
 - Create a GitHub Pull Request
 - *Lean back and wait :)*
 
-If you have a custom domain, you need to [configure the DNS](https://github.com/phoet/on_ruby/issues/360#issuecomment-459729483).
+If you have a custom domain, you need to [configure the DNS](https://github.com/rughh/on_ruby/issues/360#issuecomment-459729483).
 
 On the admin site we need to:
 
