@@ -1,0 +1,6 @@
+<nav class="links" aria-labelledby="community-support">
+  <span id="community-support"><%= t('design_2026.community_support') %>:</span>
+  <% community_support.each do |name, url| %>
+    <%= link_to name, url %>
+  <% end %>
+</nav>

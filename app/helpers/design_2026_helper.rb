@@ -34,6 +34,15 @@ module Design2026Helper
     in_community(label) { label.localized_recurring&.upcase_first }
   end
 
+  # Organisations and projects that help all communities, friends are different for each of them
+  def community_support
+    {
+      'Ruby Berlin e.V.' => 'http://rubyberlin.org/',
+      'BOOT - Best Of Open Technologies e.V.' => 'https://www.bootev.org/',
+      'RubyEvents.org' => 'https://www.rubyevents.org/',
+    }
+  end
+
   def other_communities
     Whitelabel.labels.select(&:enabled?) - [Whitelabel.label]
   end

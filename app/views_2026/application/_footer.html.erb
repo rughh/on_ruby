@@ -21,6 +21,8 @@
         </nav>
       <% end %>
 
+      <%= render 'application/community_support' %>
+
       <nav class="links" aria-labelledby="other-communities">
         <span id="other-communities"><%= t('design_2026.other_communities') %>:</span>
         <% other_communities.each do |label| %>
@@ -34,7 +36,6 @@
           <%= link_to 'Code of Conduct', Whitelabel[:coc] %>
         <% end %>
         <%= link_to t('design_2026.fork'), 'https://github.com/phoet/on_ruby' %>
-        <%= link_to 'Ruby Berlin e.V.', 'http://rubyberlin.org/' %>
       </div>
 
       <p id="imprint">
