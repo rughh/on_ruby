@@ -25,8 +25,9 @@ class User < ApplicationRecord
   scope :peers,      -> { ordered.where(id: Participant.joins(:event).select(:user_id)) }
 
   # Another order every day, but the same for the whole day. Otherwise people would show up twice or
-  # not at all when you go through the pages.
-  scope :shuffled,   -> { reorder(Arel.sql("md5(users.id::text || '#{Date.current.iso8601}')")) }
+  # not at all when you go through the pages. Postgres turns the id and the date into a number that
+  # looks random, but is always the same for the same input.
+  scope :shuffled,   -> { reorder(Arel.sql("hashint8extended(users.id, #{Date.current.strftime('%Y%m%d')})")) }
 
   # append the per-label topic and participation counts as extra columns
   scope :with_counts, lambda {
