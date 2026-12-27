@@ -169,6 +169,16 @@ img {
 
   &--wide {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+
+    // The link below the list stays at the end of the box
+    > .card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proposals {
+      flex-grow: 1;
+    }
   }
 }
 
@@ -934,6 +944,10 @@ main:focus {
   margin-top: var(--space-s);
   padding: 0;
   list-style: none;
+
+  &:first-child {
+    margin-top: 0;
+  }
 
   // The title stands out from the name or date below it
   li > a:first-child {
