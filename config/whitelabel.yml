@@ -428,6 +428,7 @@
     :banner: github.png
 - !ruby/object:Usergroup
   label_id: tallinn_rug
+  design_2026: true
   logo_outline: false
   status: enabled
   default_locale: en
