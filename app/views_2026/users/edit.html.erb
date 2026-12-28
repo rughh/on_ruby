@@ -22,6 +22,12 @@
           <%= render 'shared/checkbox', form:, name: :hide_jobs, label: t('design_2026.form.hide_jobs') %>
         </fieldset>
 
+        <fieldset>
+          <legend><%= t('design_2026.form.visibility') %></legend>
+          <%= render 'shared/checkbox', form:, name: :public_profile, label: t('design_2026.form.public_profile') %>
+          <p><%= t('design_2026.form.public_profile_hint') %></p>
+        </fieldset>
+
         <%= form.button t('design_2026.form.save'), class: 'button button--red' %>
       <% end %>
     </div>

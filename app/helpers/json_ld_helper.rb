@@ -129,6 +129,7 @@ module JsonLdHelper
   private def json_ld_person(user)
     return unless user
 
-    { '@type' => 'Person', '@id' => user_url(user), 'name' => user.name, 'url' => user_url(user) }
+    url = user_url(user) if user.public_profile?
+    { '@type' => 'Person', '@id' => url, 'name' => user.name, 'url' => url }.compact
   end
 end

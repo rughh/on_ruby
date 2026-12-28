@@ -1,13 +1,18 @@
-<%# locals: (users:) -%>
-<%# The users have to be loaded with_counts -%>
-<ul class="people">
-  <% users.each do |user| %>
-    <li>
-      <%= avatar(user) %>
-      <p>
-        <%= link_to user_name(user), user %><br>
-        <%= [(t('design_2026.organizer') if user.organizer?), (t('design_2026.meetups', count: user.participations_count) if user.participations_count.positive?)].compact.join(', ') %>
-      </p>
-    </li>
-  <% end %>
-</ul>
+<%# locals: (users:, total: nil) -%>
+<%# The users have to be loaded with_counts. The total includes the private profiles, which aren't listed. -%>
+<% if users.present? %>
+  <ul class="people">
+    <% users.each do |user| %>
+      <li>
+        <%= avatar(user) %>
+        <p>
+          <%= link_to_user(user) %><br>
+          <%= [(t('design_2026.organizer') if user.organizer?), (t('design_2026.meetups', count: user.participations_count) if user.participations_count.positive?)].compact.join(', ') %>
+        </p>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+<% if total && total > users.length %>
+  <p><%= t('design_2026.private_profiles', count: total - users.length) %></p>
+<% end %>

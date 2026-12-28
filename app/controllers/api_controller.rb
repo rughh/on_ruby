@@ -6,7 +6,7 @@ class ApiController < ApplicationController
   expose(:topics)     { Topic.all }
   expose(:locations)  { Location.all }
   expose(:events)     { Event.ordered }
-  expose(:users)      { User.ordered }
+  expose(:users)      { User.public_profiles.ordered }
 
   def index
     hash = {

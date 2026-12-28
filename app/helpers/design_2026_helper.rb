@@ -110,7 +110,7 @@ module Design2026Helper
   def proposal_description(topic)
     before, after = t("topic.proposal_type_descriptions.#{topic.proposal_type}", user: '|').split('|', 2)
 
-    safe_join([before, link_to(user_name(topic.user), topic.user), after])
+    safe_join([before, link_to_user(topic.user), after])
   end
 
   def meetup_locations(events, limit: 4)

@@ -344,7 +344,7 @@ describe 'Design 2026', type: :request do
         expect(field_names).to match_array(%w[topic[proposal_type] topic[name] topic[description]])
 
         get edit_user_url(user)
-        expect(field_names).to match_array(%w[name email description url linkedin freelancer available hide_jobs].map { |name| "user[#{name}]" })
+        expect(field_names).to match_array(%w[name email description url linkedin freelancer available hide_jobs public_profile].map { |name| "user[#{name}]" })
       end
 
       it 'keeps the address after a failed email login', :aggregate_failures do

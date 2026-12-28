@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 module LinkHelper
+  # Just the name for a private profile, because the link would lead nowhere
   def link_to_user(user, image: false)
-    link_to(user, title: user_name(user)) do
-      image ? user_image(user) + user_name(user) : user_name(user)
-    end
+    name = image ? user_image(user) + user_name(user) : user_name(user)
+    link_to_if(user.public_profile?, name, user)
   end
 
   def user_image(user, variant: nil)

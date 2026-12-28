@@ -51,6 +51,9 @@ en:
     attended:
       one: "One person was there"
       other: "%{count} people were there"
+    private_profiles:
+      one: "One person with a private profile isn't shown here"
+      other: "%{count} people with a private profile aren't shown here"
     meetup: "Meetup"
     talks: "Talks at our meetups"
     unscheduled: "Not scheduled yet"
@@ -96,6 +99,9 @@ en:
       freelancer: "I work as a freelancer"
       available: "I'm available for new work"
       hide_jobs: "Don't show me job offers"
+      visibility: "Visibility"
+      public_profile: "Everyone can see my profile and which meetups I attend"
+      public_profile_hint: "Without this, only you and the organizers can see your profile and which meetups you attend. If you give a talk, your name is always shown."
       logins: "Ways to sign in"
       connected: "%{provider} is connected"
       connect: "Connect %{provider}"

@@ -146,6 +146,7 @@ de:
     already_participating: "Du bist schon angemeldet."
     already_closed: "Die maximale Anzahl an Teilnehmern ist schon erreicht."
     now_participating: "Du bist am Event angemeldet."
+    now_participating_privately: "Du bist am Event angemeldet. Dein Profil ist privat, deshalb sehen nur die Organisatoren deinen Namen in der Teilnehmerliste. Du kannst das in deinem Profil ändern."
     dont_participate: "Du bist vom Event abgemeldet."
     forbidden: "Hoppala, das darfst du nicht tun!"
     logged_in: "Hi %{name}, du bist erfolgreich eingeloggt!"

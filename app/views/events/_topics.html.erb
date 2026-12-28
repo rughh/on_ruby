@@ -7,9 +7,7 @@
         <div class="card h-100">
           <div class="card-header">
             <div class="pull-left">
-              <%= link_to(topic.user) do %>
-                <%= user_image(topic.user, variant: 'topic-header') %>
-              <% end %>
+              <%= link_to_if(topic.user.public_profile?, user_image(topic.user, variant: 'topic-header'), topic.user) %>
             </div>
 
             <%= link_to_user(topic.user) %>

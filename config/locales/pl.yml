@@ -146,6 +146,7 @@ pl:
     already_participating: "Już jesteś na liście."
     already_closed: "List uczestników jest już pełna."
     now_participating: "Jesteś na liście."
+    now_participating_privately: "Jesteś na liście. Twój profil jest prywatny, więc tylko organizatorzy widzą twoje imię na liście uczestników. Możesz to zmienić w swoim profilu."
     dont_participate: "Nie jesteś na liście."
     forbidden: "Ups, nie możesz tego zrobić."
     logged_in: "Hej %{name}, Twoje logowanie zakończyło się powodzeniem!"

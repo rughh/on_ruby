@@ -50,7 +50,7 @@
         <h3><%= t('design_2026.host') %></h3>
         <div class="person">
           <%= avatar(event.user) %>
-          <p class="meta"><%= link_to user_name(event.user), event.user %></p>
+          <p class="meta"><%= link_to_user(event.user) %></p>
         </div>
       </div>
     <% end %>
@@ -67,12 +67,13 @@
     </div>
   </aside>
 
-  <% attendees = event.users.with_counts.sort_by { |user| [user.organizer? ? 0 : 1, -user.participations_count] } %>
-  <% if attendees.any? %>
+  <% attendees = visible_attendees(event).with_counts.sort_by { |user| [user.organizer? ? 0 : 1, -user.participations_count] } %>
+  <% total = event.participants.size %>
+  <% if total.positive? %>
     <section class="details__attendees" aria-labelledby="attendees-heading">
       <div class="details__attendees-header">
         <div>
-          <h3 id="attendees-heading" class="section-title"><%= t(event.end_date.future? ? 'design_2026.coming' : 'design_2026.attended', count: attendees.size) %></h3>
+          <h3 id="attendees-heading" class="section-title"><%= t(event.end_date.future? ? 'design_2026.coming' : 'design_2026.attended', count: total) %></h3>
           <% if event.limit.to_i.positive? %>
             <p><%= seats(event) %></p>
           <% end %>
@@ -83,7 +84,7 @@
         <% end %>
       </div>
 
-      <%= render 'shared/people', users: attendees %>
+      <%= render 'shared/people', users: attendees, total: %>
     </section>
   <% end %>
 </div>

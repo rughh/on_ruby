@@ -15,7 +15,7 @@
             <% event.topics.each do |topic| %>
               <li>
                 <%= link_to topic.name, topic %><br>
-                <%= link_to user_name(topic.user), topic.user %>
+                <%= link_to_user(topic.user) %>
                 <% if described?(topic) %>
                   <p><%= summary(topic.description) %></p>
                 <% end %>

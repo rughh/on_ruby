@@ -9,7 +9,7 @@ module Attending
       { alert: t('flash.already_closed') }
     else
       event.particpate(current_user)
-      { notice: t('flash.now_participating') }
+      { notice: t(current_user.public_profile? ? 'flash.now_participating' : 'flash.now_participating_privately') }
     end
   end
 end

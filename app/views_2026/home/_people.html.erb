@@ -11,7 +11,7 @@
     <% organizers.each do |user| %>
       <div class="card person">
         <%= avatar(user) %>
-        <h3><%= link_to user_name(user), user %></h3>
+        <h3><%= link_to_user(user) %></h3>
       </div>
     <% end %>
   </div>

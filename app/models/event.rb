@@ -3,7 +3,7 @@
 class Event < ApplicationRecord
   include Slug
   extend ApiHandling
-  expose_api :id, :name, :description, :date, :location_id, :user_id, :participants, :topics, :materials, :location
+  expose_api :id, :name, :description, :date, :location_id, :user_id, :topics, :materials, :location, participants: :public_participants
 
   belongs_to :location, optional: true
   belongs_to :user
@@ -29,6 +29,8 @@ class Event < ApplicationRecord
   scope :latest,      -> { where(date: ...Date.current.beginning_of_day).order(date: :desc) }
   scope :unpublished, -> { where(published: nil) }
   scope :ordered,     -> { order(date: :desc) }
+
+  def public_participants = participants.joins(:user).merge(User.public_profiles)
 
   def end_date
     date + 2.hours

@@ -12,9 +12,7 @@
         </span>
       <% end %>
 
-      <%= link_to(user) do %>
-        <%= user_image(user, variant: 'topic') %>
-      <% end %>
+      <%= link_to_if(user.public_profile?, user_image(user, variant: 'topic'), user) %>
     </div>
 
     <p>

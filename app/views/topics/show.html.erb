@@ -36,10 +36,14 @@
         </h3>
 
         <ul class="list-group list-group-flush">
-          <% topic.likes.each do |like| %>
+          <% public_likes = topic.likes.eager_load(:user).merge(User.public_profiles).load %>
+          <% public_likes.each do |like| %>
             <li class="list-group-item">
               <%= fa_icon('thumbs-o-up', class: 'pull-left', text: link_to_user(like.user)) %>
             </li>
+          <% end %>
+          <% if topic.likes.size > public_likes.size %>
+            <li class="list-group-item"><%= t('design_2026.private_profiles', count: topic.likes.size - public_likes.size) %></li>
           <% end %>
         </ul>
       </div>
