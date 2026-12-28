@@ -1002,6 +1002,10 @@ main:focus {
   overflow-wrap: anywhere;
 }
 
+.people + p {
+  margin-top: var(--space-s);
+}
+
 .people {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));

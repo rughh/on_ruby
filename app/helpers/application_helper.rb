@@ -116,6 +116,11 @@ module ApplicationHelper
     tag.section(class: :hint, &block)
   end
 
+  # For everybody else, a private profile doesn't exist
+  def profile_visible?(user)
+    user.public_profile? || (signed_in? && (current_user == user || current_user.admin? || current_user.super_admin?))
+  end
+
   def user_name(user)
     user&.display_name
   end

@@ -8,11 +8,12 @@ class UsersController < ApplicationController
 
   expose(:user, find: ->(id, scope) { scope.from_slug(id) })
 
-  expose(:users) { User.peers.shuffled.with_counts.page(params[:page]).per(3 * 10) }
+  expose(:users) { User.public_profiles.peers.shuffled.with_counts.page(params[:page]).per(3 * 10) }
 
   def index; end
 
   def show
+    raise ActiveRecord::RecordNotFound unless helpers.profile_visible?(user)
     return if current_user == user
     raise ActiveRecord::RecordNotFound if [user.topics, user.events, user.participants, user.materials].all?(&:none?)
   end
@@ -55,6 +56,6 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    params.require(:user).permit(:github, :linkedin, :email, :name, :description, :freelancer, :available, :hide_jobs, :participants, :url)
+    params.require(:user).permit(:github, :linkedin, :email, :name, :description, :freelancer, :available, :hide_jobs, :participants, :url, :public_profile)
   end
 end

@@ -5,7 +5,7 @@ module SitemapsHelper
     subdomain = Whitelabel[:label_id]
 
     topics    = Topic.ordered
-    people    = User.peers
+    people    = User.public_profiles.peers
     events    = Event.ordered
     locations = Location.all
 

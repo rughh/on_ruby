@@ -1,6 +1,6 @@
 <div class="talk">
   <h3><%= link_to topic.name, topic %></h3>
-  <p class="meta"><%= link_to user_name(topic.user), topic.user %></p>
+  <p class="meta"><%= link_to_user(topic.user) %></p>
   <% if described?(topic) %>
     <p><%= summary(topic.description) %></p>
   <% end %>

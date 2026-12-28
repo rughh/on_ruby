@@ -18,7 +18,7 @@
       <div class="person">
         <%= avatar(topic.user) %>
         <% if topic.event %>
-          <p class="meta"><%= link_to user_name(topic.user), topic.user %></p>
+          <p class="meta"><%= link_to_user(topic.user) %></p>
         <% else %>
           <p><%= proposal_description(topic) %></p>
         <% end %>
@@ -46,9 +46,7 @@
         <%= render 'like', topic: %>
       </div>
 
-      <% if topic.likes.any? %>
-        <%= render 'shared/people', users: User.where(id: topic.likes.select(:user_id)).with_counts %>
-      <% end %>
+      <%= render 'shared/people', users: User.public_profiles.where(id: topic.likes.select(:user_id)).with_counts.load, total: topic.likes.size %>
     </section>
   </article>
 

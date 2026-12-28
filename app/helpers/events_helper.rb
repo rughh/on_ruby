@@ -33,7 +33,17 @@ module EventsHelper
 
   # Might be a door code: only for people who are coming and those who organize the event
   def attendee_information_visible?(event)
-    signed_in? && (current_user.participates?(event) || current_user == event.user || current_user.admin? || current_user.super_admin?)
+    signed_in? && (current_user.participates?(event) || organizes?(event))
+  end
+
+  # Only organizers see the attendees with a private profile. Not even they themselves do, so that
+  # the list is the same for everybody else.
+  def visible_attendees(event)
+    organizes?(event) ? event.users : event.users.public_profiles
+  end
+
+  private def organizes?(event)
+    signed_in? && (current_user == event.user || current_user.admin? || current_user.super_admin?)
   end
 
   def remote_url_link(event, link_class: 'btn btn-primary')

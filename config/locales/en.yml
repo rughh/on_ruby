@@ -146,6 +146,7 @@ en:
     already_participating: "You're already in."
     already_closed: "The event is already maxed out."
     now_participating: "You're in."
+    now_participating_privately: "You're in. Your profile is private, so only the organizers see your name in the list of attendees. You can change that in your profile."
     dont_participate: "You're out."
     forbidden: "Oops, not allowed to do this!"
     logged_in: "Hi %{name}, you logged in successfully!"

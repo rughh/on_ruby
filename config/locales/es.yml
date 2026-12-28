@@ -147,6 +147,7 @@ es:
     already_participating: "Ya estás apuntado"
     already_closed: "El cupo de plazas disponibles se ha llenado"
     now_participating: "Estás apuntado."
+    now_participating_privately: "Estás apuntado. Tu perfil es privado, así que solo los organizadores ven tu nombre en la lista de asistentes. Puedes cambiarlo en tu perfil."
     dont_participate: "Has dejado de estar apuntado."
     forbidden: "No tienes permiso para realizar esa acción"
     logged_in: "Hola %{name}, acabas de iniciar sesión!"

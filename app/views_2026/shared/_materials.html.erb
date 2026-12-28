@@ -4,7 +4,7 @@
     <li>
       <%= link_to material.name, material.url, target: '_blank', rel: 'noopener' %>
       <% if material.user %>
-        <br><%= link_to user_name(material.user), material.user %>
+        <br><%= link_to_user(material.user) %>
       <% end %>
       <%= material_preview(material) %>
     </li>

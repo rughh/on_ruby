@@ -21,7 +21,7 @@
         <div class="bar__people">
           <% if event.participants.any? %>
             <div class="bar__avatars">
-              <% event.users.limit(5).each do |user| %>
+              <% visible_attendees(event).limit(5).each do |user| %>
                 <%= avatar(user) %>
               <% end %>
             </div>

@@ -22,6 +22,7 @@ class User < ApplicationRecord
 
   scope :organizers, -> { where(nickname: Whitelabel[:organizers]) }
   scope :ordered,    -> { order(updated_at: :desc) }
+  scope :public_profiles, -> { where(public_profile: true) }
   scope :peers,      -> { ordered.where(id: Participant.joins(:event).select(:user_id)) }
 
   # Another order every day, but the same for the whole day. Otherwise people would show up twice or
