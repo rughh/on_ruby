@@ -1,5 +1,4 @@
 <%
-  labels = Whitelabel.labels.select(&:enabled?)
   events = Event.upcoming_in(labels)
   regular_dates = next_regular_dates(labels.reject { |label| events.any? { |event| event.label == label.label_id } })
 %>

@@ -4,11 +4,18 @@ class LabelsController < ActionController::Base
   include LocaleDetection
   include Design2026
 
+  layout 'labels'
+
   protect_from_forgery with: :exception
   before_action :setup
 
+  expose(:labels) { Whitelabel.labels.select(&:enabled?) }
+
   def index
-    render layout: 'labels'
+    respond_to do |format|
+      format.html
+      format.json { render json: labels.as_json(only: %w[label_id canonical_url]) }
+    end
   end
 
   private
